@@ -59,7 +59,7 @@ black_russian, green_fairy, mai_tai, sangria, long_island, empty_glass.
 
 - **En plato** (se colocan como bloque y se comen por mordiscos con clic derecho, como la torta; al terminar queda el plato vacío): Hamburguesa, Papas fritas, Completo, Salchipapas. También hay un **Plato** decorativo.
 - **En la mano** (se comen como cualquier comida): Empanada, Sopaipilla, Sopaipilla con pebre.
-- Todo está en la pestaña creativa *Cocteleria* (sin recetas).
+- Todo está en la pestaña creativa *Comida*. Texturas de 32x32 con luz y volumen, modelos con capas (pan con sésamo, lechuga, tomate, queso, palta, salsas), generados con `tools/gen_food.py`.
 
 ## Blackjack con crupier (staff)
 
