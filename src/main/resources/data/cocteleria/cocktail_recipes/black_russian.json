@@ -1,0 +1,8 @@
+{
+ "ingredients": [
+  "cocteleria:vodka",
+  "cocteleria:licor_cafe",
+  "cocteleria:hielo"
+ ],
+ "result": "cocteleria:black_russian"
+}

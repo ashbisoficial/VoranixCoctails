@@ -1,0 +1,8 @@
+{
+ "ingredients": [
+  "cocteleria:absenta",
+  "cocteleria:azucar",
+  "cocteleria:soda"
+ ],
+ "result": "cocteleria:green_fairy"
+}

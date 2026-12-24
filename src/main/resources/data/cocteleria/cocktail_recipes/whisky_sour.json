@@ -1,0 +1,9 @@
+{
+ "ingredients": [
+  "cocteleria:whisky",
+  "cocteleria:limon",
+  "cocteleria:azucar",
+  "cocteleria:hielo"
+ ],
+ "result": "cocteleria:whisky_sour"
+}

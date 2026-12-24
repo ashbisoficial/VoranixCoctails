@@ -1,0 +1,11 @@
+{
+ "ingredients": [
+  "cocteleria:vodka",
+  "cocteleria:gin",
+  "cocteleria:tequila",
+  "cocteleria:ron",
+  "cocteleria:licor_naranja",
+  "cocteleria:cola"
+ ],
+ "result": "cocteleria:long_island"
+}

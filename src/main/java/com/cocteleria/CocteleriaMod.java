@@ -20,6 +20,7 @@ public class CocteleriaMod {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModEffects.EFFECTS.register(bus);
         ModFoods.init();
+        com.cocteleria.bar.ModBar.init();
         ModBlocks.BLOCKS.register(bus);
         ModBlockEntities.TYPES.register(bus);
         ModEntities.ENTITIES.register(bus);

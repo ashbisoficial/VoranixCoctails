@@ -64,3 +64,12 @@ black_russian, green_fairy, mai_tai, sangria, long_island, empty_glass.
 ## Blackjack con crupier (staff)
 
 Un jugador toma el rol de **crupier** (staff) y controla la mesa: reparte la ronda, cierra las jugadas, pide carta o se planta y cierra la mesa. De **1 a 3 jugadores** se unen y piden carta o se plantan. La carta oculta del crupier se muestra cuando juega.
+
+
+## Preparar cócteles (inmersivo)
+
+- **Ingredientes** (22): botellas (ron, vodka, tequila, whisky, gin, vino tinto, licor de naranja, licor de café, absenta, curazao azul, granadina) con 8 usos cada una, latas (leche de coco, cola, agua con gas), azúcar, hielo, menta, limón, lima, naranja, piña y arándanos.
+- **Cajas de ingredientes**: una por ingrediente; clic derecho con la mano vacía entrega uno (suministro infinito, para que el staff arme bares y tiendas).
+- **Coctelera** (bloque existente): clic derecho con un ingrediente lo agrega (máx. 6, las botellas gastan un uso); clic derecho con un **vaso vacío** sirve el cóctel si la mezcla es una receta; mano vacía muestra el contenido; agachado + mano vacía la vacía.
+- **Recetas** en `data/cocteleria/cocktail_recipes/*.json` (se pueden agregar o cambiar con un datapack). El **Libro de recetas** o `/receta [nombre]` las muestran en el chat. El orden no importa.
+- Se regenera con `python3 tools/gen_bar.py`.

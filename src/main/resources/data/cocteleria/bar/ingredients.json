@@ -1,0 +1,92 @@
+{
+ "ingredients": [
+  {
+   "id": "ron",
+   "uses": 8
+  },
+  {
+   "id": "vodka",
+   "uses": 8
+  },
+  {
+   "id": "tequila",
+   "uses": 8
+  },
+  {
+   "id": "whisky",
+   "uses": 8
+  },
+  {
+   "id": "gin",
+   "uses": 8
+  },
+  {
+   "id": "vino_tinto",
+   "uses": 8
+  },
+  {
+   "id": "licor_naranja",
+   "uses": 8
+  },
+  {
+   "id": "licor_cafe",
+   "uses": 8
+  },
+  {
+   "id": "absenta",
+   "uses": 8
+  },
+  {
+   "id": "curacao_azul",
+   "uses": 8
+  },
+  {
+   "id": "granadina",
+   "uses": 8
+  },
+  {
+   "id": "leche_coco",
+   "uses": 0
+  },
+  {
+   "id": "cola",
+   "uses": 0
+  },
+  {
+   "id": "soda",
+   "uses": 0
+  },
+  {
+   "id": "azucar",
+   "uses": 0
+  },
+  {
+   "id": "hielo",
+   "uses": 0
+  },
+  {
+   "id": "menta",
+   "uses": 0
+  },
+  {
+   "id": "limon",
+   "uses": 0
+  },
+  {
+   "id": "lima",
+   "uses": 0
+  },
+  {
+   "id": "naranja",
+   "uses": 0
+  },
+  {
+   "id": "pina",
+   "uses": 0
+  },
+  {
+   "id": "arandano",
+   "uses": 0
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "cocteleria:block/crate_azucar_top",
+  "bottom": "cocteleria:block/crate_azucar_side",
+  "side": "cocteleria:block/crate_azucar_side",
+  "particle": "cocteleria:block/crate_azucar_side"
+ }
+}

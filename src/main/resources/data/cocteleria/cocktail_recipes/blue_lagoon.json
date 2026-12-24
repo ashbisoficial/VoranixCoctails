@@ -1,0 +1,9 @@
+{
+ "ingredients": [
+  "cocteleria:vodka",
+  "cocteleria:curacao_azul",
+  "cocteleria:limon",
+  "cocteleria:hielo"
+ ],
+ "result": "cocteleria:blue_lagoon"
+}

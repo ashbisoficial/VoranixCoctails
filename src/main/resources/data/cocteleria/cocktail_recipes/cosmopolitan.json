@@ -1,0 +1,9 @@
+{
+ "ingredients": [
+  "cocteleria:vodka",
+  "cocteleria:licor_naranja",
+  "cocteleria:arandano",
+  "cocteleria:lima"
+ ],
+ "result": "cocteleria:cosmopolitan"
+}

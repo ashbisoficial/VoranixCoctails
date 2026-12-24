@@ -1,0 +1,9 @@
+{
+ "ingredients": [
+  "cocteleria:tequila",
+  "cocteleria:licor_naranja",
+  "cocteleria:limon",
+  "cocteleria:hielo"
+ ],
+ "result": "cocteleria:margarita"
+}

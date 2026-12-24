@@ -1,0 +1,10 @@
+{
+ "ingredients": [
+  "cocteleria:ron",
+  "cocteleria:lima",
+  "cocteleria:menta",
+  "cocteleria:azucar",
+  "cocteleria:soda"
+ ],
+ "result": "cocteleria:mojito"
+}
