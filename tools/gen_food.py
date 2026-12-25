@@ -156,16 +156,13 @@ def _():
 
 @mat("fries")
 def _():
-    top = base(C(246, 220, 128), 14, 10, 10)
+    top = base(C(246, 222, 132), 14, 10, 10)
     top *= (1 - 0.1 * radial(1.5))[..., None]
-    side = base(C(232, 178, 58), 20, 16, 12)
-    for x in range(1, S, 5):
-        streak = np.abs(XX - x - rng.integers(-1, 2)) < 0.9
-        side[streak] = side[streak] * 0.8 + C(190, 120, 34) * 0.2
-    side[:, :3] = side[:, :3] * 0.85 + C(255, 232, 140) * 0.15
-    side[:, S - 3:] *= 0.82
+    side = base(C(236, 184, 62), 22, 20, 12)
+    spots(side, 40, C(204, 140, 40), (2, 1))
+    spots(side, 26, C(252, 214, 110), (2, 2))
+    spots(side, 18, C(176, 106, 28), (1, 1))
     spots(side, 14, C(255, 255, 250))
-    spots(side, 10, C(172, 104, 28))
     return top, side
 
 @mat("sausage")
@@ -383,94 +380,140 @@ def ic_plate():
 for f in (ic_burger, ic_fries, ic_completo, ic_salchipapas, ic_empanada, ic_sopa, ic_sopa_pebre, ic_plate):
     f()
 
-# ---------- modelos por mordisco ----------
-def stick_list(n, x0, x1, z0, z1, h0, h1, y0, seed, thick=1.0):
+# ---------- modelos por mordisco (solo cajas alineadas a los ejes: nada chueco) ----------
+def disc(cx, cz, r, y0, y1, m, k=None):
+    """Disco octogonal (3 cajas sin solaparse): pan, carne, tomate redondos."""
+    k = r * 0.38 if k is None else k
+    return [
+        {"b": [cx - r, y0, cz - r + k, cx + r, y1, cz + r - k], "m": m},
+        {"b": [cx - r + k, y0, cz - r, cx + r - k, y1, cz - r + k], "m": m},
+        {"b": [cx - r + k, y0, cz + r - k, cx + r - k, y1, cz + r], "m": m},
+    ]
+
+def fries_pile(x0, x1, z0, z1, y0, seed, layers=4, thick=1.0):
+    """Papas fritas acostadas: capas cruzadas (eje x, eje z, ...) que forman un monton."""
     r = random.Random(seed)
     out = []
-    for _ in range(n):
-        x = r.uniform(x0, x1); z = r.uniform(z0, z1); h = r.uniform(h0, h1)
-        lvl = r.choice([0, 0, 0.9])
-        rot = r.choice([None, None, ("z", 22.5), ("z", -22.5), ("x", 22.5), ("x", -22.5)])
-        e = {"b": [round(x, 2), y0 + lvl, round(z, 2), round(x + thick, 2), round(y0 + lvl + h, 2), round(z + thick, 2)], "m": "fries"}
-        if rot: e["rot"] = rot
-        out.append(e)
+    for li in range(layers):
+        sh = li * 1.1
+        y = y0 + li * thick
+        if li % 2 == 0:
+            z = z0 + sh
+            while z < z1 - sh - thick:
+                L = r.uniform(5.5, 9.5)
+                lo = r.uniform(x0 + sh, max(x0 + sh, x1 - sh - L))
+                hi = min(lo + L, x1 - sh)
+                out.append({"b": [round(lo, 2), round(y, 2), round(z, 2), round(hi, 2), round(y + thick, 2), round(z + thick, 2)], "m": "fries", "o": "x"})
+                z += thick + r.uniform(0, 0.2)
+        else:
+            x = x0 + sh
+            while x < x1 - sh - thick:
+                L = r.uniform(5.5, 9.5)
+                lo = r.uniform(z0 + sh, max(z0 + sh, z1 - sh - L))
+                hi = min(lo + L, z1 - sh)
+                out.append({"b": [round(x, 2), round(y, 2), round(lo, 2), round(x + thick, 2), round(y + thick, 2), round(hi, 2)], "m": "fries", "o": "z"})
+                x += thick + r.uniform(0, 0.2)
     return out
 
-def dabs(seed, n, x0, x1, z0, z1, y0, h, m, size):
-    r = random.Random(seed)
-    out = []
-    for _ in range(n):
-        x = r.uniform(x0, x1 - size); z = r.uniform(z0, z1 - size)
-        out.append({"b": [round(x, 2), y0, round(z, 2), round(x + size, 2), y0 + h, round(z + size, 2)], "m": m})
+def strips_x(m, x0, x1, z, y0, h, w, gap_every=3):
+    """Linea de salsa a lo largo de x con pequenos cortes."""
+    out = []; x = x0; i = 0
+    while x < x1 - 0.5:
+        L = min(2.6 + (i % 2) * 0.8, x1 - x)
+        out.append({"b": [round(x, 2), y0, z, round(x + L, 2), y0 + h, round(z + w, 2)], "m": m})
+        x += L + 0.25; i += 1
     return out
 
-def zigzag(m, x0, x1, zc, y0, h=0.35, w=0.7, step=1.6):
+def bars_z(m, x0, x1, z0, z1, y0, h, step=1.9, w=0.75):
+    """Mayonesa en zigzag: barras cruzadas."""
     out = []; x = x0; k = 0
-    while x < x1 - 1.0:
-        out.append({"b": [round(x, 2), y0, round(zc - 1.0 + (0.4 if k % 2 else -0.0), 2), round(min(x + step, x1 - 0.2), 2), y0 + h, round(zc + 1.0 + (0.4 if k % 2 else 0.0), 2)], "m": m, "rot": ("y", 22.5 if k % 2 else -22.5)})
+    while x < x1 - w:
+        out.append({"b": [round(x, 2), y0, round(z0 + (0.3 if k % 2 else 0), 2), round(x + w, 2), y0 + h, round(z1 - (0.3 if k % 2 == 0 else 0), 2)], "m": m})
         x += step; k += 1
     return out
 
-FOODS = {
-    "hamburger": {"bites": 4, "x": (2.5, 13.5), "els": [
-        {"b": [3.4, 1.2, 3.4, 12.6, 2.0, 12.6], "m": "hotbun"},
-        {"b": [3.0, 2.0, 3.0, 13.0, 3.3, 13.0], "m": "hotbun"},
-        {"b": [3.3, 3.3, 3.3, 12.7, 3.6, 12.7], "m": "mayo"},
-        {"b": [2.2, 3.6, 2.6, 13.8, 3.9, 13.4], "m": "lettuce"},
-        {"b": [2.6, 3.9, 3.0, 13.4, 4.2, 13.0], "m": "lettuce", "rot": ("y", 22.5)},
-        {"b": [4.0, 4.2, 4.0, 12.0, 4.9, 12.0], "m": "tomato"},
-        {"b": [2.9, 4.9, 2.9, 13.1, 6.7, 13.1], "m": "patty"},
-        {"b": [3.2, 6.7, 3.2, 12.8, 7.1, 12.8], "m": "cheese", "rot": ("y", 45)},
-        {"b": [3.0, 7.1, 3.0, 13.0, 8.2, 13.0], "m": "bun"},
-        {"b": [3.5, 8.2, 3.5, 12.5, 9.2, 12.5], "m": "bun"},
-        {"b": [4.5, 9.2, 4.5, 11.5, 9.9, 11.5], "m": "bun"}]},
-    "french_fries": {"bites": 3, "x": (3, 13),
-        "els": stick_list(22, 3.2, 11.8, 3.5, 11.5, 4.2, 7.0, 1.2, 11)},
-    "completo": {"bites": 3, "x": (1.5, 14.5), "els": [
-        {"b": [2.0, 1.2, 5.0, 14.0, 2.4, 11.0], "m": "hotbun"},
-        {"b": [2.0, 2.4, 5.0, 14.0, 4.2, 5.9], "m": "hotbun"},
-        {"b": [2.0, 2.4, 10.1, 14.0, 4.2, 11.0], "m": "hotbun"},
-        {"b": [1.6, 2.4, 6.4, 14.4, 4.4, 9.6], "m": "sausage"},
-        {"b": [2.2, 4.4, 6.5, 13.8, 5.2, 9.5], "m": "avocado"}]
-        + dabs(3, 9, 2.6, 13.4, 6.6, 9.4, 5.2, 0.7, "tomato", 1.2)
-        + dabs(5, 7, 2.4, 13.6, 6.4, 9.6, 5.2, 0.5, "avocado", 1.6)
-        + zigzag("mayo", 2.4, 13.6, 8.0, 5.9)},
-    "salchipapas": {"bites": 5, "x": (2.5, 13.5), "els":
-        stick_list(18, 3.2, 11.8, 3.5, 11.5, 2.5, 4.5, 1.2, 23)
-        + [{"b": [round(x, 2), 4.6 + dy, round(z, 2), round(x + 2.4, 2), 5.3 + dy, round(z + 2.4, 2)], "m": "sausagecut", "rot": ("y", a)}
-           for (x, z, dy, a) in ((3.2, 4.2, 0, 22.5), (6.5, 7.6, 0.1, -22.5), (9.8, 4.4, 0, 22.5), (4.2, 9.4, 0.2, 0), (9.6, 9.6, 0.1, 22.5), (6.8, 3.4, 0.5, -22.5), (11.0, 6.8, 0.4, 0), (3.6, 6.6, 0.5, 22.5))]
-        + zigzag("ketchup", 3, 13, 6.0, 5.4) + zigzag("mayo", 3, 13, 9.6, 5.4) + zigzag("mustard", 3, 13, 7.9, 5.9, 0.3)},
-}
-# plato: base redonda por escalones con borde levantado; el piso queda a 0.6
-PLATE_EL = [
-    {"b": [3, 0, 1, 13, 0.6, 15], "m": "plate"},
-    {"b": [1, 0, 3, 15, 0.6, 13], "m": "plate"},
-    {"b": [2, 0, 2, 14, 0.6, 14], "m": "plate"},
-    {"b": [3.5, 0.6, 1.5, 12.5, 1.1, 2.4], "m": "plate"},
-    {"b": [3.5, 0.6, 13.6, 12.5, 1.1, 14.5], "m": "plate"},
-    {"b": [1.5, 0.6, 3.5, 2.4, 1.1, 12.5], "m": "plate"},
-    {"b": [13.6, 0.6, 3.5, 14.5, 1.1, 12.5], "m": "plate"},
-    {"b": [2.4, 0.6, 2.4, 3.5, 1.1, 3.5], "m": "plate"},
-    {"b": [12.5, 0.6, 2.4, 13.6, 1.1, 3.5], "m": "plate"},
-    {"b": [2.4, 0.6, 12.5, 3.5, 1.1, 13.6], "m": "plate"},
-    {"b": [12.5, 0.6, 12.5, 13.6, 1.1, 13.6], "m": "plate"},
-    {"b": [3.5, 0.5, 3.5, 12.5, 0.62, 12.5], "m": "plate_in"},
+HB = []
+HB += disc(8, 8, 5.2, 1.2, 2.4, "hotbun")                                   # pan de abajo
+HB += [{"b": [3.4, 2.4, 3.4, 12.6, 2.8, 12.6], "m": "mayo"}]                 # salsa
+HB += disc(8, 8, 5.7, 2.8, 3.3, "lettuce")                                   # lechuga base
+HB += [{"b": [2.0, 3.3, 5.0, 3.4, 3.8, 7.6], "m": "lettuce"}, {"b": [12.6, 3.3, 8.4, 14.0, 3.9, 11.0], "m": "lettuce"},
+       {"b": [6.0, 3.3, 12.6, 9.4, 3.8, 14.0], "m": "lettuce"}, {"b": [7.0, 3.3, 2.0, 10.4, 3.9, 3.4], "m": "lettuce"}]
+HB += disc(8, 8, 4.4, 3.3, 4.1, "tomato")                                    # tomate
+HB += disc(8, 8, 5.4, 4.1, 5.9, "patty")                                     # carne
+HB += [{"b": [2.7, 5.9, 2.7, 13.3, 6.25, 13.3], "m": "cheese"},              # queso (cuadrado, sobresale)
+       {"b": [2.7, 5.2, 2.7, 3.7, 5.9, 3.7], "m": "cheese"}, {"b": [12.3, 5.0, 12.3, 13.3, 5.9, 13.3], "m": "cheese"},
+       {"b": [2.7, 5.4, 12.3, 3.7, 5.9, 13.3], "m": "cheese"}]
+HB += disc(8, 8, 5.3, 6.25, 7.3, "bun")                                      # pan de arriba (cupula)
+HB += disc(8, 8, 4.7, 7.3, 8.2, "bun")
+HB += disc(8, 8, 3.8, 8.2, 8.9, "bun")
+HB += disc(8, 8, 2.6, 8.9, 9.3, "bun")
+
+COMPLETO = [
+    {"b": [2.0, 1.2, 5.0, 14.0, 2.2, 11.0], "m": "hotbun"},
+    {"b": [2.0, 2.2, 5.0, 14.0, 4.0, 5.9], "m": "hotbun"},
+    {"b": [2.0, 2.2, 10.1, 14.0, 4.0, 11.0], "m": "hotbun"},
+    {"b": [1.6, 2.2, 6.3, 14.4, 4.2, 9.7], "m": "sausage"},
+    {"b": [1.6, 4.2, 6.8, 14.4, 4.6, 9.2], "m": "sausage"},
+    {"b": [2.4, 4.6, 6.4, 13.6, 5.2, 9.6], "m": "avocado"},
+    {"b": [3.0, 5.2, 6.8, 7.0, 5.7, 9.2], "m": "avocado"},
+    {"b": [8.5, 5.2, 6.6, 12.8, 5.6, 9.4], "m": "avocado"},
 ]
-DY = -0.6  # la comida baja para apoyarse en el piso del plato
+for i, x in enumerate((3.0, 5.4, 7.8, 10.2, 12.0)):
+    COMPLETO.append({"b": [x, 5.2, 6.8 + (0.9 if i % 2 else 0), x + 1.3, 6.0, 8.1 + (0.9 if i % 2 else 0)], "m": "tomato"})
+COMPLETO += bars_z("mayo", 2.6, 13.4, 6.5, 9.5, 6.0, 0.35)
+
+FOODS = {
+    "hamburger": {"bites": 4, "x": (2.5, 13.5), "els": HB},
+    "french_fries": {"bites": 3, "x": (2.5, 13.5), "els": fries_pile(2.6, 13.4, 3.0, 13.0, 1.2, 11, layers=4)},
+    "completo": {"bites": 3, "x": (1.5, 14.5), "els": COMPLETO},
+    "salchipapas": {"bites": 5, "x": (2.5, 13.5), "els":
+        fries_pile(2.8, 13.2, 3.2, 12.8, 1.2, 23, layers=2)
+        + [e for (cx, cz) in ((4.6, 4.8), (8.2, 4.4), (11.4, 5.4), (6.4, 8.2), (10.0, 9.0), (5.0, 11.2), (9.0, 12.0))
+           for e in disc(cx, cz, 1.5, 3.2, 3.8, "sausagecut", k=0.55)]
+        + strips_x("ketchup", 3.4, 12.6, 6.4, 3.8, 0.4, 0.8) + strips_x("mayo", 3.4, 12.6, 10.4, 3.8, 0.4, 0.8)},
+}
+# plato bajo: piso a 0.5 y borde hasta 0.9
+PLATE_EL = [
+    {"b": [3, 0, 1, 13, 0.5, 15], "m": "plate"},
+    {"b": [1, 0, 3, 15, 0.5, 13], "m": "plate"},
+    {"b": [2, 0, 2, 14, 0.5, 14], "m": "plate"},
+    {"b": [3.5, 0.5, 1.4, 12.5, 0.9, 2.2], "m": "plate"},
+    {"b": [3.5, 0.5, 13.8, 12.5, 0.9, 14.6], "m": "plate"},
+    {"b": [1.4, 0.5, 3.5, 2.2, 0.9, 12.5], "m": "plate"},
+    {"b": [13.8, 0.5, 3.5, 14.6, 0.9, 12.5], "m": "plate"},
+    {"b": [2.2, 0.5, 2.2, 3.5, 0.9, 3.5], "m": "plate"},
+    {"b": [12.5, 0.5, 2.2, 13.8, 0.9, 3.5], "m": "plate"},
+    {"b": [2.2, 0.5, 12.5, 3.5, 0.9, 13.8], "m": "plate"},
+    {"b": [12.5, 0.5, 12.5, 13.8, 0.9, 13.8], "m": "plate"},
+    {"b": [3.5, 0.4, 3.5, 12.5, 0.52, 12.5], "m": "plate_in"},
+]
+DY = -0.5  # la comida baja para apoyarse en el piso del plato
+
+def face_uv(face, b):
+    x0, y0, z0, x1, y1, z1 = b
+    dx, dy, dz = x1 - x0, y1 - y0, z1 - z0
+    if face in ("up", "down"):
+        w, h, u0, v0 = dx, dz, x0, z0
+    elif face in ("north", "south"):
+        w, h, u0, v0 = dx, dy, x0, y0
+    else:
+        w, h, u0, v0 = dz, dy, z0, y0
+    u0 = min(max(u0, 0), 16 - min(w, 16)); v0 = min(max(v0, 0), 16 - min(h, 16))
+    return [round(u0, 2), round(v0, 2), round(u0 + min(w, 16), 2), round(v0 + min(h, 16), 2)]
 
 def element(e):
-    x0, y0, z0, x1, y1, z1 = e["b"]
+    b = e["b"]
     m = e["m"]
-    faces = {"up": {"uv": [0, 0, 16, 16], "texture": f"#{m}_top"}}
-    for f in ("down", "north", "south", "east", "west"):
-        faces[f] = {"uv": [0, 0, 16, 16], "texture": f"#{m}_side"}
-    el = {"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": faces}
-    rot = e.get("rot")
-    if rot:
-        ax, ang = rot
-        o = [(x0 + x1) / 2, (y0 + y1) / 2 if ax != "z" and ax != "x" else y0, (z0 + z1) / 2]
-        el["rotation"] = {"origin": o, "axis": ax, "angle": ang}
-    return el
+    o = e.get("o")
+    ends = {"x": ("east", "west"), "z": ("north", "south")}.get(o, ())
+    faces = {}
+    for f in ("up", "down", "north", "south", "east", "west"):
+        if f in ends or (f == "up" and not o):
+            tex = f"#{m}_top"
+        else:
+            tex = f"#{m}_side"
+        faces[f] = {"uv": face_uv(f, b), "texture": tex}
+    return {"from": list(b[:3]), "to": list(b[3:]), "faces": faces}
 
 def shift(e, dy):
     b = list(e["b"]); b[1] += dy; b[4] += dy
