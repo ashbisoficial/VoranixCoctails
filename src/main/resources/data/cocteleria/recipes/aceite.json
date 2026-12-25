@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "cocteleria:semilla_girasol"
+  },
+  {
+   "item": "cocteleria:semilla_girasol"
+  },
+  {
+   "item": "cocteleria:semilla_girasol"
+  },
+  {
+   "item": "cocteleria:semilla_girasol"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  }
+ ],
+ "result": {
+  "item": "cocteleria:aceite"
+ }
+}

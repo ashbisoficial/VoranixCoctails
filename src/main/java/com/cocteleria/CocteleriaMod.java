@@ -21,6 +21,7 @@ public class CocteleriaMod {
         ModEffects.EFFECTS.register(bus);
         ModFoods.init();
         com.cocteleria.bar.ModBar.init();
+        com.cocteleria.farm.ModFarm.init();
         ModBlocks.BLOCKS.register(bus);
         ModBlockEntities.TYPES.register(bus);
         ModEntities.ENTITIES.register(bus);

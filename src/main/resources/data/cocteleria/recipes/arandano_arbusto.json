@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "cocteleria:arandano"
+  },
+  {
+   "item": "minecraft:dirt"
+  }
+ ],
+ "result": {
+  "item": "cocteleria:arandano_arbusto"
+ }
+}

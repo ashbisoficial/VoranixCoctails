@@ -17,13 +17,17 @@ import net.minecraftforge.registries.RegistryObject;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 
 /** Ingredientes, cajas de suministro y libro de recetas. La lista sale de data/cocteleria/bar/ingredients.json. */
 public class ModBar {
     public static final Map<String, RegistryObject<Item>> INGREDIENTS = new LinkedHashMap<>();
     public static final Map<String, Integer> USES = new LinkedHashMap<>();
+    /** Ingredientes que entran en la coctelera (el aceite, por ejemplo, no). */
+    public static final Set<String> COCKTAIL = new HashSet<>();
 
     public static final RegistryObject<Item> RECIPE_BOOK =
             ModItems.ITEMS.register("recipe_book", () -> new RecipeBookItem(new Item.Properties().stacksTo(1)));
@@ -36,6 +40,7 @@ public class ModBar {
                 String id = o.get("id").getAsString();
                 int uses = o.get("uses").getAsInt();
                 register(id, uses);
+                if (!o.has("cocktail") || o.get("cocktail").getAsBoolean()) COCKTAIL.add(id);
             }
         } catch (Exception e) {
             throw new IllegalStateException("No se pudo leer ingredients.json", e);
@@ -60,6 +65,17 @@ public class ModBar {
     }
 
     public static boolean isIngredient(ResourceLocation id) {
-        return id != null && id.getNamespace().equals(CocteleriaMod.MODID) && INGREDIENTS.containsKey(id.getPath());
+        return id != null && id.getNamespace().equals(CocteleriaMod.MODID) && COCKTAIL.contains(id.getPath());
+    }
+
+    /** Gasta un uso de una botella; al terminarse devuelve una botella de vidrio vacía. */
+    public static void useBottle(net.minecraft.world.entity.player.Player p, net.minecraft.world.item.ItemStack held) {
+        if (held.getDamageValue() + 1 >= held.getMaxDamage()) {
+            held.shrink(1);
+            net.minecraft.world.item.ItemStack glass = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE);
+            if (!p.getInventory().add(glass)) p.drop(glass, false);
+        } else {
+            held.setDamageValue(held.getDamageValue() + 1);
+        }
     }
 }

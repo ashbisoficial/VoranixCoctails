@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "cocteleria:menta"
+  }
+ ],
+ "result": {
+  "item": "cocteleria:semilla_menta",
+  "count": 2
+ }
+}

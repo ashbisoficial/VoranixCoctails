@@ -38,7 +38,9 @@ ING = [
     ("naranja", "Naranja", "Orange", "citrus", (246, 150, 30), None),
     ("pina", "Piña", "Pineapple", "pineapple", (236, 184, 50), None),
     ("arandano", "Arándanos", "Cranberries", "berries", (176, 30, 56), None),
+    ("aceite", "Aceite", "Cooking Oil", "bottle", (226, 182, 44), (110, 170, 60)),
 ]
+NON_COCKTAIL = {"aceite"}
 BOTTLE_USES = 8
 
 RECIPES = {
@@ -207,7 +209,7 @@ for i, (iid, es, en, kind, color, accent) in enumerate(ING):
 
 # ---------- datos para Java y recetas ----------
 write(os.path.join(D, "bar/ingredients.json"), {"ingredients": [
-    {"id": iid, "uses": BOTTLE_USES if kind in ("bottle", "wine") else 0} for (iid, _, _, kind, _, _) in ING]})
+    {"id": iid, "uses": BOTTLE_USES if kind in ("bottle", "wine") else 0, "cocktail": iid not in NON_COCKTAIL} for (iid, _, _, kind, _, _) in ING]})
 for name, ings in RECIPES.items():
     write(os.path.join(D, f"cocktail_recipes/{name}.json"), {
         "ingredients": [f"cocteleria:{x}" for x in ings], "result": f"cocteleria:{name}"})

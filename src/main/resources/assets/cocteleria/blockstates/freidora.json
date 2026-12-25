@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "oil=0": {
+   "model": "cocteleria:block/fryer_0"
+  },
+  "oil=1": {
+   "model": "cocteleria:block/fryer_1"
+  },
+  "oil=2": {
+   "model": "cocteleria:block/fryer_1"
+  },
+  "oil=3": {
+   "model": "cocteleria:block/fryer_1"
+  },
+  "oil=4": {
+   "model": "cocteleria:block/fryer_1"
+  }
+ }
+}

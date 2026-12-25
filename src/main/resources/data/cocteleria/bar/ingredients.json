@@ -2,91 +2,118 @@
  "ingredients": [
   {
    "id": "ron",
-   "uses": 8
+   "uses": 8,
+   "cocktail": true
   },
   {
    "id": "vodka",
-   "uses": 8
+   "uses": 8,
+   "cocktail": true
   },
   {
    "id": "tequila",
-   "uses": 8
+   "uses": 8,
+   "cocktail": true
   },
   {
    "id": "whisky",
-   "uses": 8
+   "uses": 8,
+   "cocktail": true
   },
   {
    "id": "gin",
-   "uses": 8
+   "uses": 8,
+   "cocktail": true
   },
   {
    "id": "vino_tinto",
-   "uses": 8
+   "uses": 8,
+   "cocktail": true
   },
   {
    "id": "licor_naranja",
-   "uses": 8
+   "uses": 8,
+   "cocktail": true
   },
   {
    "id": "licor_cafe",
-   "uses": 8
+   "uses": 8,
+   "cocktail": true
   },
   {
    "id": "absenta",
-   "uses": 8
+   "uses": 8,
+   "cocktail": true
   },
   {
    "id": "curacao_azul",
-   "uses": 8
+   "uses": 8,
+   "cocktail": true
   },
   {
    "id": "granadina",
-   "uses": 8
+   "uses": 8,
+   "cocktail": true
   },
   {
    "id": "leche_coco",
-   "uses": 0
+   "uses": 0,
+   "cocktail": true
   },
   {
    "id": "cola",
-   "uses": 0
+   "uses": 0,
+   "cocktail": true
   },
   {
    "id": "soda",
-   "uses": 0
+   "uses": 0,
+   "cocktail": true
   },
   {
    "id": "azucar",
-   "uses": 0
+   "uses": 0,
+   "cocktail": true
   },
   {
    "id": "hielo",
-   "uses": 0
+   "uses": 0,
+   "cocktail": true
   },
   {
    "id": "menta",
-   "uses": 0
+   "uses": 0,
+   "cocktail": true
   },
   {
    "id": "limon",
-   "uses": 0
+   "uses": 0,
+   "cocktail": true
   },
   {
    "id": "lima",
-   "uses": 0
+   "uses": 0,
+   "cocktail": true
   },
   {
    "id": "naranja",
-   "uses": 0
+   "uses": 0,
+   "cocktail": true
   },
   {
    "id": "pina",
-   "uses": 0
+   "uses": 0,
+   "cocktail": true
   },
   {
    "id": "arandano",
-   "uses": 0
+   "uses": 0,
+   "cocktail": true
+  },
+  {
+   "id": "aceite",
+   "uses": 8,
+   "cocktail": false
   }
  ]
 }

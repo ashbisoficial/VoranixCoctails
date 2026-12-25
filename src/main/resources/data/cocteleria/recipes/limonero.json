@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "cocteleria:limon"
+  },
+  {
+   "item": "minecraft:dirt"
+  }
+ ],
+ "result": {
+  "item": "cocteleria:limonero"
+ }
+}
