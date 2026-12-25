@@ -29,7 +29,7 @@ public class ModFoods {
     }
 
     public static final RegistryObject<Block> HAMBURGER = plated("hamburger", 4, 2, 0.3F, 10.6);
-    public static final RegistryObject<Block> FRENCH_FRIES = plated("french_fries", 3, 2, 0.3F, 8.3);
+    public static final RegistryObject<Block> FRENCH_FRIES = plated("french_fries", 3, 2, 0.3F, 5.6);
     public static final RegistryObject<Block> COMPLETO = plated("completo", 3, 3, 0.3F, 6.6);
     public static final RegistryObject<Block> SALCHIPAPAS = plated("salchipapas", 5, 2, 0.3F, 6.0);
 

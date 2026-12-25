@@ -156,13 +156,15 @@ def _():
 
 @mat("fries")
 def _():
-    top = base(C(246, 222, 132), 14, 10, 10)
-    top *= (1 - 0.1 * radial(1.5))[..., None]
-    side = base(C(236, 184, 62), 22, 20, 12)
-    spots(side, 40, C(204, 140, 40), (2, 1))
-    spots(side, 26, C(252, 214, 110), (2, 2))
-    spots(side, 18, C(176, 106, 28), (1, 1))
-    spots(side, 14, C(255, 255, 250))
+    top = base(C(248, 226, 138), 12, 8, 8)          # extremo cortado: interior palido
+    d = np.minimum(np.minimum(XX, S - 1 - XX), np.minimum(YY, S - 1 - YY))
+    top[d < 5] = top[d < 5] * 0.85 + C(214, 150, 50) * 0.15
+    top[d < 2] = top[d < 2] * 0.6 + C(190, 120, 36) * 0.4
+    side = base(C(240, 190, 66), 20, 22, 12)
+    spots(side, 36, C(206, 140, 40), (3, 1))
+    spots(side, 22, C(180, 108, 30), (2, 1))
+    spots(side, 26, C(252, 218, 112), (2, 1))
+    spots(side, 16, C(255, 255, 248))
     return top, side
 
 @mat("sausage")
@@ -390,29 +392,33 @@ def disc(cx, cz, r, y0, y1, m, k=None):
         {"b": [cx - r + k, y0, cz + r - k, cx + r - k, y1, cz + r], "m": m},
     ]
 
-def fries_pile(x0, x1, z0, z1, y0, seed, layers=4, thick=1.0):
-    """Papas fritas acostadas: capas cruzadas (eje x, eje z, ...) que forman un monton."""
+def fries_pile(x0, x1, z0, z1, y0, seed, layers=6, thick=0.6):
+    """Papas fritas acostadas, como las reales: palitos finos (~1 cm) de 4-7 cm, algunos quebrados,
+    desparramados en capas con un poco de desorden, formando un monton bajo mas alto al centro."""
     r = random.Random(seed)
     out = []
     for li in range(layers):
-        sh = li * 1.1
-        y = y0 + li * thick
-        if li % 2 == 0:
-            z = z0 + sh
-            while z < z1 - sh - thick:
-                L = r.uniform(5.5, 9.5)
-                lo = r.uniform(x0 + sh, max(x0 + sh, x1 - sh - L))
-                hi = min(lo + L, x1 - sh)
-                out.append({"b": [round(lo, 2), round(y, 2), round(z, 2), round(hi, 2), round(y + thick, 2), round(z + thick, 2)], "m": "fries", "o": "x"})
-                z += thick + r.uniform(0, 0.2)
-        else:
-            x = x0 + sh
-            while x < x1 - sh - thick:
-                L = r.uniform(5.5, 9.5)
-                lo = r.uniform(z0 + sh, max(z0 + sh, z1 - sh - L))
-                hi = min(lo + L, z1 - sh)
-                out.append({"b": [round(x, 2), round(y, 2), round(lo, 2), round(x + thick, 2), round(y + thick, 2), round(hi, 2)], "m": "fries", "o": "z"})
-                x += thick + r.uniform(0, 0.2)
+        sh = li * 0.9
+        ax0, ax1, az0, az1 = x0 + sh, x1 - sh, z0 + sh, z1 - sh
+        if ax1 - ax0 < 3 or az1 - az0 < 3:
+            break
+        n = int((ax1 - ax0) * (az1 - az0) / (thick * 4.0) * (0.95 if li == 0 else 0.7))
+        main = "x" if li % 2 == 0 else "z"
+        for _ in range(n):
+            axis = main if r.random() < 0.75 else ("z" if main == "x" else "x")
+            L = r.uniform(1.4, 2.6) if r.random() < 0.12 else r.uniform(3.2, 5.8)
+            w = thick * r.uniform(0.85, 1.15)
+            h = thick * r.uniform(0.9, 1.1)
+            y = y0 + li * thick + r.uniform(0, 0.12)
+            if axis == "x":
+                lo = r.uniform(ax0, max(ax0, ax1 - L)); hi = min(lo + L, ax1)
+                z = r.uniform(az0, az1 - w)
+                b = [lo, y, z, hi, y + h, z + w]
+            else:
+                lo = r.uniform(az0, max(az0, az1 - L)); hi = min(lo + L, az1)
+                x = r.uniform(ax0, ax1 - w)
+                b = [x, y, lo, x + w, y + h, hi]
+            out.append({"b": [round(v, 2) for v in b], "m": "fries", "o": axis})
     return out
 
 def strips_x(m, x0, x1, z, y0, h, w, gap_every=3):
@@ -464,10 +470,10 @@ COMPLETO += bars_z("mayo", 2.6, 13.4, 6.5, 9.5, 6.0, 0.35)
 
 FOODS = {
     "hamburger": {"bites": 4, "x": (2.5, 13.5), "els": HB},
-    "french_fries": {"bites": 3, "x": (2.5, 13.5), "els": fries_pile(2.6, 13.4, 3.0, 13.0, 1.2, 11, layers=4)},
+    "french_fries": {"bites": 3, "x": (2.5, 13.5), "els": fries_pile(2.4, 13.6, 2.8, 13.2, 1.2, 11, layers=7)},
     "completo": {"bites": 3, "x": (1.5, 14.5), "els": COMPLETO},
     "salchipapas": {"bites": 5, "x": (2.5, 13.5), "els":
-        fries_pile(2.8, 13.2, 3.2, 12.8, 1.2, 23, layers=2)
+        fries_pile(2.6, 13.4, 3.0, 13.0, 1.2, 23, layers=3)
         + [e for (cx, cz) in ((4.6, 4.8), (8.2, 4.4), (11.4, 5.4), (6.4, 8.2), (10.0, 9.0), (5.0, 11.2), (9.0, 12.0))
            for e in disc(cx, cz, 1.5, 3.2, 3.8, "sausagecut", k=0.55)]
         + strips_x("ketchup", 3.4, 12.6, 6.4, 3.8, 0.4, 0.8) + strips_x("mayo", 3.4, 12.6, 10.4, 3.8, 0.4, 0.8)},
