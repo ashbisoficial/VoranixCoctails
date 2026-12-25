@@ -73,3 +73,11 @@ Un jugador toma el rol de **crupier** (staff) y controla la mesa: reparte la ron
 - **Coctelera** (bloque existente): clic derecho con un ingrediente lo agrega (máx. 6, las botellas gastan un uso); clic derecho con un **vaso vacío** sirve el cóctel si la mezcla es una receta; mano vacía muestra el contenido; agachado + mano vacía la vacía.
 - **Recetas** en `data/cocteleria/cocktail_recipes/*.json` (se pueden agregar o cambiar con un datapack). El **Libro de recetas** o `/receta [nombre]` las muestran en el chat. El orden no importa.
 - Se regenera con `python3 tools/gen_bar.py`.
+
+## Cultivos y preparaciones
+
+- **Frutales**: Limonero, Limero, Naranjo y Arbusto de arándanos (bloques que crecen solos en 3 etapas sobre tierra o pasto; clic derecho cuando están maduros para cosechar; sirve hueso de hueso/harina de huesos). Se obtienen con `fruta + tierra` en la mesa de crafteo.
+- **Cultivos**: Menta y Girasol, con semillas sobre tierra labrada (semilla de menta = menta en crafteo; semilla de girasol = girasol de vanilla).
+- **Hielo**: hielo de vanilla -> 4 hielo; bloque de nieve -> 2 hielo.
+- **Papas fritas**: Cuchillo de cocina (hierro + palo) + papa -> 2 papas cortadas (el cuchillo pierde un uso). **Aceite**: 4 semillas de girasol + botella de vidrio. **Freidora** (6 hierros + balde): clic derecho con aceite la llena (4 usos), con papas cortadas da *papas fritas*; clic derecho con ellas a un plato vacío sirve el plato.
+- El aceite tiene caja de suministro para venderlo en supermercados. Se regenera con `python3 tools/gen_farm.py`.
