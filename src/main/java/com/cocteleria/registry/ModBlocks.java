@@ -57,19 +57,19 @@ public class ModBlocks {
             null);
 
     public static final RegistryObject<Block> SHORT_GLASS = decor("short_glass", SoundType.GLASS, false, null,
-            new double[][]{{5, 0, 5, 11, 6, 11}},
+            new double[][]{{4.75, 0, 4.75, 11.25, 7.2, 11.25}},
             null);
 
     public static final RegistryObject<Block> TALL_GLASS = decor("tall_glass", SoundType.GLASS, false, null,
-            new double[][]{{5.5, 0, 5.5, 10.5, 9, 10.5}},
+            new double[][]{{4.75, 0, 4.75, 11.25, 11.7, 11.25}},
             null);
 
     public static final RegistryObject<Block> COCKTAIL_GLASS = decor("cocktail_glass", SoundType.GLASS, false, null,
-            new double[][]{{5.5, 0, 5.5, 10.5, 0.6, 10.5}, {7.5, 0.6, 7.5, 8.5, 5.2, 8.5}, {3.5, 5.2, 3.5, 12.5, 9.2, 12.5}},
+            new double[][]{{4.1, 0, 4.1, 11.9, 0.8, 11.9}, {7.3, 0.8, 7.3, 8.7, 7.2, 8.7}, {1.5, 7.2, 1.5, 14.5, 13.2, 14.5}},
             null);
 
     public static final RegistryObject<Block> WINE_GLASS = decor("wine_glass", SoundType.GLASS, false, null,
-            new double[][]{{6, 0, 6, 10, 0.6, 10}, {7.5, 0.6, 7.5, 8.5, 5, 8.5}, {5.5, 5, 5.5, 10.5, 11.5, 10.5}},
+            new double[][]{{4.1, 0, 4.1, 11.9, 0.8, 11.9}, {7.3, 0.8, 7.3, 8.7, 7.2, 8.7}, {3.3, 7.2, 3.3, 12.7, 15.9, 12.7}},
             null);
 
     public static final RegistryObject<Block> JIGGER = decor("jigger", SoundType.METAL, false, null,

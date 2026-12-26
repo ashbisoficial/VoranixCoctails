@@ -146,7 +146,7 @@ def tiers_curve(y0, pts):
     return [(y0 + i * 0.0, 0, 0) for i in range(0)] or pts
 
 TIERS = {
-    "margarita": (5.2, [(5.2, 6.2, 1.5), (6.2, 7.2, 2.5), (7.2, 8.2, 3.5), (8.2, 9.2, 4.5)]),  # = copa de coctel decorativa
+    "margarita": (5.5, [(5.5, 6.1, 1.6), (6.1, 6.7, 2.6), (6.7, 7.3, 3.5), (7.3, 8.0, 4.2), (8.0, 8.8, 4.7), (8.8, 9.6, 5.0), (9.6, 10.1, 5.0)]),
     "hurricane": (5.0, [(5.0, 6.0, 2.0), (6.0, 7.0, 3.0), (7.0, 8.5, 3.6), (8.5, 10.0, 3.7), (10.0, 11.0, 3.3), (11.0, 12.0, 2.8)]),
     "martini": (6.0, [(6.0 + i * 0.65, 6.65 + i * 0.65, 1.0 + i * 0.7) for i in range(8)]),
     "wine": (5.5, [(5.5, 6.3, 2.2), (6.3, 7.5, 3.0), (7.5, 9.0, 3.5), (9.0, 10.5, 3.6), (10.5, 11.5, 3.3), (11.5, 12.2, 2.8)]),
@@ -237,7 +237,7 @@ for i, cid in enumerate(IDS):
             for e in build(cid, f):
                 e = json.loads(json.dumps(e))
                 for k in ("from", "to"):
-                    sc = 1.0 if SPEC[cid][0] == "margarita" else SC
+                    sc = SC
                     e[k][0] = 8 + (e[k][0] - 8) * sc; e[k][2] = 8 + (e[k][2] - 8) * sc; e[k][1] *= sc
                 e["from"][1] += dy; e["to"][1] += dy
                 els.append(e)
