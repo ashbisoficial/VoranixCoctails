@@ -80,21 +80,15 @@ public class PalmFeature extends Feature<NoneFeatureConfiguration> {
         // corona de frondas: sube y luego cuelga hacia afuera
         frond(level, frond, top.above(), 1);
         frond(level, frond, top.above(2), 2);
-        int[] cardY = {1, 1, 0, -1};
+        int[] cardY = {1, 1, 0, -1, -2};
         for (int[] d : CARD) {
-            for (int i = 1; i <= 4; i++) {
-                BlockPos p = top.offset(d[0] * i, cardY[i - 1], d[1] * i);
-                frond(level, frond, p, i + 1);
-                if (i == 2 || i == 3) {
-                    int py = i == 2 ? 0 : -1;
-                    frond(level, frond, top.offset(d[0] * i + d[1], py, d[1] * i + d[0]), i + 2);
-                    frond(level, frond, top.offset(d[0] * i - d[1], py, d[1] * i - d[0]), i + 2);
-                }
+            for (int i = 1; i <= 5; i++) {
+                frond(level, frond, top.offset(d[0] * i, cardY[i - 1], d[1] * i), i + 1);
             }
         }
-        int[] diagY = {1, 0, -1};
+        int[] diagY = {1, 0, -1, -2};
         for (int[] d : DIAG) {
-            for (int i = 1; i <= 3; i++) {
+            for (int i = 1; i <= 4; i++) {
                 frond(level, frond, top.offset(d[0] * i, diagY[i - 1], d[1] * i), i + 2);
             }
         }
