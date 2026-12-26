@@ -214,6 +214,31 @@ for name, ings in RECIPES.items():
     write(os.path.join(D, f"cocktail_recipes/{name}.json"), {
         "ingredients": [f"cocteleria:{x}" for x in ings], "result": f"cocteleria:{name}"})
 
+# ---------- recetas de crafteo del alcohol y mezcladores ----------
+os.makedirs(os.path.join(D, "recipes"), exist_ok=True)
+GB = "minecraft:glass_bottle"
+CRAFT = {
+    "ron": ["minecraft:sugar_cane"] * 3 + ["minecraft:sugar", GB],
+    "vodka": ["minecraft:potato"] * 3 + [GB],
+    "tequila": ["minecraft:cactus"] * 3 + [GB],
+    "whisky": ["minecraft:wheat"] * 3 + [GB],
+    "gin": ["minecraft:sweet_berries"] * 2 + ["minecraft:wheat"] * 2 + [GB],
+    "vino_tinto": ["minecraft:sweet_berries"] * 3 + [GB],
+    "licor_naranja": ["cocteleria:naranja"] * 2 + ["minecraft:sugar", GB],
+    "licor_cafe": ["minecraft:cocoa_beans"] * 2 + ["minecraft:sugar", GB],
+    "absenta": ["minecraft:fern"] * 2 + ["minecraft:sugar", GB],
+    "curacao_azul": ["cocteleria:naranja", "minecraft:blue_dye", "minecraft:sugar", GB],
+    "granadina": ["minecraft:sweet_berries"] * 2 + ["minecraft:sugar", GB],
+    "cola": ["minecraft:sugar"] * 2 + ["minecraft:cocoa_beans", GB],
+    "soda": ["minecraft:snowball", GB],
+    "leche_coco": ["minecraft:milk_bucket", "minecraft:sugar"],
+    "azucar": ["minecraft:sugar"],
+    "recipe_book": ["minecraft:book", GB],
+}
+for rid, ings in CRAFT.items():
+    write(os.path.join(D, f"recipes/{rid}.json"), {"type": "minecraft:crafting_shapeless",
+          "ingredients": [{"item": i} for i in ings], "result": {"item": f"cocteleria:{rid}"}})
+
 # ---------- lang ----------
 EXTRA = {
     "es": {"recipe_book": "Libro de recetas", "crate_prefix": "Caja de", "tooltip.crate": "Clic derecho con la mano vacía para sacar uno",

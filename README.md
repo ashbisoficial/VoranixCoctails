@@ -81,3 +81,6 @@ Un jugador toma el rol de **crupier** (staff) y controla la mesa: reparte la ron
 - **Hielo**: hielo de vanilla -> 4 hielo; bloque de nieve -> 2 hielo.
 - **Papas fritas**: Cuchillo de cocina (hierro + palo) + papa -> 2 papas cortadas (el cuchillo pierde un uso). **Aceite**: 4 semillas de girasol + botella de vidrio. **Freidora** (6 hierros + balde): clic derecho con aceite la llena (4 usos), con papas cortadas da *papas fritas*; clic derecho con ellas a un plato vacío sirve el plato.
 - El aceite tiene caja de suministro para venderlo en supermercados. Se regenera con `python3 tools/gen_farm.py`.
+
+## Alcohol y mezcladores (crafteo)
+Todo se hace con una **botella de vidrio** más: ron (3 caña de azúcar + azúcar), vodka (3 papas), tequila (3 cactus), whisky (3 trigo), gin (2 bayas dulces + 2 trigo), vino tinto (3 bayas dulces), licor de naranja (2 naranjas + azúcar), licor de café (2 cacao + azúcar), absenta (2 helechos + azúcar), curazao azul (naranja + tinte azul + azúcar), granadina (2 bayas + azúcar), cola (2 azúcar + cacao), agua con gas (bola de nieve). Leche de coco: balde de leche + azúcar. Libro de recetas: libro + botella. Las recetas se desbloquean al entrar al servidor.

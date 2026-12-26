@@ -42,6 +42,16 @@ import java.util.Optional;
 public class BarEvents {
     public static final int MAX_INGREDIENTS = 6;
 
+    /** Al entrar, desbloquea todas las recetas de crafteo del mod (alcohol, cuchillo, freidora...) en el libro de recetas. */
+    @SubscribeEvent
+    public static void onLogin(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) {
+        if (e.getEntity() instanceof ServerPlayer sp) {
+            var list = sp.getServer().getRecipeManager().getRecipes().stream()
+                    .filter(r -> r.getId().getNamespace().equals(CocteleriaMod.MODID)).toList();
+            sp.awardRecipes(list);
+        }
+    }
+
     @SubscribeEvent
     public static void onReload(AddReloadListenerEvent e) {
         e.addListener(CocktailRecipes.INSTANCE);
