@@ -151,7 +151,7 @@ loot("girasol_cultivo", [
 # ---------------- arboles frutales (limonero, limero, naranjo, arandano) ----------------
 TREES = {
     "limonero": ("Limonero", "Lemon Tree", (250, 220, 50)),
-    "limero": ("Limero", "Lime Tree", (120, 196, 56)),
+    "limero": ("Limero", "Lime Tree", (190, 226, 48)),
     "naranjo": ("Naranjo", "Orange Tree", (246, 150, 30)),
     "arandano_arbusto": ("Arbusto de arándanos", "Cranberry Bush", (176, 30, 56)),
     "pinera": ("Piñera", "Pineapple Plant", (236, 184, 50)),
@@ -184,6 +184,64 @@ bark = np.zeros((S, S, 4)) + np.array((96, 66, 38, 255), float)
 bark[..., :3] += ((rng.random((S, S)) - 0.5) * 22)[..., None]
 for x in range(0, S, 4): bark[:, x, :3] *= 0.8
 save_png(os.path.join(A, "textures/block/fruit_bark.png"), bark, "RGBA")
+PAL = [(34, 88, 26), (48, 116, 36), (64, 144, 46), (86, 172, 58)]
+def leaf16(fruit, age, seed):
+    """Hojas estilo vanilla: 16x16, 4 verdes en manchas, algunos huecos; fruta de 2x2 px con brillo (como las flores de azalea)."""
+    r = np.random.default_rng(seed)
+    g = r.random((16, 16))
+    out = np.zeros((16, 16, 4))
+    for y in range(16):
+        for x in range(16):
+            v = g[y, x] * 0.55 + g[(y + 1) % 16, x] * 0.15 + g[y, (x + 1) % 16] * 0.15 + g[(y + 1) % 16, (x + 1) % 16] * 0.15
+            out[y, x, :3] = PAL[min(3, int(v * 4.2))]; out[y, x, 3] = 255
+    holes = r.random((16, 16)) < 0.09
+    spots = []
+    for _ in range(40):
+        x, y = int(r.integers(1, 14)), int(r.integers(1, 14))
+        if all(abs(x - a) > 4 or abs(y - b) > 4 for a, b in spots):
+            spots.append((x, y))
+        if len(spots) >= 4:
+            break
+    for x, y in spots:
+        holes[y:y + 2, x:x + 2] = False
+    out[holes, 3] = 0
+    for x, y in spots:
+        if age == 0:
+            out[y, x, :3] = (250, 250, 240); out[y, x, 3] = 255
+        elif age == 1:
+            for dx in (0, 1):
+                out[y, x + dx, :3] = (132, 190, 70); out[y, x + dx, 3] = 255
+        else:
+            for dx in (0, 1):
+                for dy in (0, 1):
+                    c = fruit
+                    if (dx, dy) == (0, 0): c = tuple(min(255, int(v * 1.3)) for v in fruit)
+                    if (dx, dy) == (1, 1): c = tuple(int(v * 0.72) for v in fruit)
+                    out[y + dy, x + dx, :3] = c; out[y + dy, x + dx, 3] = 255
+    return out
+
+def sapling16(fruit, seed):
+    """Brote estilo sapling de roble: matita de hojas con tallo corto."""
+    r = np.random.default_rng(seed)
+    cv = np.zeros((16, 16, 4))
+    rows = {2: (6, 9), 3: (4, 11), 4: (3, 12), 5: (2, 13), 6: (3, 12), 7: (4, 11), 8: (5, 10)}
+    for y, (a, b) in rows.items():
+        for x in range(a, b + 1):
+            idx = 2 if (x + y) % 3 else 1
+            if x <= a + 1 and y <= 4: idx = 3
+            if y >= 7 or x >= b - 1: idx = 0 if r.random() < 0.55 else 1
+            cv[y, x, :3] = PAL[idx]; cv[y, x, 3] = 255
+    for y in range(9, 14):
+        for x in (7, 8):
+            cv[y, x, :3] = (92, 64, 36) if x == 7 else (68, 46, 26); cv[y, x, 3] = 255
+    for (x, y) in ((5, 10), (6, 10), (9, 11), (10, 11)):
+        cv[y, x, :3] = PAL[2]; cv[y, x, 3] = 255
+    for (x, y) in ((5, 4), (9, 6)):
+        cv[y, x, :3] = fruit; cv[y, x, 3] = 255
+        cv[y + 1, x, :3] = tuple(int(v * 0.72) for v in fruit); cv[y + 1, x, 3] = 255
+    return cv
+leaf_tex = lambda fruit, age, seed: leaf16(fruit, age, seed)
+
 BIG = ("limonero", "limero", "naranjo")
 FRUIT_OF = {"limonero": "limon", "limero": "lima", "naranjo": "naranja"}
 for i, (bid, (es, en, fruit)) in enumerate(TREES.items()):
@@ -195,15 +253,8 @@ for i, (bid, (es, en, fruit)) in enumerate(TREES.items()):
         write(os.path.join(A, f"blockstates/{bid}_leaves.json"), {"multipart": [
             {"when": {"age": str(a)}, "apply": {"model": f"cocteleria:block/{bid}_leaves_{a}"}} for a in range(3)]})
         write(os.path.join(A, f"models/item/{bid}_leaves.json"), {"parent": f"cocteleria:block/{bid}_leaves_2"})
-        # brote (sapling)
-        sp = np.zeros((S, S, 4))
-        paint(sp, mask_of(lambda d: d.rectangle([15, 14, 16, 30], fill=255)), (96, 66, 38), grad=0.1, noise=8, seed=900 + i)
-        for k, (cx, cy) in enumerate(((10, 12), (21, 11), (15, 7), (9, 18), (22, 18))):
-            paint(sp, mask_of(lambda d, cx=cx, cy=cy: d.ellipse([cx - 4, cy - 3, cx + 4, cy + 3], fill=255)), (60 + k * 6, 150, 56), grad=0.3, noise=14, seed=910 + i * 7 + k)
-        for fx, fy in ((15, 10), (22, 17), (9, 17)):
-            for ddx in (0, 1):
-                for ddy in (0, 1):
-                    dot(sp, fx + ddx, fy + ddy, fruit)
+        # brote (sapling) estilo vanilla
+        sp = sapling16(fruit, 900 + i)
         save_png(os.path.join(A, f"textures/block/brote_{bid}.png"), sp, "RGBA")
         write(os.path.join(A, f"models/block/brote_{bid}.json"), {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout",
               "textures": {"cross": f"cocteleria:block/brote_{bid}"}})
