@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "cocteleria:coco"
+  },
+  {
+   "item": "minecraft:sand"
+  }
+ ],
+ "result": {
+  "item": "cocteleria:brote_palmera"
+ }
+}

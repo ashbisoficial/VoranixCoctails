@@ -155,6 +155,7 @@ TREES = {
     "naranjo": ("Naranjo", "Orange Tree", (246, 150, 30)),
     "arandano_arbusto": ("Arbusto de arándanos", "Cranberry Bush", (176, 30, 56)),
     "pinera": ("Piñera", "Pineapple Plant", (236, 184, 50)),
+    "palmera": ("Palmera", "Palm Tree", (112, 72, 38)),
 }
 def leaf_tex(fruit, age, seed):
     r = np.random.default_rng(seed)
@@ -185,7 +186,7 @@ bark[..., :3] += ((rng.random((S, S)) - 0.5) * 22)[..., None]
 for x in range(0, S, 4): bark[:, x, :3] *= 0.8
 save_png(os.path.join(A, "textures/block/fruit_bark.png"), bark, "RGBA")
 PAL = [(34, 88, 26), (48, 116, 36), (64, 144, 46), (86, 172, 58)]
-def leaf16(fruit, age, seed):
+def leaf16(fruit, age, seed, pal=None, hole_p=0.09):
     """Hojas estilo vanilla: 16x16, 4 verdes en manchas, algunos huecos; fruta de 2x2 px con brillo (como las flores de azalea)."""
     r = np.random.default_rng(seed)
     g = r.random((16, 16))
@@ -193,8 +194,8 @@ def leaf16(fruit, age, seed):
     for y in range(16):
         for x in range(16):
             v = g[y, x] * 0.55 + g[(y + 1) % 16, x] * 0.15 + g[y, (x + 1) % 16] * 0.15 + g[(y + 1) % 16, (x + 1) % 16] * 0.15
-            out[y, x, :3] = PAL[min(3, int(v * 4.2))]; out[y, x, 3] = 255
-    holes = r.random((16, 16)) < 0.09
+            out[y, x, :3] = (pal or PAL)[min(3, int(v * 4.2))]; out[y, x, 3] = 255
+    holes = r.random((16, 16)) < hole_p
     spots = []
     for _ in range(40):
         x, y = int(r.integers(1, 14)), int(r.integers(1, 14))
@@ -240,10 +241,11 @@ def sapling16(fruit, seed):
         cv[y, x, :3] = fruit; cv[y, x, 3] = 255
         cv[y + 1, x, :3] = tuple(int(v * 0.72) for v in fruit); cv[y + 1, x, 3] = 255
     return cv
-leaf_tex = lambda fruit, age, seed: leaf16(fruit, age, seed)
+PALM_PAL = [(48, 104, 28), (74, 134, 36), (104, 164, 46), (140, 192, 64)]
+leaf_tex = lambda fruit, age, seed: leaf16(fruit, age, seed, PALM_PAL if fruit == (112, 72, 38) else None, 0.2 if fruit == (112, 72, 38) else 0.09)
 
-BIG = ("limonero", "limero", "naranjo")
-FRUIT_OF = {"limonero": "limon", "limero": "lima", "naranjo": "naranja"}
+BIG = ("limonero", "limero", "naranjo", "palmera")
+FRUIT_OF = {"limonero": "limon", "limero": "lima", "naranjo": "naranja", "palmera": "coco"}
 for i, (bid, (es, en, fruit)) in enumerate(TREES.items()):
     if bid in BIG:
         for age in range(3):
@@ -268,14 +270,26 @@ for i, (bid, (es, en, fruit)) in enumerate(TREES.items()):
             {"rolls": 1, "bonus_rolls": 0, "entries": [entry(f"cocteleria:{FRUIT_OF[bid]}", 1, 2)], "conditions": [cond_age(f"{bid}_leaves", 2)]},
             {"rolls": 1, "bonus_rolls": 0, "entries": [entry("minecraft:stick", 1, 2)], "conditions": [{"condition": "minecraft:random_chance", "chance": 0.03}]}]})
         os.makedirs(os.path.join(D, "worldgen/configured_feature"), exist_ok=True)
+        palm = bid == "palmera"
         write(os.path.join(D, f"worldgen/configured_feature/{bid}.json"), {"type": "minecraft:tree", "config": {
-            "trunk_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:oak_log", "Properties": {"axis": "y"}}},
-            "trunk_placer": {"type": "minecraft:straight_trunk_placer", "base_height": 4, "height_rand_a": 1, "height_rand_b": 0},
+            "trunk_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:jungle_log" if palm else "minecraft:oak_log", "Properties": {"axis": "y"}}},
+            "trunk_placer": {"type": "minecraft:straight_trunk_placer", "base_height": 6 if palm else 4, "height_rand_a": 2 if palm else 1, "height_rand_b": 0},
             "foliage_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": f"cocteleria:{bid}_leaves"}},
-            "foliage_placer": {"type": "minecraft:blob_foliage_placer", "radius": 2, "offset": 0, "height": 3},
+            "foliage_placer": ({"type": "minecraft:acacia_foliage_placer", "radius": 2, "offset": 0} if palm else
+                               {"type": "minecraft:blob_foliage_placer", "radius": 2, "offset": 0, "height": 3}),
             "minimum_size": {"type": "minecraft:two_layers_feature_size", "limit": 1, "lower_size": 0, "upper_size": 1},
-            "dirt_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:dirt"}},
+            "dirt_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:sand" if palm else "minecraft:dirt"}},
             "decorators": [], "ignore_vines": True}})
+        if palm:
+            os.makedirs(os.path.join(D, "worldgen/placed_feature"), exist_ok=True)
+            os.makedirs(os.path.join(D, "forge/biome_modifier"), exist_ok=True)
+            write(os.path.join(D, "worldgen/placed_feature/palmera_playa.json"), {"feature": "cocteleria:palmera", "placement": [
+                {"type": "minecraft:rarity_filter", "chance": 5}, {"type": "minecraft:in_square"},
+                {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
+                {"type": "minecraft:block_predicate_filter", "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:sand", "offset": [0, -1, 0]}},
+                {"type": "minecraft:biome"}]})
+            write(os.path.join(D, "forge/biome_modifier/palmeras_playa.json"), {"type": "forge:add_features", "biomes": "#minecraft:is_beach",
+                  "features": "cocteleria:palmera_playa", "step": "vegetal_decoration"})
         continue
     for age in range(3):
         save_png(os.path.join(A, f"textures/block/{bid}_leaves_{age}.png"), leaf_tex(fruit, age, 700 + i * 10 + age), "RGBA")
@@ -327,9 +341,9 @@ recipe("aceite", {"type": "minecraft:crafting_shapeless", "ingredients": [it("co
 recipe("freidora", {"type": "minecraft:crafting_shaped", "pattern": ["I I", "IBI", "III"], "key": {"I": it("minecraft:iron_ingot"), "B": it("minecraft:bucket")}, "result": {"item": "cocteleria:freidora"}})
 recipe("semilla_menta", {"type": "minecraft:crafting_shapeless", "ingredients": [it("cocteleria:menta")], "result": {"item": "cocteleria:semilla_menta", "count": 2}})
 recipe("semilla_girasol", {"type": "minecraft:crafting_shapeless", "ingredients": [it("minecraft:sunflower")], "result": {"item": "cocteleria:semilla_girasol", "count": 2}})
-for bid, fr in (("limonero", "limon"), ("limero", "lima"), ("naranjo", "naranja"), ("arandano_arbusto", "arandano"), ("pinera", "pina")):
+for bid, fr in (("limonero", "limon"), ("limero", "lima"), ("naranjo", "naranja"), ("arandano_arbusto", "arandano"), ("pinera", "pina"), ("palmera", "coco")):
     out = f"cocteleria:brote_{bid}" if bid in BIG else f"cocteleria:{bid}"
-    recipe(bid, {"type": "minecraft:crafting_shapeless", "ingredients": [it(f"cocteleria:{fr}"), it("minecraft:dirt")], "result": {"item": out}})
+    recipe(bid, {"type": "minecraft:crafting_shapeless", "ingredients": [it(f"cocteleria:{fr}"), it("minecraft:sand" if bid == "palmera" else "minecraft:dirt")], "result": {"item": out}})
 # primera planta sin tener la fruta: con cosas de vanilla
 def sh(name, ings, res):
     recipe(name, {"type": "minecraft:crafting_shapeless", "ingredients": [it(i) for i in ings], "result": {"item": res}})
@@ -338,6 +352,7 @@ sh("limero_inicial", ["minecraft:oak_sapling", "minecraft:lime_dye", "minecraft:
 sh("naranjo_inicial", ["minecraft:oak_sapling", "minecraft:orange_dye", "minecraft:dirt"], "cocteleria:brote_naranjo")
 sh("arandano_inicial", ["minecraft:sweet_berries", "minecraft:dirt"], "cocteleria:arandano_arbusto")
 sh("pinera_inicial", ["minecraft:cactus", "minecraft:yellow_dye", "minecraft:dirt"], "cocteleria:pinera")
+sh("palmera_inicial", ["minecraft:jungle_sapling", "minecraft:sand"], "cocteleria:brote_palmera")
 sh("semilla_menta_inicial", ["minecraft:wheat_seeds", "minecraft:fern"], "cocteleria:semilla_menta")
 
 # ---------------- lang ----------------

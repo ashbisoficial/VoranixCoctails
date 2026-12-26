@@ -114,6 +114,11 @@
    "id": "aceite",
    "uses": 8,
    "cocktail": false
+  },
+  {
+   "id": "coco",
+   "uses": 0,
+   "cocktail": false
   }
  ]
 }

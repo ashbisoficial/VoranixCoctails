@@ -157,5 +157,11 @@
  "block.cocteleria.limero_leaves": "Hojas de limero",
  "block.cocteleria.brote_limero": "Brote de limero",
  "block.cocteleria.naranjo_leaves": "Hojas de naranjo",
- "block.cocteleria.brote_naranjo": "Brote de naranjo"
+ "block.cocteleria.brote_naranjo": "Brote de naranjo",
+ "item.cocteleria.coco": "Coco",
+ "block.cocteleria.crate_coco": "Caja de coco",
+ "block.cocteleria.palmera": "Palmera",
+ "item.cocteleria.palmera": "Palmera",
+ "block.cocteleria.palmera_leaves": "Hojas de palmera",
+ "block.cocteleria.brote_palmera": "Brote de palmera"
 }

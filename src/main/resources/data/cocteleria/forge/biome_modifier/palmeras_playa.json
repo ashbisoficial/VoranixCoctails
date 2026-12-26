@@ -1,0 +1,6 @@
+{
+ "type": "forge:add_features",
+ "biomes": "#minecraft:is_beach",
+ "features": "cocteleria:palmera_playa",
+ "step": "vegetal_decoration"
+}

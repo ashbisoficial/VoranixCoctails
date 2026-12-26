@@ -39,8 +39,9 @@ ING = [
     ("pina", "Piña", "Pineapple", "pineapple", (236, 184, 50), None),
     ("arandano", "Arándanos", "Cranberries", "berries", (176, 30, 56), None),
     ("aceite", "Aceite", "Cooking Oil", "bottle", (226, 182, 44), (110, 170, 60)),
+    ("coco", "Coco", "Coconut", "coconut", (118, 76, 40), None),
 ]
-NON_COCKTAIL = {"aceite"}
+NON_COCKTAIL = {"aceite", "coco"}
 BOTTLE_USES = 8
 
 RECIPES = {
@@ -141,6 +142,13 @@ def draw_icon(kind, color, accent, seed):
                 dot(cv, x, y, (160, 100, 20)); dot(cv, x + 2, y + 2, (160, 100, 20))
         for i, (x0, x1) in enumerate(((10, 14), (13, 19), (17, 22), (7, 12), (19, 25))):
             paint(cv, mask_of(lambda d, x0=x0, x1=x1: d.polygon([(x0, 12), ((x0 + x1) // 2, 1 + (i % 3) * 2), (x1, 12)], fill=255)), (60, 150, 56), grad=0.2, noise=10, seed=seed + i)
+    elif kind == "coconut":
+        paint(cv, mask_of(lambda d: d.ellipse([5, 6, 26, 28], fill=255)), color, grad=0.4, noise=18, outline=0.5, seed=seed)
+        for x, y in ((12, 11), (16, 10), (14, 14)):
+            for dx in (0, 1):
+                for dy in (0, 1):
+                    dot(cv, x + dx, y + dy, (46, 30, 18))
+        for x, y in ((9, 14), (10, 13), (11, 12)): dot(cv, x, y, (170, 124, 78))
     elif kind == "berries":
         for i, (cx, cy) in enumerate(((10, 21), (21, 21), (15, 12), (16, 25))):
             paint(cv, mask_of(lambda d, cx=cx, cy=cy: d.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=255)), color, grad=0.3, noise=12, seed=seed + i)
@@ -240,6 +248,9 @@ CRAFT = {
 for rid, ings in CRAFT.items():
     write(os.path.join(D, f"recipes/{rid}.json"), {"type": "minecraft:crafting_shapeless",
           "ingredients": [{"item": i} for i in ings], "result": {"item": f"cocteleria:{rid}"}})
+
+write(os.path.join(D, "recipes/leche_coco_coco.json"), {"type": "minecraft:crafting_shapeless",
+      "ingredients": [{"item": "cocteleria:coco"}, {"item": "minecraft:sugar"}], "result": {"item": "cocteleria:leche_coco"}})
 
 # ---------- lang ----------
 EXTRA = {

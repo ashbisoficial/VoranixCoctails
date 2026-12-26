@@ -89,3 +89,6 @@ Todo se hace con una **botella de vidrio** más: ron (3 caña de azúcar + azúc
 - **Limón, lima, naranja, piña, arándanos**: se cosechan de sus plantas (clic derecho cuando están maduras). Los **árboles** (limonero, limero, naranjo) son árboles de verdad: se plantan como *brote* (brote de limonero = sapling de roble + tinte amarillo + tierra; limero = + tinte lima; naranjo = + tinte naranja; o fruta + tierra), crecen solos (o con harina de huesos) hasta formar tronco y hojas, las hojas dan fruta madura (clic derecho) y sueltan brotes al romperse o caer. Plantas pequeñas: Piñera = cactus + tinte amarillo + tierra; Arbusto de arándanos = bayas dulces + tierra. Después se replantan con `fruta + tierra`.
 - **Menta**: semilla = semillas de trigo + helecho (o menta); cultivo sobre tierra labrada.
 - **Azúcar, hielo, botellas, cola, etc.**: ver recetas de crafteo (aparecen en JEI). Para tiendas, las **cajas de ingredientes** dan suministro infinito.
+
+### Coco y palmera
+**Palmera**: tronco alto de jungla con copa plana de hojas; las hojas maduran y dan **cocos** (clic derecho). Aparecen solas en las **playas** (generación natural) y se plantan con su brote (sapling de jungla + arena, o coco + arena; el brote acepta arena). Leche de coco = coco + azúcar.

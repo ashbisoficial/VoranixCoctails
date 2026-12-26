@@ -50,6 +50,7 @@ public class ModFarm {
         bigTree("limonero", "limon");
         bigTree("limero", "lima");
         bigTree("naranjo", "naranja");
+        bigTree("palmera", "coco");
         tree("arandano_arbusto", "arandano", 2, 4);
         tree("pinera", "pina", 1, 2);
     }
@@ -60,12 +61,16 @@ public class ModFarm {
                 BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES), () -> ModBar.INGREDIENTS.get(fruit).get()));
         ModItems.ITEMS.register(id + "_leaves", () -> new BlockItem(leaves.get(), new Item.Properties()));
         ResourceKey<ConfiguredFeature<?, ?>> key = ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(CocteleriaMod.MODID, id));
-        RegistryObject<Block> sapling = ModBlocks.BLOCKS.register("brote_" + id, () -> new SaplingBlock(new AbstractTreeGrower() {
-            @Override
-            protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean flowers) {
-                return key;
-            }
-        }, BlockBehaviour.Properties.copy(Blocks.OAK_SAPLING)));
+        RegistryObject<Block> sapling = ModBlocks.BLOCKS.register("brote_" + id, () -> {
+            AbstractTreeGrower grower = new AbstractTreeGrower() {
+                @Override
+                protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean flowers) {
+                    return key;
+                }
+            };
+            BlockBehaviour.Properties props = BlockBehaviour.Properties.copy(Blocks.OAK_SAPLING);
+            return id.equals("palmera") ? new PalmSaplingBlock(grower, props) : new SaplingBlock(grower, props);
+        });
         ModItems.ITEMS.register("brote_" + id, () -> new BlockItem(sapling.get(), new Item.Properties()));
     }
 
