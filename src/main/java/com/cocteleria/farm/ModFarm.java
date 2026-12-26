@@ -1,6 +1,14 @@
 package com.cocteleria.farm;
 
+import com.cocteleria.CocteleriaMod;
 import com.cocteleria.bar.ModBar;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.grower.AbstractTreeGrower;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import com.cocteleria.registry.ModBlocks;
 import com.cocteleria.registry.ModItems;
 import net.minecraft.world.food.FoodProperties;
@@ -39,11 +47,26 @@ public class ModFarm {
             () -> new FryerBlock(BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.METAL).noOcclusion()));
     static {
         ModItems.ITEMS.register("freidora", () -> new BlockItem(FREIDORA.get(), new Item.Properties()));
-        tree("limonero", "limon", 1, 3);
-        tree("limero", "lima", 1, 3);
-        tree("naranjo", "naranja", 1, 3);
+        bigTree("limonero", "limon");
+        bigTree("limero", "lima");
+        bigTree("naranjo", "naranja");
         tree("arandano_arbusto", "arandano", 2, 4);
         tree("pinera", "pina", 1, 2);
+    }
+
+    /** Árbol frutal real: brote -> (crece) -> tronco + hojas con fruta; las hojas sueltan brotes. */
+    private static void bigTree(String id, String fruit) {
+        RegistryObject<Block> leaves = ModBlocks.BLOCKS.register(id + "_leaves", () -> new FruitLeavesBlock(
+                BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES), () -> ModBar.INGREDIENTS.get(fruit).get()));
+        ModItems.ITEMS.register(id + "_leaves", () -> new BlockItem(leaves.get(), new Item.Properties()));
+        ResourceKey<ConfiguredFeature<?, ?>> key = ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(CocteleriaMod.MODID, id));
+        RegistryObject<Block> sapling = ModBlocks.BLOCKS.register("brote_" + id, () -> new SaplingBlock(new AbstractTreeGrower() {
+            @Override
+            protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean flowers) {
+                return key;
+            }
+        }, BlockBehaviour.Properties.copy(Blocks.OAK_SAPLING)));
+        ModItems.ITEMS.register("brote_" + id, () -> new BlockItem(sapling.get(), new Item.Properties()));
     }
 
     private static void tree(String id, String fruit, int min, int max) {

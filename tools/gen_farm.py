@@ -169,19 +169,63 @@ def leaf_tex(fruit, age, seed):
             x, y = r.integers(2, S - 2, 2); dot(base, int(x), int(y), (252, 252, 240))
     else:
         col = fruit if age == 2 else (110, 170, 60)
-        for _ in range(9):
-            x, y = r.integers(3, S - 4, 2)
-            for dx in (0, 1):
-                for dy in (0, 1):
-                    dot(base, int(x) + dx, int(y) + dy, col)
-            dot(base, int(x), int(y), tuple(min(255, int(v * 1.25)) for v in col))
+        for _ in range(7 if age == 2 else 6):
+            x, y = r.integers(2, S - 6, 2)
+            sz = 4 if age == 2 else 3
+            for dx in range(sz):
+                for dy in range(sz):
+                    if age == 2 and (dx, dy) in ((0, 0), (sz - 1, 0), (0, sz - 1), (sz - 1, sz - 1)):
+                        continue
+                    c2 = tuple(min(255, int(v * 1.25)) for v in col) if (dx <= 1 and dy <= 1) else (tuple(int(v * 0.78) for v in col) if (dx >= sz - 1 or dy >= sz - 1) else col)
+                    dot(base, int(x) + dx, int(y) + dy, c2)
     return base
 
 bark = np.zeros((S, S, 4)) + np.array((96, 66, 38, 255), float)
 bark[..., :3] += ((rng.random((S, S)) - 0.5) * 22)[..., None]
 for x in range(0, S, 4): bark[:, x, :3] *= 0.8
 save_png(os.path.join(A, "textures/block/fruit_bark.png"), bark, "RGBA")
+BIG = ("limonero", "limero", "naranjo")
+FRUIT_OF = {"limonero": "limon", "limero": "lima", "naranjo": "naranja"}
 for i, (bid, (es, en, fruit)) in enumerate(TREES.items()):
+    if bid in BIG:
+        for age in range(3):
+            save_png(os.path.join(A, f"textures/block/{bid}_leaves_{age}.png"), leaf_tex(fruit, age, 700 + i * 10 + age), "RGBA")
+            write(os.path.join(A, f"models/block/{bid}_leaves_{age}.json"), {"parent": "minecraft:block/cube_all", "render_type": "minecraft:cutout_mipped",
+                  "textures": {"all": f"cocteleria:block/{bid}_leaves_{age}"}})
+        write(os.path.join(A, f"blockstates/{bid}_leaves.json"), {"multipart": [
+            {"when": {"age": str(a)}, "apply": {"model": f"cocteleria:block/{bid}_leaves_{a}"}} for a in range(3)]})
+        write(os.path.join(A, f"models/item/{bid}_leaves.json"), {"parent": f"cocteleria:block/{bid}_leaves_2"})
+        # brote (sapling)
+        sp = np.zeros((S, S, 4))
+        paint(sp, mask_of(lambda d: d.rectangle([15, 14, 16, 30], fill=255)), (96, 66, 38), grad=0.1, noise=8, seed=900 + i)
+        for k, (cx, cy) in enumerate(((10, 12), (21, 11), (15, 7), (9, 18), (22, 18))):
+            paint(sp, mask_of(lambda d, cx=cx, cy=cy: d.ellipse([cx - 4, cy - 3, cx + 4, cy + 3], fill=255)), (60 + k * 6, 150, 56), grad=0.3, noise=14, seed=910 + i * 7 + k)
+        for fx, fy in ((15, 10), (22, 17), (9, 17)):
+            for ddx in (0, 1):
+                for ddy in (0, 1):
+                    dot(sp, fx + ddx, fy + ddy, fruit)
+        save_png(os.path.join(A, f"textures/block/brote_{bid}.png"), sp, "RGBA")
+        write(os.path.join(A, f"models/block/brote_{bid}.json"), {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout",
+              "textures": {"cross": f"cocteleria:block/brote_{bid}"}})
+        write(os.path.join(A, f"blockstates/brote_{bid}.json"), {"variants": {"stage=0": {"model": f"cocteleria:block/brote_{bid}"}, "stage=1": {"model": f"cocteleria:block/brote_{bid}"}}})
+        write(os.path.join(A, f"models/item/brote_{bid}.json"), {"parent": "minecraft:item/generated", "textures": {"layer0": f"cocteleria:block/brote_{bid}"}})
+        write(os.path.join(D, f"loot_tables/blocks/brote_{bid}.json"), {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
+              "entries": [{"type": "minecraft:item", "name": f"cocteleria:brote_{bid}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+        write(os.path.join(D, f"loot_tables/blocks/{bid}_leaves.json"), {"type": "minecraft:block", "pools": [
+            {"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": f"cocteleria:brote_{bid}"}],
+             "conditions": [{"condition": "minecraft:table_bonus", "enchantment": "minecraft:fortune", "chances": [0.06, 0.08, 0.1, 0.13]}]},
+            {"rolls": 1, "bonus_rolls": 0, "entries": [entry(f"cocteleria:{FRUIT_OF[bid]}", 1, 2)], "conditions": [cond_age(f"{bid}_leaves", 2)]},
+            {"rolls": 1, "bonus_rolls": 0, "entries": [entry("minecraft:stick", 1, 2)], "conditions": [{"condition": "minecraft:random_chance", "chance": 0.03}]}]})
+        os.makedirs(os.path.join(D, "worldgen/configured_feature"), exist_ok=True)
+        write(os.path.join(D, f"worldgen/configured_feature/{bid}.json"), {"type": "minecraft:tree", "config": {
+            "trunk_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:oak_log", "Properties": {"axis": "y"}}},
+            "trunk_placer": {"type": "minecraft:straight_trunk_placer", "base_height": 4, "height_rand_a": 1, "height_rand_b": 0},
+            "foliage_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": f"cocteleria:{bid}_leaves"}},
+            "foliage_placer": {"type": "minecraft:blob_foliage_placer", "radius": 2, "offset": 0, "height": 3},
+            "minimum_size": {"type": "minecraft:two_layers_feature_size", "limit": 1, "lower_size": 0, "upper_size": 1},
+            "dirt_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:dirt"}},
+            "decorators": [], "ignore_vines": True}})
+        continue
     for age in range(3):
         save_png(os.path.join(A, f"textures/block/{bid}_leaves_{age}.png"), leaf_tex(fruit, age, 700 + i * 10 + age), "RGBA")
         els = [{"from": [7, 0, 7], "to": [9, 7, 9], "faces": {f: {"uv": [0, 0, 2, 7] if f not in ("up", "down") else [0, 0, 2, 2], "texture": "#bark"} for f in ("north", "south", "east", "west", "up", "down")}},
@@ -233,13 +277,14 @@ recipe("freidora", {"type": "minecraft:crafting_shaped", "pattern": ["I I", "IBI
 recipe("semilla_menta", {"type": "minecraft:crafting_shapeless", "ingredients": [it("cocteleria:menta")], "result": {"item": "cocteleria:semilla_menta", "count": 2}})
 recipe("semilla_girasol", {"type": "minecraft:crafting_shapeless", "ingredients": [it("minecraft:sunflower")], "result": {"item": "cocteleria:semilla_girasol", "count": 2}})
 for bid, fr in (("limonero", "limon"), ("limero", "lima"), ("naranjo", "naranja"), ("arandano_arbusto", "arandano"), ("pinera", "pina")):
-    recipe(bid, {"type": "minecraft:crafting_shapeless", "ingredients": [it(f"cocteleria:{fr}"), it("minecraft:dirt")], "result": {"item": f"cocteleria:{bid}"}})
+    out = f"cocteleria:brote_{bid}" if bid in BIG else f"cocteleria:{bid}"
+    recipe(bid, {"type": "minecraft:crafting_shapeless", "ingredients": [it(f"cocteleria:{fr}"), it("minecraft:dirt")], "result": {"item": out}})
 # primera planta sin tener la fruta: con cosas de vanilla
 def sh(name, ings, res):
     recipe(name, {"type": "minecraft:crafting_shapeless", "ingredients": [it(i) for i in ings], "result": {"item": res}})
-sh("limonero_inicial", ["minecraft:oak_sapling", "minecraft:yellow_dye", "minecraft:dirt"], "cocteleria:limonero")
-sh("limero_inicial", ["minecraft:oak_sapling", "minecraft:lime_dye", "minecraft:dirt"], "cocteleria:limero")
-sh("naranjo_inicial", ["minecraft:oak_sapling", "minecraft:orange_dye", "minecraft:dirt"], "cocteleria:naranjo")
+sh("limonero_inicial", ["minecraft:oak_sapling", "minecraft:yellow_dye", "minecraft:dirt"], "cocteleria:brote_limonero")
+sh("limero_inicial", ["minecraft:oak_sapling", "minecraft:lime_dye", "minecraft:dirt"], "cocteleria:brote_limero")
+sh("naranjo_inicial", ["minecraft:oak_sapling", "minecraft:orange_dye", "minecraft:dirt"], "cocteleria:brote_naranjo")
 sh("arandano_inicial", ["minecraft:sweet_berries", "minecraft:dirt"], "cocteleria:arandano_arbusto")
 sh("pinera_inicial", ["minecraft:cactus", "minecraft:yellow_dye", "minecraft:dirt"], "cocteleria:pinera")
 sh("semilla_menta_inicial", ["minecraft:wheat_seeds", "minecraft:fern"], "cocteleria:semilla_menta")
@@ -271,5 +316,8 @@ for lang, key in (("es_cl", "es"), ("es_es", "es"), ("en_us", "en")):
     for bid, (es, en, _c) in TREES.items():
         data[f"block.cocteleria.{bid}"] = es if key == "es" else en
         data[f"item.cocteleria.{bid}"] = es if key == "es" else en
+        if bid in BIG:
+            data[f"block.cocteleria.{bid}_leaves"] = f"Hojas de {es.lower()}" if key == "es" else f"{en} Leaves"
+            data[f"block.cocteleria.brote_{bid}"] = f"Brote de {es.lower()}" if key == "es" else f"{en} Sapling"
     write(path, data)
 print("granja generada")

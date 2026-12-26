@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "cocteleria:block/brote_limero"
+  },
+  "stage=1": {
+   "model": "cocteleria:block/brote_limero"
+  }
+ }
+}

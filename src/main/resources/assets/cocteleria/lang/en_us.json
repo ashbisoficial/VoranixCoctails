@@ -151,5 +151,11 @@
  "cocteleria.msg.shake_cancel": "The shake was ruined: you moved away or the mix changed",
  "cocteleria.jei.cocktail": "Cocktail (shaker)",
  "block.cocteleria.pinera": "Pineapple Plant",
- "item.cocteleria.pinera": "Pineapple Plant"
+ "item.cocteleria.pinera": "Pineapple Plant",
+ "block.cocteleria.limonero_leaves": "Lemon Tree Leaves",
+ "block.cocteleria.brote_limonero": "Lemon Tree Sapling",
+ "block.cocteleria.limero_leaves": "Lime Tree Leaves",
+ "block.cocteleria.brote_limero": "Lime Tree Sapling",
+ "block.cocteleria.naranjo_leaves": "Orange Tree Leaves",
+ "block.cocteleria.brote_naranjo": "Orange Tree Sapling"
 }

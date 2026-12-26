@@ -151,5 +151,11 @@
  "cocteleria.msg.shake_cancel": "Se arruinó el batido: te alejaste o cambió la mezcla",
  "cocteleria.jei.cocktail": "Cóctel (coctelera)",
  "block.cocteleria.pinera": "Piñera",
- "item.cocteleria.pinera": "Piñera"
+ "item.cocteleria.pinera": "Piñera",
+ "block.cocteleria.limonero_leaves": "Hojas de limonero",
+ "block.cocteleria.brote_limonero": "Brote de limonero",
+ "block.cocteleria.limero_leaves": "Hojas de limero",
+ "block.cocteleria.brote_limero": "Brote de limero",
+ "block.cocteleria.naranjo_leaves": "Hojas de naranjo",
+ "block.cocteleria.brote_naranjo": "Brote de naranjo"
 }
