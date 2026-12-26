@@ -39,11 +39,12 @@ import net.minecraftforge.registries.ForgeRegistries;
 public class PlacedDrinkBlock extends Block {
     /** Mismo orden que tools/gen_drinks.py */
     public static final String[] IDS = {"mojito", "margarita", "pina_colada", "blue_lagoon", "tequila_sunrise", "cosmopolitan",
-            "whisky_sour", "black_russian", "green_fairy", "mai_tai", "sangria", "long_island"};
+            "whisky_sour", "black_russian", "green_fairy", "mai_tai", "sangria", "long_island",
+            "jugo_naranja", "limonada", "jugo_frambuesa", "jugo_melon", "jugo_pina", "jugo_arandano", "agua_coco"};
     public static final IntegerProperty DRINK = IntegerProperty.create("drink", 0, IDS.length - 1);
     public static final IntegerProperty SIPS = IntegerProperty.create("sips", 0, CocktailItem.MAX_SIPS - 1);
     public static final BooleanProperty COASTER = BooleanProperty.create("coaster");
-    private static final VoxelShape SHAPE = Block.box(5, 0, 5, 11, 9, 11);
+    private static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 12, 12);
 
     public PlacedDrinkBlock(Properties properties) {
         super(properties);

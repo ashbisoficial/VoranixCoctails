@@ -40,6 +40,8 @@ ING = [
     ("arandano", "Arándanos", "Cranberries", "berries", (176, 30, 56), None),
     ("aceite", "Aceite", "Cooking Oil", "bottle", (226, 182, 44), (110, 170, 60)),
     ("coco", "Coco", "Coconut", "coconut", (118, 76, 40), None),
+    ("frambuesa", "Frambuesa", "Raspberry", "berries", (222, 44, 96), None),
+    ("melon", "Melón", "Melon", "citrus", (190, 222, 120), None),
 ]
 NON_COCKTAIL = {"aceite", "coco"}
 BOTTLE_USES = 8
@@ -57,6 +59,14 @@ RECIPES = {
     "mai_tai": ["ron", "licor_naranja", "lima", "azucar"],
     "sangria": ["vino_tinto", "naranja", "limon", "azucar"],
     "long_island": ["vodka", "gin", "tequila", "ron", "licor_naranja", "cola"],
+    # jugos sin alcohol (mismos vasos)
+    "jugo_naranja": ["naranja", "naranja", "hielo"],
+    "limonada": ["limon", "limon", "azucar", "hielo"],
+    "jugo_frambuesa": ["frambuesa", "frambuesa", "azucar", "hielo"],
+    "jugo_melon": ["melon", "melon", "hielo"],
+    "jugo_pina": ["pina", "pina", "hielo"],
+    "jugo_arandano": ["arandano", "arandano", "azucar", "hielo"],
+    "agua_coco": ["coco", "hielo"],
 }
 
 rng = np.random.default_rng(11)
@@ -243,6 +253,8 @@ CRAFT = {
     "soda": ["minecraft:snowball", GB],
     "leche_coco": ["minecraft:milk_bucket", "minecraft:sugar"],
     "azucar": ["minecraft:sugar"],
+    "frambuesa": ["minecraft:sweet_berries", "minecraft:pink_dye"],
+    "melon": ["minecraft:melon_slice"] * 2,
     "recipe_book": ["minecraft:book", GB],
 }
 for rid, ings in CRAFT.items():

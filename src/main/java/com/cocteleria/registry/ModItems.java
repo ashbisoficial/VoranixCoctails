@@ -93,6 +93,22 @@ public class ModItems {
             fx(MobEffects.CONFUSION, 800, 0),
             tipsy(1800, 1));
 
+    // Jugos sin alcohol: mismo vaso y mismo flujo, sin embriaguez.
+    public static final RegistryObject<Item> JUGO_NARANJA = cocktail("jugo_naranja",
+            fx(MobEffects.REGENERATION, 160, 0), fx(MobEffects.MOVEMENT_SPEED, 600, 0));
+    public static final RegistryObject<Item> LIMONADA = cocktail("limonada",
+            fx(MobEffects.MOVEMENT_SPEED, 900, 0), fx(MobEffects.JUMP, 600, 0));
+    public static final RegistryObject<Item> JUGO_FRAMBUESA = cocktail("jugo_frambuesa",
+            fx(MobEffects.ABSORPTION, 1200, 0));
+    public static final RegistryObject<Item> JUGO_MELON = cocktail("jugo_melon",
+            fx(MobEffects.REGENERATION, 200, 0), fx(MobEffects.SATURATION, 10, 0));
+    public static final RegistryObject<Item> JUGO_PINA = cocktail("jugo_pina",
+            fx(MobEffects.DIG_SPEED, 600, 0));
+    public static final RegistryObject<Item> JUGO_ARANDANO = cocktail("jugo_arandano",
+            fx(MobEffects.DAMAGE_RESISTANCE, 600, 0));
+    public static final RegistryObject<Item> AGUA_COCO = cocktail("agua_coco",
+            fx(MobEffects.WATER_BREATHING, 1200, 0), fx(MobEffects.SATURATION, 10, 0));
+
     @SafeVarargs
     private static RegistryObject<Item> cocktail(String name, Supplier<MobEffectInstance>... effects) {
         return ITEMS.register(name, () -> new CocktailItem(new Item.Properties().stacksTo(16), List.of(effects)));

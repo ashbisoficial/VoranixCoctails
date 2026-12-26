@@ -1,0 +1,10 @@
+{
+ "type": "cocteleria:cocktail",
+ "ingredients": [
+  "cocteleria:arandano",
+  "cocteleria:arandano",
+  "cocteleria:azucar",
+  "cocteleria:hielo"
+ ],
+ "result": "cocteleria:jugo_arandano"
+}

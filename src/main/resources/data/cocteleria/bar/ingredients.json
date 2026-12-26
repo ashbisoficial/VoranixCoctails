@@ -119,6 +119,16 @@
    "id": "coco",
    "uses": 0,
    "cocktail": false
+  },
+  {
+   "id": "frambuesa",
+   "uses": 0,
+   "cocktail": true
+  },
+  {
+   "id": "melon",
+   "uses": 0,
+   "cocktail": true
   }
  ]
 }

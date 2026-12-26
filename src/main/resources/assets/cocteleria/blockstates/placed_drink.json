@@ -215,6 +215,132 @@
   },
   "coaster=true,drink=11,sips=2": {
    "model": "cocteleria:block/placed_long_island_2_c"
+  },
+  "coaster=false,drink=12,sips=0": {
+   "model": "cocteleria:block/placed_jugo_naranja_0"
+  },
+  "coaster=true,drink=12,sips=0": {
+   "model": "cocteleria:block/placed_jugo_naranja_0_c"
+  },
+  "coaster=false,drink=12,sips=1": {
+   "model": "cocteleria:block/placed_jugo_naranja_1"
+  },
+  "coaster=true,drink=12,sips=1": {
+   "model": "cocteleria:block/placed_jugo_naranja_1_c"
+  },
+  "coaster=false,drink=12,sips=2": {
+   "model": "cocteleria:block/placed_jugo_naranja_2"
+  },
+  "coaster=true,drink=12,sips=2": {
+   "model": "cocteleria:block/placed_jugo_naranja_2_c"
+  },
+  "coaster=false,drink=13,sips=0": {
+   "model": "cocteleria:block/placed_limonada_0"
+  },
+  "coaster=true,drink=13,sips=0": {
+   "model": "cocteleria:block/placed_limonada_0_c"
+  },
+  "coaster=false,drink=13,sips=1": {
+   "model": "cocteleria:block/placed_limonada_1"
+  },
+  "coaster=true,drink=13,sips=1": {
+   "model": "cocteleria:block/placed_limonada_1_c"
+  },
+  "coaster=false,drink=13,sips=2": {
+   "model": "cocteleria:block/placed_limonada_2"
+  },
+  "coaster=true,drink=13,sips=2": {
+   "model": "cocteleria:block/placed_limonada_2_c"
+  },
+  "coaster=false,drink=14,sips=0": {
+   "model": "cocteleria:block/placed_jugo_frambuesa_0"
+  },
+  "coaster=true,drink=14,sips=0": {
+   "model": "cocteleria:block/placed_jugo_frambuesa_0_c"
+  },
+  "coaster=false,drink=14,sips=1": {
+   "model": "cocteleria:block/placed_jugo_frambuesa_1"
+  },
+  "coaster=true,drink=14,sips=1": {
+   "model": "cocteleria:block/placed_jugo_frambuesa_1_c"
+  },
+  "coaster=false,drink=14,sips=2": {
+   "model": "cocteleria:block/placed_jugo_frambuesa_2"
+  },
+  "coaster=true,drink=14,sips=2": {
+   "model": "cocteleria:block/placed_jugo_frambuesa_2_c"
+  },
+  "coaster=false,drink=15,sips=0": {
+   "model": "cocteleria:block/placed_jugo_melon_0"
+  },
+  "coaster=true,drink=15,sips=0": {
+   "model": "cocteleria:block/placed_jugo_melon_0_c"
+  },
+  "coaster=false,drink=15,sips=1": {
+   "model": "cocteleria:block/placed_jugo_melon_1"
+  },
+  "coaster=true,drink=15,sips=1": {
+   "model": "cocteleria:block/placed_jugo_melon_1_c"
+  },
+  "coaster=false,drink=15,sips=2": {
+   "model": "cocteleria:block/placed_jugo_melon_2"
+  },
+  "coaster=true,drink=15,sips=2": {
+   "model": "cocteleria:block/placed_jugo_melon_2_c"
+  },
+  "coaster=false,drink=16,sips=0": {
+   "model": "cocteleria:block/placed_jugo_pina_0"
+  },
+  "coaster=true,drink=16,sips=0": {
+   "model": "cocteleria:block/placed_jugo_pina_0_c"
+  },
+  "coaster=false,drink=16,sips=1": {
+   "model": "cocteleria:block/placed_jugo_pina_1"
+  },
+  "coaster=true,drink=16,sips=1": {
+   "model": "cocteleria:block/placed_jugo_pina_1_c"
+  },
+  "coaster=false,drink=16,sips=2": {
+   "model": "cocteleria:block/placed_jugo_pina_2"
+  },
+  "coaster=true,drink=16,sips=2": {
+   "model": "cocteleria:block/placed_jugo_pina_2_c"
+  },
+  "coaster=false,drink=17,sips=0": {
+   "model": "cocteleria:block/placed_jugo_arandano_0"
+  },
+  "coaster=true,drink=17,sips=0": {
+   "model": "cocteleria:block/placed_jugo_arandano_0_c"
+  },
+  "coaster=false,drink=17,sips=1": {
+   "model": "cocteleria:block/placed_jugo_arandano_1"
+  },
+  "coaster=true,drink=17,sips=1": {
+   "model": "cocteleria:block/placed_jugo_arandano_1_c"
+  },
+  "coaster=false,drink=17,sips=2": {
+   "model": "cocteleria:block/placed_jugo_arandano_2"
+  },
+  "coaster=true,drink=17,sips=2": {
+   "model": "cocteleria:block/placed_jugo_arandano_2_c"
+  },
+  "coaster=false,drink=18,sips=0": {
+   "model": "cocteleria:block/placed_agua_coco_0"
+  },
+  "coaster=true,drink=18,sips=0": {
+   "model": "cocteleria:block/placed_agua_coco_0_c"
+  },
+  "coaster=false,drink=18,sips=1": {
+   "model": "cocteleria:block/placed_agua_coco_1"
+  },
+  "coaster=true,drink=18,sips=1": {
+   "model": "cocteleria:block/placed_agua_coco_1_c"
+  },
+  "coaster=false,drink=18,sips=2": {
+   "model": "cocteleria:block/placed_agua_coco_2"
+  },
+  "coaster=true,drink=18,sips=2": {
+   "model": "cocteleria:block/placed_agua_coco_2_c"
   }
  }
 }

@@ -1,0 +1,9 @@
+{
+ "type": "cocteleria:cocktail",
+ "ingredients": [
+  "cocteleria:naranja",
+  "cocteleria:naranja",
+  "cocteleria:hielo"
+ ],
+ "result": "cocteleria:jugo_naranja"
+}

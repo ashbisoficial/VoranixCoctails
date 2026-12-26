@@ -15,6 +15,9 @@ COL = {
     "cosmopolitan": [(226, 62, 104)], "whisky_sour": [(228, 166, 62)], "black_russian": [(48, 28, 22)],
     "green_fairy": [(124, 222, 92)], "mai_tai": [(236, 124, 44), (250, 190, 90)],
     "sangria": [(142, 30, 52)], "long_island": [(186, 122, 62)],
+    "jugo_naranja": [(255, 160, 40)], "limonada": [(250, 240, 150)], "jugo_frambuesa": [(222, 44, 96)],
+    "jugo_melon": [(196, 232, 140)], "jugo_pina": [(250, 226, 110)], "jugo_arandano": [(160, 26, 60)],
+    "agua_coco": [(240, 246, 238)],
 }
 IDS = list(COL)
 rng = np.random.default_rng(5)
@@ -39,32 +42,166 @@ for y in range(16):
 straw[..., 3] = 255
 Image.fromarray(straw.astype("uint8"), "RGBA").save(os.path.join(A, "textures/block/drink_straw.png"))
 
-tall = json.load(open(os.path.join(A, "models/block/tall_glass.json")))
-coaster = json.load(open(os.path.join(A, "models/block/coaster.json")))
+# ---------------- texturas de adornos ----------------
+def save(name, arr):
+    Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGBA").save(os.path.join(A, f"textures/block/{name}.png"))
 
-def shift(el, dy):
-    e = json.loads(json.dumps(el))
-    e["from"][1] += dy; e["to"][1] += dy
-    return e
+def wheel(name, rind, flesh, seg):
+    im = np.zeros((16, 16, 4))
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if d <= 7.3:
+                if d > 6.0: c = rind
+                elif d < 1.0 or abs((x - 7.5)) < 0.7 or abs(y - 7.5) < 0.7 or abs(abs(x - 7.5) - abs(y - 7.5)) < 0.7: c = seg
+                else: c = flesh
+                im[y, x] = (*c, 255)
+    save(name, im)
 
-def faces(tex, uv=(0, 0, 16, 16)):
-    return {f: {"uv": list(uv), "texture": tex} for f in ("north", "south", "east", "west", "up")}
+wheel("drink_wheel_lime", (60, 150, 40), (170, 225, 90), (225, 245, 170))
+wheel("drink_wheel_orange", (240, 130, 20), (255, 176, 50), (255, 222, 150))
+wheel("drink_wheel_lemon", (240, 205, 40), (255, 236, 110), (255, 250, 200))
+def solid(name, col, noise=10, alpha=255):
+    im = np.zeros((16, 16, 4)) + np.array((*col, alpha), float)
+    im[..., :3] += ((rng.random((16, 16)) - 0.5) * noise)[..., None]
+    im[..., 3] = alpha
+    save(name, im)
+solid("drink_cherry", (170, 20, 40), 14)
+solid("drink_mint", (60, 170, 70), 30)
+solid("drink_pine", (245, 205, 60), 20)
+solid("drink_pine_leaf", (60, 140, 50), 24)
+solid("drink_salt", (250, 250, 250), 12)
+solid("drink_ice", (235, 248, 255), 8, 150)
+solid("drink_wood", (122, 80, 44), 16)
+solid("drink_pick", (200, 170, 110), 8)
+um = np.zeros((16, 16, 4))
+for x in range(16):
+    um[:, x, :3] = (240, 90, 140) if (x // 3) % 2 == 0 else (255, 240, 245)
+um[..., 3] = 255
+save("drink_umbrella", um)
+tiki = np.zeros((16, 16, 4)) + np.array((122, 80, 44, 255), float)
+tiki[..., :3] += ((rng.random((16, 16)) - 0.5) * 16)[..., None]
+tiki[3:5, 2:14, :3] = (60, 36, 18)
+for ex in (4, 10): tiki[6:8, ex:ex + 2, :3] = (250, 230, 170); tiki[6:8, ex + 1:ex + 2, :3] = (30, 20, 10)
+tiki[9:12, 6:10, :3] = (50, 28, 14)
+tiki[12:14, 4:12, :3] = (240, 230, 200)
+save("drink_tiki", tiki)
 
-LEVELS = [7.2, 4.8, 2.4]
+# ---------------- geometria de los vasos ----------------
+def face6(tex):
+    return {f: {"uv": [0, 0, 16, 16], "texture": tex} for f in ("north", "south", "east", "west", "up", "down")}
+
+def box(x1, y1, z1, x2, y2, z2, tex):
+    return {"from": [x1, y1, z1], "to": [x2, y2, z2], "faces": face6(tex)}
+
+def shell(hw, y0, y1, tex="#glass", t=0.4):
+    x0, x1 = 8 - hw, 8 + hw
+    return [box(x0, y0, x0, x1, y1, x0 + t, tex), box(x0, y0, x1 - t, x1, y1, x1, tex),
+            box(x0, y0, x0 + t, x0 + t, y1, x1 - t, tex), box(x1 - t, y0, x0 + t, x1, y1, x1 - t, tex)]
+
+TIERS = {
+    "margarita": (5.5, [(5.5, 6.2, 1.6), (6.2, 7.2, 3.0), (7.2, 8.2, 4.4), (8.2, 9.2, 5.8)]),
+    "hurricane": (5.0, [(5.0, 6.5, 2.0), (6.5, 8.5, 3.2), (8.5, 10.5, 3.6), (10.5, 12.0, 3.0)]),
+    "martini": (6.0, [(6.0, 7.0, 1.0), (7.0, 8.0, 2.2), (8.0, 9.0, 3.4), (9.0, 10.0, 4.6), (10.0, 11.0, 5.8)]),
+    "wine": (5.5, [(5.5, 6.5, 2.2), (6.5, 9.0, 3.2), (9.0, 11.0, 3.4), (11.0, 12.2, 2.8)]),
+}
+# cada coctel: (vaso, liquido, adornos, hielo, bombilla)
+SPEC = {
+    "mojito": ("highball", ["mint", "lime"], True, True), "margarita": ("margarita", ["salt", "lime"], False, False),
+    "pina_colada": ("hurricane", ["pine", "cherry"], False, True), "blue_lagoon": ("hurricane", ["orange", "cherry"], True, False),
+    "tequila_sunrise": ("highball", ["orange", "cherry"], True, True), "cosmopolitan": ("martini", ["orange"], False, False),
+    "whisky_sour": ("rocks", ["lemon", "cherry"], True, False), "black_russian": ("rocks", [], True, False),
+    "green_fairy": ("martini", ["lime"], False, False), "mai_tai": ("tiki", ["mint", "umbrella"], False, False),
+    "sangria": ("wine", ["orange", "cherry"], False, False), "long_island": ("highball", ["lemon", "cherry"], True, True),
+    "jugo_naranja": ("highball", ["orange"], True, True), "limonada": ("highball", ["lemon", "mint"], True, True),
+    "jugo_frambuesa": ("highball", ["cherry", "mint"], True, True), "jugo_melon": ("hurricane", ["lime"], False, True),
+    "jugo_pina": ("hurricane", ["pine"], False, True), "jugo_arandano": ("wine", ["cherry"], False, True),
+    "agua_coco": ("hurricane", ["mint"], True, True),
+}
+LEVELS = [1.0, 0.62, 0.3]
+
+def build(cid, f):
+    kind, garn, ice, straw = SPEC[cid]
+    els = []
+    liquid = []   # (hw, y0, y1)
+    top, rim = 0, 2.5
+    if kind in ("highball", "rocks"):
+        h = 9.0 if kind == "highball" else 5.5
+        els.append(box(5.5, 0, 5.5, 10.5, 0.9, 10.5, "#glass"))
+        els += shell(2.5, 0.9, h)
+        liquid = [(2.1, 0.9, h - 1.0)]
+        top, rim = h, 2.5
+    elif kind == "tiki":
+        els.append(box(5, 0, 5, 11, 0.6, 11, "#wood"))
+        els += shell(3.0, 0.6, 8.0, "#wood", 0.5)
+        els.append(box(5, 0.6, 4.95, 11, 8.0, 5.0, "#tiki")); els.append(box(5, 0.6, 11.0, 11, 8.0, 11.05, "#tiki"))
+        els.append(box(11, 2, 7.2, 12.6, 6, 8.8, "#wood")); els.append(box(11, 1.4, 7.2, 12.6, 2, 8.8, "#wood")); els.append(box(11, 6, 7.2, 12.6, 6.6, 8.8, "#wood"))
+        liquid = [(2.5, 0.6, 7.2)]
+        top, rim = 8.0, 3.0
+    else:
+        stem, tiers = TIERS[kind]
+        els.append(box(5, 0, 5, 11, 0.6, 11, "#glass")); els.append(box(6.5, 0.6, 6.5, 9.5, 1.0, 9.5, "#glass"))
+        els.append(box(7.5, 1.0, 7.5, 8.5, stem, 8.5, "#glass"))
+        for i, (y0, y1, hw) in enumerate(tiers):
+            if i == 0: els.append(box(8 - hw, y0, 8 - hw, 8 + hw, y1, 8 + hw, "#glass"))
+            else: els += shell(hw, y0, y1)
+        ymax = tiers[-1][1]
+        cut = tiers[0][0] + (ymax - tiers[0][0]) * 0.86
+        for i, (y0, y1, hw) in enumerate(tiers):
+            if y0 < cut: liquid.append((hw - 0.45, y0 + (0.3 if i == 0 else 0), min(y1, cut)))
+        top, rim = ymax, tiers[-1][2]
+    # liquido segun el sorbo
+    ly0 = liquid[0][1]; ly1 = liquid[-1][2]
+    ycut = ly0 + (ly1 - ly0) * f
+    for hw, y0, y1 in liquid:
+        if y0 >= ycut: continue
+        els.append(box(8 - hw, y0, 8 - hw, 8 + hw, min(y1, ycut), 8 + hw, "#liquid"))
+    if ice:
+        for (ix, iz) in ((6.4, 6.5), (8.3, 8.0)):
+            els.append(box(ix, ycut - 1.4, iz, ix + 1.7, ycut + 0.3, iz + 1.7, "#ice"))
+    if straw:
+        els.append(box(8.6, 1.5, 6.3, 9.2, top + 3.5, 6.9, "#straw"))
+    for g in garn:
+        if g in ("lime", "orange", "lemon"):
+            x = 8 + rim - 1.0
+            els.append({"from": [x, top - 1.4, 7.8], "to": [x + 2.4, top + 1.0, 8.2], "faces": {"south": {"uv": [0, 0, 16, 16], "texture": f"#wheel_{g}"}, "north": {"uv": [16, 0, 0, 16], "texture": f"#wheel_{g}"}}})
+        elif g == "cherry":
+            els.append(box(8 - rim + 0.7, top - 0.2, 7.2, 8 - rim + 2.0, top + 1.1, 8.5, "#cherry"))
+            els.append(box(8 - rim + 1.2, top + 1.1, 7.75, 8 - rim + 1.5, top + 2.6, 8.0, "#pick"))
+        elif g == "mint":
+            els.append(box(7.0, top - 0.4, 7.4, 8.6, top + 1.5, 8.6, "#mint")); els.append(box(8.2, top - 0.2, 8.2, 9.5, top + 1.9, 9.4, "#mint"))
+        elif g == "pine":
+            els.append(box(8 - rim - 0.2, top - 1.4, 7.4, 8 - rim + 1.8, top + 0.8, 8.5, "#pine"))
+            els.append(box(8 - rim, top + 0.8, 7.6, 8 - rim + 1.4, top + 2.4, 8.3, "#pine_leaf"))
+        elif g == "salt":
+            els += shell(rim, top - 0.35, top + 0.1, "#salt", 0.5)
+        elif g == "umbrella":
+            els.append(box(9.0, top - 2, 8.0, 9.3, top + 3.2, 8.3, "#pick"))
+            els.append(box(7.2, top + 2.8, 6.4, 11.2, top + 3.5, 10.4, "#umbrella"))
+    return els
+
+LIQ_ONLY_GLASS = "cocteleria:block/tall_glass"
 for i, cid in enumerate(IDS):
-    for sips, h in enumerate(LEVELS):
+    for sips, f in enumerate(LEVELS):
         for co in (False, True):
             dy = 0.6 if co else 0.0
-            els = [shift(e, dy) for e in tall["elements"]]
-            els.append({"from": [6.05, 1 + dy, 6.05], "to": [9.95, 1 + h + dy, 9.95], "faces": faces("#liquid")})
-            els.append({"from": [8.5, 1.5 + dy, 6.4], "to": [9.1, 12.5 + dy, 7.0], "faces": faces("#straw", (0, 0, 2, 16))})
-            tex = {"0": "cocteleria:block/tall_glass", "liquid": f"cocteleria:block/drink_{cid}",
-                   "straw": "cocteleria:block/drink_straw", "particle": "cocteleria:block/tall_glass"}
+            els = []
+            for e in build(cid, f):
+                e = json.loads(json.dumps(e))
+                e["from"][1] += dy; e["to"][1] += dy
+                els.append(e)
+            tex = {"glass": LIQ_ONLY_GLASS, "liquid": f"cocteleria:block/drink_{cid}", "straw": "cocteleria:block/drink_straw",
+                   "ice": "cocteleria:block/drink_ice", "mint": "cocteleria:block/drink_mint", "cherry": "cocteleria:block/drink_cherry",
+                   "pine": "cocteleria:block/drink_pine", "pine_leaf": "cocteleria:block/drink_pine_leaf", "salt": "cocteleria:block/drink_salt",
+                   "wood": "cocteleria:block/drink_wood", "tiki": "cocteleria:block/drink_tiki", "pick": "cocteleria:block/drink_pick",
+                   "umbrella": "cocteleria:block/drink_umbrella", "wheel_lime": "cocteleria:block/drink_wheel_lime",
+                   "wheel_orange": "cocteleria:block/drink_wheel_orange", "wheel_lemon": "cocteleria:block/drink_wheel_lemon",
+                   "particle": LIQ_ONLY_GLASS}
             if co:
                 tex["coaster"] = "cocteleria:block/coaster"
-                for e in coaster["elements"]:
+                for e in json.load(open(os.path.join(A, "models/block/coaster.json")))["elements"]:
                     c = json.loads(json.dumps(e))
-                    for f in c["faces"].values(): f["texture"] = "#coaster"
+                    for fc in c["faces"].values(): fc["texture"] = "#coaster"
                     els.append(c)
             write(os.path.join(A, f"models/block/placed_{cid}_{sips}{'_c' if co else ''}.json"),
                   {"parent": "minecraft:block/block", "render_type": "minecraft:translucent", "textures": tex, "elements": els})

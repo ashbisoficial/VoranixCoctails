@@ -1,0 +1,10 @@
+{
+ "type": "cocteleria:cocktail",
+ "ingredients": [
+  "cocteleria:limon",
+  "cocteleria:limon",
+  "cocteleria:azucar",
+  "cocteleria:hielo"
+ ],
+ "result": "cocteleria:limonada"
+}
