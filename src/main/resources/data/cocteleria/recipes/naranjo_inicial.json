@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "minecraft:oak_sapling"
+  },
+  {
+   "item": "minecraft:orange_dye"
+  },
+  {
+   "item": "minecraft:dirt"
+  }
+ ],
+ "result": {
+  "item": "cocteleria:naranjo"
+ }
+}

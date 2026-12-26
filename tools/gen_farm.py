@@ -154,6 +154,7 @@ TREES = {
     "limero": ("Limero", "Lime Tree", (120, 196, 56)),
     "naranjo": ("Naranjo", "Orange Tree", (246, 150, 30)),
     "arandano_arbusto": ("Arbusto de arándanos", "Cranberry Bush", (176, 30, 56)),
+    "pinera": ("Piñera", "Pineapple Plant", (236, 184, 50)),
 }
 def leaf_tex(fruit, age, seed):
     r = np.random.default_rng(seed)
@@ -231,8 +232,17 @@ recipe("aceite", {"type": "minecraft:crafting_shapeless", "ingredients": [it("co
 recipe("freidora", {"type": "minecraft:crafting_shaped", "pattern": ["I I", "IBI", "III"], "key": {"I": it("minecraft:iron_ingot"), "B": it("minecraft:bucket")}, "result": {"item": "cocteleria:freidora"}})
 recipe("semilla_menta", {"type": "minecraft:crafting_shapeless", "ingredients": [it("cocteleria:menta")], "result": {"item": "cocteleria:semilla_menta", "count": 2}})
 recipe("semilla_girasol", {"type": "minecraft:crafting_shapeless", "ingredients": [it("minecraft:sunflower")], "result": {"item": "cocteleria:semilla_girasol", "count": 2}})
-for bid, fr in (("limonero", "limon"), ("limero", "lima"), ("naranjo", "naranja"), ("arandano_arbusto", "arandano")):
+for bid, fr in (("limonero", "limon"), ("limero", "lima"), ("naranjo", "naranja"), ("arandano_arbusto", "arandano"), ("pinera", "pina")):
     recipe(bid, {"type": "minecraft:crafting_shapeless", "ingredients": [it(f"cocteleria:{fr}"), it("minecraft:dirt")], "result": {"item": f"cocteleria:{bid}"}})
+# primera planta sin tener la fruta: con cosas de vanilla
+def sh(name, ings, res):
+    recipe(name, {"type": "minecraft:crafting_shapeless", "ingredients": [it(i) for i in ings], "result": {"item": res}})
+sh("limonero_inicial", ["minecraft:oak_sapling", "minecraft:yellow_dye", "minecraft:dirt"], "cocteleria:limonero")
+sh("limero_inicial", ["minecraft:oak_sapling", "minecraft:lime_dye", "minecraft:dirt"], "cocteleria:limero")
+sh("naranjo_inicial", ["minecraft:oak_sapling", "minecraft:orange_dye", "minecraft:dirt"], "cocteleria:naranjo")
+sh("arandano_inicial", ["minecraft:sweet_berries", "minecraft:dirt"], "cocteleria:arandano_arbusto")
+sh("pinera_inicial", ["minecraft:cactus", "minecraft:yellow_dye", "minecraft:dirt"], "cocteleria:pinera")
+sh("semilla_menta_inicial", ["minecraft:wheat_seeds", "minecraft:fern"], "cocteleria:semilla_menta")
 
 # ---------------- lang ----------------
 L = {

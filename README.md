@@ -84,3 +84,8 @@ Un jugador toma el rol de **crupier** (staff) y controla la mesa: reparte la ron
 
 ## Alcohol y mezcladores (crafteo)
 Todo se hace con una **botella de vidrio** más: ron (3 caña de azúcar + azúcar), vodka (3 papas), tequila (3 cactus), whisky (3 trigo), gin (2 bayas dulces + 2 trigo), vino tinto (3 bayas dulces), licor de naranja (2 naranjas + azúcar), licor de café (2 cacao + azúcar), absenta (2 helechos + azúcar), curazao azul (naranja + tinte azul + azúcar), granadina (2 bayas + azúcar), cola (2 azúcar + cacao), agua con gas (bola de nieve). Leche de coco: balde de leche + azúcar. Libro de recetas: libro + botella. Las recetas se desbloquean al entrar al servidor.
+
+### Cómo se consiguen los ingredientes
+- **Limón, lima, naranja, piña, arándanos**: se cosechan de sus plantas (clic derecho cuando están maduras). Primera planta: Limonero = sapling de roble + tinte amarillo + tierra; Limero = sapling + tinte lima + tierra; Naranjo = sapling + tinte naranja + tierra; Piñera = cactus + tinte amarillo + tierra; Arbusto de arándanos = bayas dulces + tierra. Después se replantan con `fruta + tierra`.
+- **Menta**: semilla = semillas de trigo + helecho (o menta); cultivo sobre tierra labrada.
+- **Azúcar, hielo, botellas, cola, etc.**: ver recetas de crafteo (aparecen en JEI). Para tiendas, las **cajas de ingredientes** dan suministro infinito.

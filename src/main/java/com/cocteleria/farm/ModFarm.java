@@ -43,6 +43,7 @@ public class ModFarm {
         tree("limero", "lima", 1, 3);
         tree("naranjo", "naranja", 1, 3);
         tree("arandano_arbusto", "arandano", 2, 4);
+        tree("pinera", "pina", 1, 2);
     }
 
     private static void tree(String id, String fruit, int min, int max) {

@@ -149,5 +149,7 @@
  "item.cocteleria.arandano_arbusto": "Arbusto de arándanos",
  "cocteleria.msg.shaking": "Batiendo",
  "cocteleria.msg.shake_cancel": "Se arruinó el batido: te alejaste o cambió la mezcla",
- "cocteleria.jei.cocktail": "Cóctel (coctelera)"
+ "cocteleria.jei.cocktail": "Cóctel (coctelera)",
+ "block.cocteleria.pinera": "Piñera",
+ "item.cocteleria.pinera": "Piñera"
 }
