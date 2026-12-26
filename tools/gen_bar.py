@@ -222,14 +222,14 @@ EXTRA = {
            "msg.unknown": "Esa mezcla no es ninguna receta conocida. Agáchate y clic con la mano vacía para vaciarla",
            "msg.made": "¡Preparaste %s!", "msg.noglass": "Necesitas un vaso vacío para servir", "book.title": "=== Recetas de la cocteleria ===",
            "tooltip.bottle": "Clic derecho a la coctelera para verter", "cmd.none": "No hay recetas cargadas",
-           "msg.noingredient": "Eso no es un ingrediente"},
+           "msg.noingredient": "Eso no es un ingrediente", "msg.shaking": "Batiendo", "msg.shake_cancel": "Se arruinó el batido: te alejaste o cambió la mezcla"},
     "en": {"recipe_book": "Recipe Book", "crate_prefix": "Crate of", "tooltip.crate": "Right-click with an empty hand to take one",
            "msg.added": "You added %s to the shaker (%s/%s)", "msg.full": "The shaker is full (max %s)",
            "msg.empty": "The shaker is empty", "msg.contents": "Shaker: %s", "msg.cleared": "You emptied the shaker",
            "msg.unknown": "That mix is not a known recipe. Sneak and click with an empty hand to empty it",
            "msg.made": "You made %s!", "msg.noglass": "You need an empty glass to serve", "book.title": "=== Cocktail recipes ===",
            "tooltip.bottle": "Right-click the shaker to pour", "cmd.none": "No recipes loaded",
-           "msg.noingredient": "That is not an ingredient"},
+           "msg.noingredient": "That is not an ingredient", "msg.shaking": "Shaking", "msg.shake_cancel": "The shake was ruined: you moved away or the mix changed"},
 }
 for lang, key in (("es_cl", "es"), ("es_es", "es"), ("en_us", "en")):
     path = os.path.join(A, "lang", f"{lang}.json")
@@ -237,7 +237,7 @@ for lang, key in (("es_cl", "es"), ("es_es", "es"), ("en_us", "en")):
     x = EXTRA[key]
     data["item.cocteleria.recipe_book"] = x["recipe_book"]
     for k in ("tooltip.crate", "tooltip.bottle", "msg.added", "msg.full", "msg.empty", "msg.contents", "msg.cleared",
-              "msg.unknown", "msg.made", "msg.noglass", "book.title", "cmd.none", "msg.noingredient"):
+              "msg.unknown", "msg.made", "msg.noglass", "book.title", "cmd.none", "msg.noingredient", "msg.shaking", "msg.shake_cancel"):
         data["cocteleria." + k] = x[k]
     for (iid, es, en, *_r) in ING:
         nm = es if key == "es" else en

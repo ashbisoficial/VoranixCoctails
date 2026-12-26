@@ -146,5 +146,7 @@
  "block.cocteleria.naranjo": "Orange Tree",
  "item.cocteleria.naranjo": "Orange Tree",
  "block.cocteleria.arandano_arbusto": "Cranberry Bush",
- "item.cocteleria.arandano_arbusto": "Cranberry Bush"
+ "item.cocteleria.arandano_arbusto": "Cranberry Bush",
+ "cocteleria.msg.shaking": "Shaking",
+ "cocteleria.msg.shake_cancel": "The shake was ruined: you moved away or the mix changed"
 }

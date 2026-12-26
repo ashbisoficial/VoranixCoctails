@@ -6,7 +6,14 @@ import com.cocteleria.registry.ModItems;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.event.TickEvent;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -126,14 +133,8 @@ public class BarEvents {
                 p.displayClientMessage(Component.translatable("cocteleria.msg.unknown"), true);
                 return;
             }
-            Item result = ForgeRegistries.ITEMS.getValue(r.get().result());
-            if (result == null || result == Items.AIR) return;
-            if (!creative) held.shrink(1);
-            ItemStack out = new ItemStack(result);
-            if (!p.getInventory().add(out)) p.drop(out, false);
-            data.clear(key);
-            level.playSound(null, e.getPos(), SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
-            p.displayClientMessage(Component.translatable("cocteleria.msg.made", result.getDescription()), true);
+            if (SHAKES.containsKey(key)) return;
+            SHAKES.put(key, new Shake(sl, e.getPos(), p.getUUID(), sl.getGameTime() + SHAKE_TICKS));
             return;
         }
 
@@ -173,5 +174,59 @@ public class BarEvents {
             out = out.copy().append(nameOf(new ResourceLocation(contents.get(i))));
         }
         return out;
+    }
+
+    // ---------- batido animado: sonido, salpicaduras y el brazo del jugador moviéndose ----------
+    public static final int SHAKE_TICKS = 60;
+    private static final Map<String, Shake> SHAKES = new HashMap<>();
+
+    private record Shake(ServerLevel level, BlockPos pos, UUID player, long end) {
+    }
+
+    @SubscribeEvent
+    public static void onTick(TickEvent.LevelTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || !(e.level instanceof ServerLevel sl) || SHAKES.isEmpty()) return;
+        var it = SHAKES.entrySet().iterator();
+        while (it.hasNext()) {
+            var en = it.next();
+            Shake sh = en.getValue();
+            if (sh.level() != sl) continue;
+            ServerPlayer p = sl.getServer().getPlayerList().getPlayer(sh.player());
+            ShakerData data = ShakerData.get(sl);
+            List<ResourceLocation> ids = new ArrayList<>();
+            data.list(en.getKey()).forEach(s -> ids.add(new ResourceLocation(s)));
+            Optional<CocktailRecipes.Recipe> r = CocktailRecipes.INSTANCE.find(ids);
+            boolean ok = p != null && r.isPresent() && p.distanceToSqr(sh.pos().getX() + 0.5, sh.pos().getY(), sh.pos().getZ() + 0.5) < 36
+                    && p.getMainHandItem().is(ModItems.EMPTY_GLASS.get()) && sl.getBlockState(sh.pos()).is(ModBlocks.SHAKER.get());
+            if (!ok) {
+                if (p != null) p.displayClientMessage(Component.translatable("cocteleria.msg.shake_cancel"), true);
+                it.remove();
+                continue;
+            }
+            long left = sh.end() - sl.getGameTime();
+            double x = sh.pos().getX() + 0.5, y = sh.pos().getY() + 0.8, z = sh.pos().getZ() + 0.5;
+            if (left > 0) {
+                if (left % 2 == 0) sl.sendParticles(ParticleTypes.SPLASH, x, y, z, 4, 0.12, 0.1, 0.12, 0.05);
+                if (left % 4 == 0) {
+                    sl.playSound(null, sh.pos(), SoundEvents.AMETHYST_CLUSTER_HIT, SoundSource.BLOCKS, 0.8F, 1.6F + sl.random.nextFloat() * 0.4F);
+                    sl.sendParticles(ParticleTypes.CRIT, x, y + 0.2, z, 2, 0.1, 0.1, 0.1, 0.02);
+                }
+                if (left % 6 == 0) p.swing(InteractionHand.MAIN_HAND, true);
+                int done = (int) ((SHAKE_TICKS - left) * 10 / SHAKE_TICKS);
+                p.displayClientMessage(Component.translatable("cocteleria.msg.shaking").append(" " + "█".repeat(done) + "░".repeat(10 - done)), true);
+                continue;
+            }
+            Item result = ForgeRegistries.ITEMS.getValue(r.get().result());
+            if (result != null && result != Items.AIR) {
+                if (!p.getAbilities().instabuild) p.getMainHandItem().shrink(1);
+                ItemStack out = new ItemStack(result);
+                if (!p.getInventory().add(out)) p.drop(out, false);
+                data.clear(en.getKey());
+                sl.playSound(null, sh.pos(), SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
+                sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y + 0.3, z, 6, 0.2, 0.2, 0.2, 0.0);
+                p.displayClientMessage(Component.translatable("cocteleria.msg.made", result.getDescription()), true);
+            }
+            it.remove();
+        }
     }
 }
