@@ -331,6 +331,46 @@ write(os.path.join(D, "loot_tables/blocks/palmera_fronda.json"), {"type": "minec
      "conditions": [{"condition": "minecraft:table_bonus", "enchantment": "minecraft:fortune", "chances": [0.04, 0.05, 0.07, 0.09]}]},
     {"rolls": 1, "bonus_rolls": 0, "entries": [entry("minecraft:stick", 1, 2)], "conditions": [{"condition": "minecraft:random_chance", "chance": 0.05}]}]})
 
+# ---------------- tronco de palmera (madera de palmera) ----------------
+def palm_log(top):
+    r = np.random.default_rng(77 if not top else 78)
+    out = np.zeros((16, 16, 3))
+    if top:
+        cx = cy = 7.5
+        for y in range(16):
+            for x in range(16):
+                d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+                base = (176, 140, 90) if int(d) % 3 else (150, 116, 72)
+                if d > 7: base = (118, 98, 72)
+                out[y, x] = base
+    else:
+        for y in range(16):
+            for x in range(16):
+                ring = y % 4
+                base = [(142, 122, 96), (122, 104, 80), (160, 140, 112), (128, 108, 84)][ring]
+                if x in (3, 8, 12) and ring in (1, 2): base = tuple(int(c * 0.85) for c in base)
+                out[y, x] = base
+    out += ((r.random((16, 16)) - 0.5) * 10)[..., None]
+    return out
+save_png(os.path.join(A, "textures/block/palmera_tronco.png"), palm_log(False), "RGB")
+save_png(os.path.join(A, "textures/block/palmera_tronco_top.png"), palm_log(True), "RGB")
+write(os.path.join(A, "models/block/palmera_tronco.json"), {"parent": "minecraft:block/cube_column",
+      "textures": {"end": "cocteleria:block/palmera_tronco_top", "side": "cocteleria:block/palmera_tronco"}})
+write(os.path.join(A, "models/block/palmera_tronco_horizontal.json"), {"parent": "minecraft:block/cube_column_horizontal",
+      "textures": {"end": "cocteleria:block/palmera_tronco_top", "side": "cocteleria:block/palmera_tronco"}})
+write(os.path.join(A, "blockstates/palmera_tronco.json"), {"variants": {
+    "axis=y": {"model": "cocteleria:block/palmera_tronco"},
+    "axis=z": {"model": "cocteleria:block/palmera_tronco_horizontal", "x": 90},
+    "axis=x": {"model": "cocteleria:block/palmera_tronco_horizontal", "x": 90, "y": 90}}})
+write(os.path.join(A, "models/item/palmera_tronco.json"), {"parent": "cocteleria:block/palmera_tronco"})
+write(os.path.join(D, "loot_tables/blocks/palmera_tronco.json"), {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
+      "entries": [{"type": "minecraft:item", "name": "cocteleria:palmera_tronco"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+for tag in ("minecraft/tags/blocks/logs", "minecraft/tags/blocks/logs_that_burn", "minecraft/tags/blocks/mineable/axe",
+            "minecraft/tags/items/logs", "minecraft/tags/items/logs_that_burn"):
+    pth = os.path.join(ROOT, "data", tag + ".json")
+    os.makedirs(os.path.dirname(pth), exist_ok=True)
+    write(pth, {"replace": False, "values": ["cocteleria:palmera_tronco"]})
+
 # ---------------- freidora ----------------
 metal = np.zeros((S, S, 3)) + np.array((120, 124, 132), float)
 metal += ((rng.random((S, S)) - 0.5) * 16)[..., None]
@@ -414,6 +454,7 @@ for lang, key in (("es_cl", "es"), ("es_es", "es"), ("en_us", "en")):
             data[f"block.cocteleria.{bid}_leaves"] = (f"Hojas de {es.lower()}" if bid != "palmera" else "Racimo de cocos") if key == "es" else (f"{en} Leaves" if bid != "palmera" else "Coconut Cluster")
             if bid == "palmera":
                 data["block.cocteleria.palmera_fronda"] = "Fronda de palmera" if key == "es" else "Palm Frond"
+                data["block.cocteleria.palmera_tronco"] = "Tronco de palmera" if key == "es" else "Palm Log"
             data[f"block.cocteleria.brote_{bid}"] = f"Brote de {es.lower()}" if key == "es" else f"{en} Sapling"
     write(path, data)
 print("granja generada")

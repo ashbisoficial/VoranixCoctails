@@ -42,6 +42,13 @@ public class PalmFeature extends Feature<NoneFeatureConfiguration> {
         }
     }
 
+    /** Fronda persistente (las puntas cuelgan lejos del tronco y no deben decaer). */
+    private void leaf(WorldGenLevel level, Block frond, BlockPos p) {
+        if (free(level, p)) {
+            setBlock(level, p, frond.defaultBlockState().setValue(LeavesBlock.DISTANCE, 1).setValue(LeavesBlock.PERSISTENT, true));
+        }
+    }
+
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
         WorldGenLevel level = ctx.level();
@@ -49,22 +56,26 @@ public class PalmFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos origin = ctx.origin();
         Block frond = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(CocteleriaMod.MODID, "palmera_fronda"));
         Block cluster = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(CocteleriaMod.MODID, "palmera_leaves"));
-        if (frond == null || cluster == null || frond == Blocks.AIR) return false;
+        Block logB = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(CocteleriaMod.MODID, "palmera_tronco"));
+        if (frond == null || cluster == null || logB == null || frond == Blocks.AIR || logB == Blocks.AIR) return false;
         BlockState ground = level.getBlockState(origin.below());
         if (!(ground.is(BlockTags.SAND) || ground.is(BlockTags.DIRT))) return false;
 
-        int h = 6 + r.nextInt(3);
+        // tronco alto que se inclina en escalera hacia un lado (palmera "foxtail")
+        int h = 11 + r.nextInt(4);
         Direction lean = Direction.Plane.HORIZONTAL.getRandomDirection(r);
-        boolean leaning = r.nextInt(3) > 0;
+        Direction side = lean.getClockWise();
+        int step = 2 + r.nextInt(2);
         List<BlockPos> trunk = new ArrayList<>();
         BlockPos cur = origin;
         for (int i = 0; i < h; i++) {
-            if (leaning && (i == h / 3 || i == (2 * h) / 3)) cur = cur.relative(lean);
+            if (i > 1 && i % step == 0) cur = cur.relative(lean);
+            if (i == h / 2 && r.nextBoolean()) cur = cur.relative(side);
             trunk.add(cur);
             cur = cur.above();
         }
         for (BlockPos p : trunk) if (!free(level, p)) return false;
-        BlockState log = Blocks.JUNGLE_LOG.defaultBlockState();
+        BlockState log = logB.defaultBlockState();
         for (BlockPos p : trunk) setBlock(level, p, log);
 
         BlockPos top = trunk.get(trunk.size() - 1);
@@ -73,23 +84,43 @@ public class PalmFeature extends Feature<NoneFeatureConfiguration> {
             if (r.nextInt(4) == 0) continue;
             BlockPos p = top.offset(d[0], 0, d[1]);
             if (free(level, p)) {
-                setBlock(level, p, cluster.defaultBlockState()
-                        .setValue(FruitLeavesBlock.AGE, r.nextInt(3) < 2 ? 2 : 1).setValue(LeavesBlock.DISTANCE, 1));
+                setBlock(level, p, cluster.defaultBlockState().setValue(FruitLeavesBlock.AGE, r.nextInt(3) < 2 ? 2 : 1)
+                        .setValue(LeavesBlock.DISTANCE, 1).setValue(LeavesBlock.PERSISTENT, true));
             }
         }
-        // corona de frondas: sube y luego cuelga hacia afuera
-        frond(level, frond, top.above(), 1);
-        frond(level, frond, top.above(2), 2);
-        int[] cardY = {1, 1, 0, -1, -2};
-        for (int[] d : CARD) {
-            for (int i = 1; i <= 5; i++) {
-                frond(level, frond, top.offset(d[0] * i, cardY[i - 1], d[1] * i), i + 1);
-            }
+        // masa central densa de la copa
+        for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+            leaf(level, frond, top.offset(dx, 1, dz));
+            if (Math.abs(dx) + Math.abs(dz) <= 1) leaf(level, frond, top.offset(dx, 2, dz));
         }
-        int[] diagY = {1, 0, -1, -2};
-        for (int[] d : DIAG) {
-            for (int i = 1; i <= 4; i++) {
-                frond(level, frond, top.offset(d[0] * i, diagY[i - 1], d[1] * i), i + 2);
+        leaf(level, frond, top.above(3));
+        // frondas largas: salen arqueadas y cuelgan hacia abajo como cortinas
+        int arms = 6 + r.nextInt(2);
+        double off = r.nextDouble() * Math.PI * 2;
+        for (int a = 0; a < arms; a++) {
+            double ang = off + a * (Math.PI * 2 / arms) + (r.nextDouble() - 0.5) * 0.4;
+            double cx = Math.cos(ang), cz = Math.sin(ang);
+            int reach = 5 + r.nextInt(3);
+            int hang = 3 + r.nextInt(4);
+            int lastX = 0, lastZ = 0, lastY = 0;
+            for (int t = 1; t <= reach; t++) {
+                int x = (int) Math.round(cx * t), z = (int) Math.round(cz * t);
+                double dt = t - reach * 0.35;
+                int y = (int) Math.round(2.6 - dt * dt * 0.24);
+                leaf(level, frond, top.offset(x, y, z));
+                if (t <= 2) leaf(level, frond, top.offset(x, y - 1, z));
+                int px = (int) Math.round(-cz), pz = (int) Math.round(cx);
+                if (t < reach && r.nextInt(2) > 0) leaf(level, frond, top.offset(x + px, y, z + pz));
+                if (t < reach && r.nextInt(2) > 0) leaf(level, frond, top.offset(x - px, y, z - pz));
+                lastX = x; lastZ = z; lastY = y;
+            }
+            // cortina colgante desde la punta
+            for (int k = 1; k <= hang; k++) {
+                leaf(level, frond, top.offset(lastX, lastY - 1 - k, lastZ));
+                if (k <= hang - 1 && r.nextInt(3) > 0) {
+                    leaf(level, frond, top.offset(lastX + (int) Math.round(-cz), lastY - 1 - k, lastZ + (int) Math.round(cx)));
+                }
+                if (k <= hang - 2) leaf(level, frond, top.offset(lastX - (int) Math.signum(cx), lastY - k, lastZ - (int) Math.signum(cz)));
             }
         }
         return true;

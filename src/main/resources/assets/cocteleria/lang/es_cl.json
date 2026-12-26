@@ -164,5 +164,6 @@
  "item.cocteleria.palmera": "Palmera",
  "block.cocteleria.palmera_leaves": "Racimo de cocos",
  "block.cocteleria.brote_palmera": "Brote de palmera",
- "block.cocteleria.palmera_fronda": "Fronda de palmera"
+ "block.cocteleria.palmera_fronda": "Fronda de palmera",
+ "block.cocteleria.palmera_tronco": "Tronco de palmera"
 }

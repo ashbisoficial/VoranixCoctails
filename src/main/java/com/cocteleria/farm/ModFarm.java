@@ -53,6 +53,9 @@ public class ModFarm {
         bigTree("palmera", "coco");
         RegistryObject<Block> fronda = ModBlocks.BLOCKS.register("palmera_fronda",
                 () -> new net.minecraft.world.level.block.LeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));
+        RegistryObject<Block> tronco = ModBlocks.BLOCKS.register("palmera_tronco",
+                () -> new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG)));
+        ModItems.ITEMS.register("palmera_tronco", () -> new BlockItem(tronco.get(), new Item.Properties()));
         ModItems.ITEMS.register("palmera_fronda", () -> new BlockItem(fronda.get(), new Item.Properties()));
         tree("arandano_arbusto", "arandano", 2, 4);
         tree("pinera", "pina", 1, 2);

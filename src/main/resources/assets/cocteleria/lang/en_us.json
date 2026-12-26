@@ -164,5 +164,6 @@
  "item.cocteleria.palmera": "Palm Tree",
  "block.cocteleria.palmera_leaves": "Coconut Cluster",
  "block.cocteleria.brote_palmera": "Palm Tree Sapling",
- "block.cocteleria.palmera_fronda": "Palm Frond"
+ "block.cocteleria.palmera_fronda": "Palm Frond",
+ "block.cocteleria.palmera_tronco": "Palm Log"
 }

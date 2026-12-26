@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column_horizontal",
+ "textures": {
+  "end": "cocteleria:block/palmera_tronco_top",
+  "side": "cocteleria:block/palmera_tronco"
+ }
+}

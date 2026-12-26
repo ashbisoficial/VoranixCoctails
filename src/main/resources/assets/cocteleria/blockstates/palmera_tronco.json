@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "cocteleria:block/palmera_tronco"
+  },
+  "axis=z": {
+   "model": "cocteleria:block/palmera_tronco_horizontal",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "cocteleria:block/palmera_tronco_horizontal",
+   "x": 90,
+   "y": 90
+  }
+ }
+}
