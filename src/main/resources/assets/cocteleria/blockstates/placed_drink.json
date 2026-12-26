@@ -1,0 +1,220 @@
+{
+ "variants": {
+  "coaster=false,drink=0,sips=0": {
+   "model": "cocteleria:block/placed_mojito_0"
+  },
+  "coaster=true,drink=0,sips=0": {
+   "model": "cocteleria:block/placed_mojito_0_c"
+  },
+  "coaster=false,drink=0,sips=1": {
+   "model": "cocteleria:block/placed_mojito_1"
+  },
+  "coaster=true,drink=0,sips=1": {
+   "model": "cocteleria:block/placed_mojito_1_c"
+  },
+  "coaster=false,drink=0,sips=2": {
+   "model": "cocteleria:block/placed_mojito_2"
+  },
+  "coaster=true,drink=0,sips=2": {
+   "model": "cocteleria:block/placed_mojito_2_c"
+  },
+  "coaster=false,drink=1,sips=0": {
+   "model": "cocteleria:block/placed_margarita_0"
+  },
+  "coaster=true,drink=1,sips=0": {
+   "model": "cocteleria:block/placed_margarita_0_c"
+  },
+  "coaster=false,drink=1,sips=1": {
+   "model": "cocteleria:block/placed_margarita_1"
+  },
+  "coaster=true,drink=1,sips=1": {
+   "model": "cocteleria:block/placed_margarita_1_c"
+  },
+  "coaster=false,drink=1,sips=2": {
+   "model": "cocteleria:block/placed_margarita_2"
+  },
+  "coaster=true,drink=1,sips=2": {
+   "model": "cocteleria:block/placed_margarita_2_c"
+  },
+  "coaster=false,drink=2,sips=0": {
+   "model": "cocteleria:block/placed_pina_colada_0"
+  },
+  "coaster=true,drink=2,sips=0": {
+   "model": "cocteleria:block/placed_pina_colada_0_c"
+  },
+  "coaster=false,drink=2,sips=1": {
+   "model": "cocteleria:block/placed_pina_colada_1"
+  },
+  "coaster=true,drink=2,sips=1": {
+   "model": "cocteleria:block/placed_pina_colada_1_c"
+  },
+  "coaster=false,drink=2,sips=2": {
+   "model": "cocteleria:block/placed_pina_colada_2"
+  },
+  "coaster=true,drink=2,sips=2": {
+   "model": "cocteleria:block/placed_pina_colada_2_c"
+  },
+  "coaster=false,drink=3,sips=0": {
+   "model": "cocteleria:block/placed_blue_lagoon_0"
+  },
+  "coaster=true,drink=3,sips=0": {
+   "model": "cocteleria:block/placed_blue_lagoon_0_c"
+  },
+  "coaster=false,drink=3,sips=1": {
+   "model": "cocteleria:block/placed_blue_lagoon_1"
+  },
+  "coaster=true,drink=3,sips=1": {
+   "model": "cocteleria:block/placed_blue_lagoon_1_c"
+  },
+  "coaster=false,drink=3,sips=2": {
+   "model": "cocteleria:block/placed_blue_lagoon_2"
+  },
+  "coaster=true,drink=3,sips=2": {
+   "model": "cocteleria:block/placed_blue_lagoon_2_c"
+  },
+  "coaster=false,drink=4,sips=0": {
+   "model": "cocteleria:block/placed_tequila_sunrise_0"
+  },
+  "coaster=true,drink=4,sips=0": {
+   "model": "cocteleria:block/placed_tequila_sunrise_0_c"
+  },
+  "coaster=false,drink=4,sips=1": {
+   "model": "cocteleria:block/placed_tequila_sunrise_1"
+  },
+  "coaster=true,drink=4,sips=1": {
+   "model": "cocteleria:block/placed_tequila_sunrise_1_c"
+  },
+  "coaster=false,drink=4,sips=2": {
+   "model": "cocteleria:block/placed_tequila_sunrise_2"
+  },
+  "coaster=true,drink=4,sips=2": {
+   "model": "cocteleria:block/placed_tequila_sunrise_2_c"
+  },
+  "coaster=false,drink=5,sips=0": {
+   "model": "cocteleria:block/placed_cosmopolitan_0"
+  },
+  "coaster=true,drink=5,sips=0": {
+   "model": "cocteleria:block/placed_cosmopolitan_0_c"
+  },
+  "coaster=false,drink=5,sips=1": {
+   "model": "cocteleria:block/placed_cosmopolitan_1"
+  },
+  "coaster=true,drink=5,sips=1": {
+   "model": "cocteleria:block/placed_cosmopolitan_1_c"
+  },
+  "coaster=false,drink=5,sips=2": {
+   "model": "cocteleria:block/placed_cosmopolitan_2"
+  },
+  "coaster=true,drink=5,sips=2": {
+   "model": "cocteleria:block/placed_cosmopolitan_2_c"
+  },
+  "coaster=false,drink=6,sips=0": {
+   "model": "cocteleria:block/placed_whisky_sour_0"
+  },
+  "coaster=true,drink=6,sips=0": {
+   "model": "cocteleria:block/placed_whisky_sour_0_c"
+  },
+  "coaster=false,drink=6,sips=1": {
+   "model": "cocteleria:block/placed_whisky_sour_1"
+  },
+  "coaster=true,drink=6,sips=1": {
+   "model": "cocteleria:block/placed_whisky_sour_1_c"
+  },
+  "coaster=false,drink=6,sips=2": {
+   "model": "cocteleria:block/placed_whisky_sour_2"
+  },
+  "coaster=true,drink=6,sips=2": {
+   "model": "cocteleria:block/placed_whisky_sour_2_c"
+  },
+  "coaster=false,drink=7,sips=0": {
+   "model": "cocteleria:block/placed_black_russian_0"
+  },
+  "coaster=true,drink=7,sips=0": {
+   "model": "cocteleria:block/placed_black_russian_0_c"
+  },
+  "coaster=false,drink=7,sips=1": {
+   "model": "cocteleria:block/placed_black_russian_1"
+  },
+  "coaster=true,drink=7,sips=1": {
+   "model": "cocteleria:block/placed_black_russian_1_c"
+  },
+  "coaster=false,drink=7,sips=2": {
+   "model": "cocteleria:block/placed_black_russian_2"
+  },
+  "coaster=true,drink=7,sips=2": {
+   "model": "cocteleria:block/placed_black_russian_2_c"
+  },
+  "coaster=false,drink=8,sips=0": {
+   "model": "cocteleria:block/placed_green_fairy_0"
+  },
+  "coaster=true,drink=8,sips=0": {
+   "model": "cocteleria:block/placed_green_fairy_0_c"
+  },
+  "coaster=false,drink=8,sips=1": {
+   "model": "cocteleria:block/placed_green_fairy_1"
+  },
+  "coaster=true,drink=8,sips=1": {
+   "model": "cocteleria:block/placed_green_fairy_1_c"
+  },
+  "coaster=false,drink=8,sips=2": {
+   "model": "cocteleria:block/placed_green_fairy_2"
+  },
+  "coaster=true,drink=8,sips=2": {
+   "model": "cocteleria:block/placed_green_fairy_2_c"
+  },
+  "coaster=false,drink=9,sips=0": {
+   "model": "cocteleria:block/placed_mai_tai_0"
+  },
+  "coaster=true,drink=9,sips=0": {
+   "model": "cocteleria:block/placed_mai_tai_0_c"
+  },
+  "coaster=false,drink=9,sips=1": {
+   "model": "cocteleria:block/placed_mai_tai_1"
+  },
+  "coaster=true,drink=9,sips=1": {
+   "model": "cocteleria:block/placed_mai_tai_1_c"
+  },
+  "coaster=false,drink=9,sips=2": {
+   "model": "cocteleria:block/placed_mai_tai_2"
+  },
+  "coaster=true,drink=9,sips=2": {
+   "model": "cocteleria:block/placed_mai_tai_2_c"
+  },
+  "coaster=false,drink=10,sips=0": {
+   "model": "cocteleria:block/placed_sangria_0"
+  },
+  "coaster=true,drink=10,sips=0": {
+   "model": "cocteleria:block/placed_sangria_0_c"
+  },
+  "coaster=false,drink=10,sips=1": {
+   "model": "cocteleria:block/placed_sangria_1"
+  },
+  "coaster=true,drink=10,sips=1": {
+   "model": "cocteleria:block/placed_sangria_1_c"
+  },
+  "coaster=false,drink=10,sips=2": {
+   "model": "cocteleria:block/placed_sangria_2"
+  },
+  "coaster=true,drink=10,sips=2": {
+   "model": "cocteleria:block/placed_sangria_2_c"
+  },
+  "coaster=false,drink=11,sips=0": {
+   "model": "cocteleria:block/placed_long_island_0"
+  },
+  "coaster=true,drink=11,sips=0": {
+   "model": "cocteleria:block/placed_long_island_0_c"
+  },
+  "coaster=false,drink=11,sips=1": {
+   "model": "cocteleria:block/placed_long_island_1"
+  },
+  "coaster=true,drink=11,sips=1": {
+   "model": "cocteleria:block/placed_long_island_1_c"
+  },
+  "coaster=false,drink=11,sips=2": {
+   "model": "cocteleria:block/placed_long_island_2"
+  },
+  "coaster=true,drink=11,sips=2": {
+   "model": "cocteleria:block/placed_long_island_2_c"
+  }
+ }
+}

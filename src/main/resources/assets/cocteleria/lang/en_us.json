@@ -165,5 +165,10 @@
  "block.cocteleria.palmera_leaves": "Coconut Cluster",
  "block.cocteleria.brote_palmera": "Palm Tree Sapling",
  "block.cocteleria.palmera_fronda": "Palm Frond",
- "block.cocteleria.palmera_tronco": "Palm Log"
+ "block.cocteleria.palmera_tronco": "Palm Log",
+ "block.cocteleria.placed_drink": "Served Drink",
+ "cocteleria.msg.sip": "Sip %s/%s",
+ "cocteleria.msg.drink_placed": "Drink set down. Right-click to sip with the straw; sneak with an empty hand to pick it up.",
+ "cocteleria.tooltip.sips": "Sips left: %s",
+ "cocteleria.tooltip.drink_hint": "Right-click: sip it. Sneak + click on a table or coaster: set it down and sip with a straw."
 }

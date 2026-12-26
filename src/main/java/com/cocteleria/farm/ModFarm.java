@@ -45,6 +45,9 @@ public class ModFarm {
 
     public static final RegistryObject<Block> FREIDORA = ModBlocks.BLOCKS.register("freidora",
             () -> new FryerBlock(BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.METAL).noOcclusion()));
+    public static final RegistryObject<Block> PLACED_DRINK = ModBlocks.BLOCKS.register("placed_drink",
+            () -> new com.cocteleria.block.PlacedDrinkBlock(BlockBehaviour.Properties.of().strength(0.3F)
+                    .sound(net.minecraft.world.level.block.SoundType.GLASS).noOcclusion().noLootTable()));
     static {
         ModItems.ITEMS.register("freidora", () -> new BlockItem(FREIDORA.get(), new Item.Properties()));
         bigTree("limonero", "limon");

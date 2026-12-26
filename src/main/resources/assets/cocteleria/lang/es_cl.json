@@ -165,5 +165,10 @@
  "block.cocteleria.palmera_leaves": "Racimo de cocos",
  "block.cocteleria.brote_palmera": "Brote de palmera",
  "block.cocteleria.palmera_fronda": "Fronda de palmera",
- "block.cocteleria.palmera_tronco": "Tronco de palmera"
+ "block.cocteleria.palmera_tronco": "Tronco de palmera",
+ "block.cocteleria.placed_drink": "Trago servido",
+ "cocteleria.msg.sip": "Sorbo %s/%s",
+ "cocteleria.msg.drink_placed": "Trago dejado. Clic derecho para tomarlo con bombilla; agachado con la mano vacía para recogerlo.",
+ "cocteleria.tooltip.sips": "Sorbos restantes: %s",
+ "cocteleria.tooltip.drink_hint": "Clic derecho: tomar a sorbos. Agachado + clic en una mesa o posavasos: dejarlo y tomarlo con bombilla."
 }
