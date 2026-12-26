@@ -17,7 +17,7 @@ public class RecipeBookItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (!level.isClientSide) {
-            for (Component c : BarEvents.recipeLines(null)) {
+            for (Component c : BarEvents.recipeLines(level.getRecipeManager(), null)) {
                 player.sendSystemMessage(c);
             }
         }

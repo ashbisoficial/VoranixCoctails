@@ -8,7 +8,7 @@ A = os.path.join(ROOT, "assets", "cocteleria")
 D = os.path.join(ROOT, "data", "cocteleria")
 for p in ("textures/item", "textures/block", "models/item", "models/block", "blockstates"):
     os.makedirs(os.path.join(A, p), exist_ok=True)
-for p in ("loot_tables/blocks", "bar", "cocktail_recipes"):
+for p in ("loot_tables/blocks", "bar"):
     os.makedirs(os.path.join(D, p), exist_ok=True)
 
 S = 32
@@ -210,8 +210,10 @@ for i, (iid, es, en, kind, color, accent) in enumerate(ING):
 # ---------- datos para Java y recetas ----------
 write(os.path.join(D, "bar/ingredients.json"), {"ingredients": [
     {"id": iid, "uses": BOTTLE_USES if kind in ("bottle", "wine") else 0, "cocktail": iid not in NON_COCKTAIL} for (iid, _, _, kind, _, _) in ING]})
+os.makedirs(os.path.join(D, "recipes"), exist_ok=True)
 for name, ings in RECIPES.items():
-    write(os.path.join(D, f"cocktail_recipes/{name}.json"), {
+    write(os.path.join(D, f"recipes/cocktail_{name}.json"), {
+        "type": "cocteleria:cocktail",
         "ingredients": [f"cocteleria:{x}" for x in ings], "result": f"cocteleria:{name}"})
 
 # ---------- recetas de crafteo del alcohol y mezcladores ----------
@@ -245,14 +247,14 @@ EXTRA = {
            "msg.added": "Agregaste %s a la coctelera (%s/%s)", "msg.full": "La coctelera está llena (máx. %s)",
            "msg.empty": "La coctelera está vacía", "msg.contents": "Coctelera: %s", "msg.cleared": "Vaciaste la coctelera",
            "msg.unknown": "Esa mezcla no es ninguna receta conocida. Agáchate y clic con la mano vacía para vaciarla",
-           "msg.made": "¡Preparaste %s!", "msg.noglass": "Necesitas un vaso vacío para servir", "book.title": "=== Recetas de la cocteleria ===",
+           "msg.made": "¡Preparaste %s!", "msg.noglass": "Necesitas un vaso vacío para servir", "book.title": "=== Recetas de la cocteleria ===", "jei.cocktail": "Cóctel (coctelera)",
            "tooltip.bottle": "Clic derecho a la coctelera para verter", "cmd.none": "No hay recetas cargadas",
            "msg.noingredient": "Eso no es un ingrediente", "msg.shaking": "Batiendo", "msg.shake_cancel": "Se arruinó el batido: te alejaste o cambió la mezcla"},
     "en": {"recipe_book": "Recipe Book", "crate_prefix": "Crate of", "tooltip.crate": "Right-click with an empty hand to take one",
            "msg.added": "You added %s to the shaker (%s/%s)", "msg.full": "The shaker is full (max %s)",
            "msg.empty": "The shaker is empty", "msg.contents": "Shaker: %s", "msg.cleared": "You emptied the shaker",
            "msg.unknown": "That mix is not a known recipe. Sneak and click with an empty hand to empty it",
-           "msg.made": "You made %s!", "msg.noglass": "You need an empty glass to serve", "book.title": "=== Cocktail recipes ===",
+           "msg.made": "You made %s!", "msg.noglass": "You need an empty glass to serve", "book.title": "=== Cocktail recipes ===", "jei.cocktail": "Cocktail (shaker)",
            "tooltip.bottle": "Right-click the shaker to pour", "cmd.none": "No recipes loaded",
            "msg.noingredient": "That is not an ingredient", "msg.shaking": "Shaking", "msg.shake_cancel": "The shake was ruined: you moved away or the mix changed"},
 }
@@ -262,7 +264,7 @@ for lang, key in (("es_cl", "es"), ("es_es", "es"), ("en_us", "en")):
     x = EXTRA[key]
     data["item.cocteleria.recipe_book"] = x["recipe_book"]
     for k in ("tooltip.crate", "tooltip.bottle", "msg.added", "msg.full", "msg.empty", "msg.contents", "msg.cleared",
-              "msg.unknown", "msg.made", "msg.noglass", "book.title", "cmd.none", "msg.noingredient", "msg.shaking", "msg.shake_cancel"):
+              "msg.unknown", "msg.made", "msg.noglass", "book.title", "cmd.none", "msg.noingredient", "msg.shaking", "msg.shake_cancel", "jei.cocktail"):
         data["cocteleria." + k] = x[k]
     for (iid, es, en, *_r) in ING:
         nm = es if key == "es" else en

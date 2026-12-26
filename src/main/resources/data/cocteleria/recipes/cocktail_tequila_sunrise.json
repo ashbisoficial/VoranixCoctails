@@ -1,4 +1,5 @@
 {
+ "type": "cocteleria:cocktail",
  "ingredients": [
   "cocteleria:tequila",
   "cocteleria:naranja",

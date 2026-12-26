@@ -25,7 +25,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
@@ -47,14 +46,9 @@ public class BarEvents {
     public static void onLogin(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) {
         if (e.getEntity() instanceof ServerPlayer sp) {
             var list = sp.getServer().getRecipeManager().getRecipes().stream()
-                    .filter(r -> r.getId().getNamespace().equals(CocteleriaMod.MODID)).toList();
+                    .filter(r -> r.getId().getNamespace().equals(CocteleriaMod.MODID) && r.getType() == net.minecraft.world.item.crafting.RecipeType.CRAFTING).toList();
             sp.awardRecipes(list);
         }
-    }
-
-    @SubscribeEvent
-    public static void onReload(AddReloadListenerEvent e) {
-        e.addListener(CocktailRecipes.INSTANCE);
     }
 
     @SubscribeEvent
@@ -66,7 +60,7 @@ public class BarEvents {
     }
 
     private static int send(CommandSourceStack src, String filter) {
-        for (Component c : recipeLines(filter)) {
+        for (Component c : recipeLines(src.getServer().getRecipeManager(), filter)) {
             src.sendSuccess(() -> c, false);
         }
         return 1;
@@ -78,11 +72,11 @@ public class BarEvents {
     }
 
     /** Líneas del libro de recetas; con filtro, solo las recetas cuyo resultado contiene el texto. */
-    public static List<Component> recipeLines(String filter) {
+    public static List<Component> recipeLines(net.minecraft.world.item.crafting.RecipeManager rm, String filter) {
         List<Component> out = new ArrayList<>();
         out.add(Component.translatable("cocteleria.book.title"));
         boolean any = false;
-        for (CocktailRecipes.Recipe r : CocktailRecipes.INSTANCE.all()) {
+        for (CocktailRecipes.Recipe r : CocktailRecipes.all(rm)) {
             if (filter != null && !r.result().getPath().contains(filter.toLowerCase())) continue;
             Component line = Component.empty().append(nameOf(r.result())).append(": ");
             for (int i = 0; i < r.ingredients().size(); i++) {
@@ -138,7 +132,7 @@ public class BarEvents {
             }
             List<ResourceLocation> ids = new ArrayList<>();
             contents.forEach(s -> ids.add(new ResourceLocation(s)));
-            Optional<CocktailRecipes.Recipe> r = CocktailRecipes.INSTANCE.find(ids);
+            Optional<CocktailRecipes.Recipe> r = CocktailRecipes.find(sl.getRecipeManager(), ids);
             if (r.isEmpty()) {
                 p.displayClientMessage(Component.translatable("cocteleria.msg.unknown"), true);
                 return;
@@ -205,7 +199,7 @@ public class BarEvents {
             ShakerData data = ShakerData.get(sl);
             List<ResourceLocation> ids = new ArrayList<>();
             data.list(en.getKey()).forEach(s -> ids.add(new ResourceLocation(s)));
-            Optional<CocktailRecipes.Recipe> r = CocktailRecipes.INSTANCE.find(ids);
+            Optional<CocktailRecipes.Recipe> r = CocktailRecipes.find(sl.getRecipeManager(), ids);
             boolean ok = p != null && r.isPresent() && p.distanceToSqr(sh.pos().getX() + 0.5, sh.pos().getY(), sh.pos().getZ() + 0.5) < 36
                     && p.getMainHandItem().is(ModItems.EMPTY_GLASS.get()) && sl.getBlockState(sh.pos()).is(ModBlocks.SHAKER.get());
             if (!ok) {
