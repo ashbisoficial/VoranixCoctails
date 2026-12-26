@@ -271,15 +271,17 @@ for i, (bid, (es, en, fruit)) in enumerate(TREES.items()):
             {"rolls": 1, "bonus_rolls": 0, "entries": [entry("minecraft:stick", 1, 2)], "conditions": [{"condition": "minecraft:random_chance", "chance": 0.03}]}]})
         os.makedirs(os.path.join(D, "worldgen/configured_feature"), exist_ok=True)
         palm = bid == "palmera"
-        write(os.path.join(D, f"worldgen/configured_feature/{bid}.json"), {"type": "minecraft:tree", "config": {
-            "trunk_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:jungle_log" if palm else "minecraft:oak_log", "Properties": {"axis": "y"}}},
-            "trunk_placer": {"type": "minecraft:straight_trunk_placer", "base_height": 6 if palm else 4, "height_rand_a": 2 if palm else 1, "height_rand_b": 0},
-            "foliage_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": f"cocteleria:{bid}_leaves"}},
-            "foliage_placer": ({"type": "minecraft:acacia_foliage_placer", "radius": 2, "offset": 0} if palm else
-                               {"type": "minecraft:blob_foliage_placer", "radius": 2, "offset": 0, "height": 3}),
-            "minimum_size": {"type": "minecraft:two_layers_feature_size", "limit": 1, "lower_size": 0, "upper_size": 1},
-            "dirt_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:sand" if palm else "minecraft:dirt"}},
-            "decorators": [], "ignore_vines": True}})
+        if palm:
+            write(os.path.join(D, "worldgen/configured_feature/palmera.json"), {"type": "cocteleria:palm", "config": {}})
+        else:
+            write(os.path.join(D, f"worldgen/configured_feature/{bid}.json"), {"type": "minecraft:tree", "config": {
+                "trunk_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:oak_log", "Properties": {"axis": "y"}}},
+                "trunk_placer": {"type": "minecraft:straight_trunk_placer", "base_height": 4, "height_rand_a": 1, "height_rand_b": 0},
+                "foliage_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": f"cocteleria:{bid}_leaves"}},
+                "foliage_placer": {"type": "minecraft:blob_foliage_placer", "radius": 2, "offset": 0, "height": 3},
+                "minimum_size": {"type": "minecraft:two_layers_feature_size", "limit": 1, "lower_size": 0, "upper_size": 1},
+                "dirt_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:dirt"}},
+                "decorators": [], "ignore_vines": True}})
         if palm:
             os.makedirs(os.path.join(D, "worldgen/placed_feature"), exist_ok=True)
             os.makedirs(os.path.join(D, "forge/biome_modifier"), exist_ok=True)
@@ -302,6 +304,32 @@ for i, (bid, (es, en, fruit)) in enumerate(TREES.items()):
     write(os.path.join(A, f"models/item/{bid}.json"), {"parent": f"cocteleria:block/{bid}_2"})
     write(os.path.join(D, f"loot_tables/blocks/{bid}.json"), {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
           "entries": [{"type": "minecraft:item", "name": f"cocteleria:{bid}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+
+# ---------------- fronda de palmera (hoja pinnada, bloque de hojas normal) ----------------
+def frond16(seed):
+    r = np.random.default_rng(seed)
+    out = np.zeros((16, 16, 4))
+    for y in range(16):
+        for x in range(16):
+            k = (y + abs(x - 7.5) * 1.6)
+            idx = int(k) % 4
+            col = PALM_PAL[[1, 2, 3, 2][idx]]
+            if abs(x - 7.5) < 1:
+                col = (150, 196, 74)
+            out[y, x, :3] = col; out[y, x, 3] = 255
+    gaps = (np.add.outer(np.arange(16), np.abs(np.arange(16) - 7.5) * 1.6).astype(int) % 4 == 3) & (r.random((16, 16)) < 0.55)
+    gaps[:, 7:9] = False
+    out[gaps, 3] = 0
+    return out
+save_png(os.path.join(A, "textures/block/palmera_fronda.png"), frond16(5), "RGBA")
+write(os.path.join(A, "models/block/palmera_fronda.json"), {"parent": "minecraft:block/cube_all", "render_type": "minecraft:cutout_mipped",
+      "textures": {"all": "cocteleria:block/palmera_fronda"}})
+write(os.path.join(A, "blockstates/palmera_fronda.json"), {"variants": {"": {"model": "cocteleria:block/palmera_fronda"}}})
+write(os.path.join(A, "models/item/palmera_fronda.json"), {"parent": "cocteleria:block/palmera_fronda"})
+write(os.path.join(D, "loot_tables/blocks/palmera_fronda.json"), {"type": "minecraft:block", "pools": [
+    {"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": "cocteleria:brote_palmera"}],
+     "conditions": [{"condition": "minecraft:table_bonus", "enchantment": "minecraft:fortune", "chances": [0.04, 0.05, 0.07, 0.09]}]},
+    {"rolls": 1, "bonus_rolls": 0, "entries": [entry("minecraft:stick", 1, 2)], "conditions": [{"condition": "minecraft:random_chance", "chance": 0.05}]}]})
 
 # ---------------- freidora ----------------
 metal = np.zeros((S, S, 3)) + np.array((120, 124, 132), float)
@@ -383,7 +411,9 @@ for lang, key in (("es_cl", "es"), ("es_es", "es"), ("en_us", "en")):
         data[f"block.cocteleria.{bid}"] = es if key == "es" else en
         data[f"item.cocteleria.{bid}"] = es if key == "es" else en
         if bid in BIG:
-            data[f"block.cocteleria.{bid}_leaves"] = f"Hojas de {es.lower()}" if key == "es" else f"{en} Leaves"
+            data[f"block.cocteleria.{bid}_leaves"] = (f"Hojas de {es.lower()}" if bid != "palmera" else "Racimo de cocos") if key == "es" else (f"{en} Leaves" if bid != "palmera" else "Coconut Cluster")
+            if bid == "palmera":
+                data["block.cocteleria.palmera_fronda"] = "Fronda de palmera" if key == "es" else "Palm Frond"
             data[f"block.cocteleria.brote_{bid}"] = f"Brote de {es.lower()}" if key == "es" else f"{en} Sapling"
     write(path, data)
 print("granja generada")
