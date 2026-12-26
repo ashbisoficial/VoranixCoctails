@@ -119,6 +119,7 @@ SPEC = {
     "agua_coco": ("hurricane", ["mint"], True, True),
 }
 LEVELS = [1.0, 0.62, 0.3]
+SC = 1.3
 
 def build(cid, f):
     kind, garn, ice, straw = SPEC[cid]
@@ -129,7 +130,7 @@ def build(cid, f):
         h = 9.0 if kind == "highball" else 5.5
         els.append(box(5.5, 0, 5.5, 10.5, 0.9, 10.5, "#glass"))
         els += shell(2.5, 0.9, h)
-        liquid = [(2.1, 0.9, h - 1.0)]
+        liquid = [(1.8, 0.9, h - 1.0)]
         top, rim = h, 2.5
     elif kind == "tiki":
         els.append(box(5, 0, 5, 11, 0.6, 11, "#wood"))
@@ -148,7 +149,7 @@ def build(cid, f):
         ymax = tiers[-1][1]
         cut = tiers[0][0] + (ymax - tiers[0][0]) * 0.86
         for i, (y0, y1, hw) in enumerate(tiers):
-            if y0 < cut: liquid.append((hw - 0.45, y0 + (0.3 if i == 0 else 0), min(y1, cut)))
+            if y0 < cut: liquid.append((hw - 0.75, y0 + (0.3 if i == 0 else 0), min(y1, cut)))
         top, rim = ymax, tiers[-1][2]
     # liquido segun el sorbo
     ly0 = liquid[0][1]; ly1 = liquid[-1][2]
@@ -160,7 +161,8 @@ def build(cid, f):
         for (ix, iz) in ((6.4, 6.5), (8.3, 8.0)):
             els.append(box(ix, ycut - 1.4, iz, ix + 1.7, ycut + 0.3, iz + 1.7, "#ice"))
     if straw:
-        els.append(box(8.6, 1.5, 6.3, 9.2, top + 3.5, 6.9, "#straw"))
+        sy0 = (liquid[1][1] + 0.4) if len(liquid) > 1 else (liquid[0][1] + 0.6)
+        els.append(box(8.6, sy0, 6.6, 9.2, top + 3.5, 7.2, "#straw"))
     for g in garn:
         if g in ("lime", "orange", "lemon"):
             x = 8 + rim - 1.0
@@ -188,6 +190,8 @@ for i, cid in enumerate(IDS):
             els = []
             for e in build(cid, f):
                 e = json.loads(json.dumps(e))
+                for k in ("from", "to"):
+                    e[k][0] = 8 + (e[k][0] - 8) * SC; e[k][2] = 8 + (e[k][2] - 8) * SC; e[k][1] *= SC
                 e["from"][1] += dy; e["to"][1] += dy
                 els.append(e)
             tex = {"glass": LIQ_ONLY_GLASS, "liquid": f"cocteleria:block/drink_{cid}", "straw": "cocteleria:block/drink_straw",
