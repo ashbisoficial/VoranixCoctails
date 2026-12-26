@@ -81,10 +81,10 @@ public class PalmFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos top = trunk.get(trunk.size() - 1);
         // racimos de cocos colgando bajo la copa
         for (int[] d : CARD) {
-            if (r.nextInt(4) == 0) continue;
+            if (r.nextInt(6) == 0) continue;
             BlockPos p = top.offset(d[0], 0, d[1]);
             if (free(level, p)) {
-                setBlock(level, p, cluster.defaultBlockState().setValue(FruitLeavesBlock.AGE, r.nextInt(3) < 2 ? 2 : 1)
+                setBlock(level, p, cluster.defaultBlockState().setValue(FruitLeavesBlock.AGE, r.nextInt(5) == 0 ? 1 : 2)
                         .setValue(LeavesBlock.DISTANCE, 1).setValue(LeavesBlock.PERSISTENT, true));
             }
         }

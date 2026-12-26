@@ -197,28 +197,37 @@ def leaf16(fruit, age, seed, pal=None, hole_p=0.09):
             out[y, x, :3] = (pal or PAL)[min(3, int(v * 4.2))]; out[y, x, 3] = 255
     holes = r.random((16, 16)) < hole_p
     spots = []
-    for _ in range(40):
-        x, y = int(r.integers(1, 14)), int(r.integers(1, 14))
-        if all(abs(x - a) > 4 or abs(y - b) > 4 for a, b in spots):
+    for _ in range(120):
+        x, y = int(r.integers(1, 13)), int(r.integers(1, 13))
+        if all(abs(x - a) > 3 or abs(y - b) > 3 for a, b in spots):
             spots.append((x, y))
-        if len(spots) >= 4:
+        if len(spots) >= 6:
             break
     for x, y in spots:
-        holes[y:y + 2, x:x + 2] = False
+        holes[y:y + 3, x:x + 3] = False
     out[holes, 3] = 0
+    def px(x, y, c):
+        out[y, x, :3] = c; out[y, x, 3] = 255
     for x, y in spots:
         if age == 0:
-            out[y, x, :3] = (250, 250, 240); out[y, x, 3] = 255
+            for dx, dy in ((0, 0), (1, 1)):
+                px(x + dx, y + dy, (250, 250, 240))
         elif age == 1:
-            for dx in (0, 1):
-                out[y, x + dx, :3] = (132, 190, 70); out[y, x + dx, 3] = 255
-        else:
+            unripe = tuple(int(v * 0.45 + c * 0.55) for v, c in zip(fruit, (120, 170, 60)))
             for dx in (0, 1):
                 for dy in (0, 1):
+                    px(x + dx, y + dy, unripe)
+        else:
+            shade = tuple(int(v * 0.7) for v in fruit)
+            light = tuple(min(255, int(v * 1.12)) for v in fruit)
+            for dx in range(3):
+                for dy in range(3):
+                    if (dx, dy) in ((0, 0), (2, 0), (0, 2), (2, 2)):
+                        continue
                     c = fruit
-                    if (dx, dy) == (0, 0): c = tuple(min(255, int(v * 1.3)) for v in fruit)
-                    if (dx, dy) == (1, 1): c = tuple(int(v * 0.72) for v in fruit)
-                    out[y + dy, x + dx, :3] = c; out[y + dy, x + dx, 3] = 255
+                    if dy == 2 or dx == 2: c = shade
+                    if (dx, dy) == (1, 0) or (dx, dy) == (0, 1): c = light
+                    px(x + dx, y + dy, c)
     return out
 
 def sapling16(fruit, seed):
@@ -250,8 +259,27 @@ for i, (bid, (es, en, fruit)) in enumerate(TREES.items()):
     if bid in BIG:
         for age in range(3):
             save_png(os.path.join(A, f"textures/block/{bid}_leaves_{age}.png"), leaf_tex(fruit, age, 700 + i * 10 + age), "RGBA")
-            write(os.path.join(A, f"models/block/{bid}_leaves_{age}.json"), {"parent": "minecraft:block/cube_all", "render_type": "minecraft:cutout_mipped",
-                  "textures": {"all": f"cocteleria:block/{bid}_leaves_{age}"}})
+            if bid == "palmera":
+                body = [(106, 70, 40), (122, 120, 52), (112, 168, 60)][2 - age] if False else {2: (104, 68, 38), 1: (128, 118, 56), 0: (110, 168, 62)}[age]
+                cx = np.zeros((16, 16, 4)) + np.array(body + (255,), float)
+                cx[..., :3] += ((rng.random((16, 16)) - 0.5) * 16)[..., None]
+                cx[:3, :, :3] *= 1.18; cx[13:, :, :3] *= 0.78
+                for ex, ey in ((5, 5), (9, 5), (7, 8)):
+                    cx[ey:ey + 2, ex:ex + 2, :3] = (40, 26, 16)
+                save_png(os.path.join(A, f"textures/block/palmera_coco_{age}.png"), cx, "RGBA")
+                size = {0: 3.0, 1: 3.6, 2: 4.4}[age]
+                centers = [(4.5, 8.0, 4.5), (11.2, 7.0, 5.0), (5.0, 6.0, 11.0), (11.0, 8.0, 11.2), (8.0, 5.0, 8.0)]
+                els = [{"from": [0, 12, 0], "to": [16, 16, 16], "faces": {f: {"uv": [0, 0, 16, 16], "texture": "#frond"} for f in ("north", "south", "east", "west", "up", "down")}}]
+                for (qx, qy, qz) in centers:
+                    h = size / 2
+                    els.append({"from": [qx - h, qy - h, qz - h], "to": [qx + h, qy + h, qz + h],
+                                "faces": {f: {"uv": [0, 0, 16, 16], "texture": "#coco"} for f in ("north", "south", "east", "west", "up", "down")}})
+                write(os.path.join(A, f"models/block/{bid}_leaves_{age}.json"), {"parent": "minecraft:block/block", "render_type": "minecraft:cutout_mipped",
+                      "textures": {"frond": "cocteleria:block/palmera_fronda", "coco": f"cocteleria:block/palmera_coco_{age}", "particle": "cocteleria:block/palmera_fronda"},
+                      "elements": els})
+            else:
+                write(os.path.join(A, f"models/block/{bid}_leaves_{age}.json"), {"parent": "minecraft:block/cube_all", "render_type": "minecraft:cutout_mipped",
+                      "textures": {"all": f"cocteleria:block/{bid}_leaves_{age}"}})
         write(os.path.join(A, f"blockstates/{bid}_leaves.json"), {"multipart": [
             {"when": {"age": str(a)}, "apply": {"model": f"cocteleria:block/{bid}_leaves_{a}"}} for a in range(3)]})
         write(os.path.join(A, f"models/item/{bid}_leaves.json"), {"parent": f"cocteleria:block/{bid}_leaves_2"})
@@ -277,7 +305,8 @@ for i, (bid, (es, en, fruit)) in enumerate(TREES.items()):
             write(os.path.join(D, f"worldgen/configured_feature/{bid}.json"), {"type": "minecraft:tree", "config": {
                 "trunk_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:oak_log", "Properties": {"axis": "y"}}},
                 "trunk_placer": {"type": "minecraft:straight_trunk_placer", "base_height": 4, "height_rand_a": 1, "height_rand_b": 0},
-                "foliage_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": f"cocteleria:{bid}_leaves"}},
+                "foliage_provider": {"type": "minecraft:weighted_state_provider", "entries": [
+                    {"weight": w, "data": {"Name": f"cocteleria:{bid}_leaves", "Properties": {"age": str(ag)}}} for ag, w in ((2, 5), (1, 3), (0, 1))]},
                 "foliage_placer": {"type": "minecraft:blob_foliage_placer", "radius": 2, "offset": 0, "height": 3},
                 "minimum_size": {"type": "minecraft:two_layers_feature_size", "limit": 1, "lower_size": 0, "upper_size": 1},
                 "dirt_provider": {"type": "minecraft:simple_state_provider", "state": {"Name": "minecraft:dirt"}},
