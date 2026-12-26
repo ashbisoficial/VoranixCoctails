@@ -44,7 +44,7 @@ public class PlacedDrinkBlock extends Block {
     public static final IntegerProperty DRINK = IntegerProperty.create("drink", 0, IDS.length - 1);
     public static final IntegerProperty SIPS = IntegerProperty.create("sips", 0, CocktailItem.MAX_SIPS - 1);
     public static final BooleanProperty COASTER = BooleanProperty.create("coaster");
-    private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 15, 13);
+    private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 15, 14);
 
     public PlacedDrinkBlock(Properties properties) {
         super(properties);

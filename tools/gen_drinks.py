@@ -1,5 +1,5 @@
 """Tragos servidos sobre la mesa/posavasos: modelos (vaso + liquido + bombilla), blockstate y textos."""
-import json, os
+import math, json, os
 import numpy as np
 from PIL import Image
 
@@ -87,6 +87,19 @@ tiki[9:12, 6:10, :3] = (50, 28, 14)
 tiki[12:14, 4:12, :3] = (240, 230, 200)
 save("drink_tiki", tiki)
 
+# vidrio visible: azulado claro semitransparente con brillos (el vidrio del bar es casi invisible y el vaso parecia flotar en pedazos)
+import random as _r
+_g = Image.new("RGBA", (16, 16))
+_rr = _r.Random(7)
+for _y in range(16):
+    for _x in range(16):
+        _a = 150 + _rr.randint(-14, 14)
+        _c = (196, 224, 240)
+        if _x in (0, 15) or _y in (0, 15): _c, _a = (232, 246, 255), 200
+        if _x in (3, 4) and 2 < _y < 13: _c, _a = (255, 255, 255), 215
+        _g.putpixel((_x, _y), _c + (_a,))
+_g.save(os.path.join(A, "textures/block/drink_glass.png"))
+
 # ---------------- geometria de los vasos ----------------
 def face6(tex):
     return {f: {"uv": [0, 0, 16, 16], "texture": tex} for f in ("north", "south", "east", "west", "up", "down")}
@@ -94,16 +107,49 @@ def face6(tex):
 def box(x1, y1, z1, x2, y2, z2, tex):
     return {"from": [x1, y1, z1], "to": [x2, y2, z2], "faces": face6(tex)}
 
+T8 = math.tan(math.radians(22.5)); R2 = math.sqrt(0.5)
+
+def _wall(cx, cz, length, t, y0, y1, tex, ang):
+    e = {"from": [8 + cx - length / 2, y0, 8 + cz - t / 2], "to": [8 + cx + length / 2, y1, 8 + cz + t / 2], "faces": face6(tex)}
+    if ang:
+        e["rotation"] = {"origin": [8 + cx, y0, 8 + cz], "axis": "y", "angle": ang}
+    return e
+
 def shell(hw, y0, y1, tex="#glass", t=0.4):
-    x0, x1 = 8 - hw, 8 + hw
-    return [box(x0, y0, x0, x1, y1, x0 + t, tex), box(x0, y0, x1 - t, x1, y1, x1, tex),
-            box(x0, y0, x0 + t, x0 + t, y1, x1 - t, tex), box(x1 - t, y0, x0 + t, x1, y1, x1 - t, tex)]
+    """Pared octogonal (aprox. de un vaso redondo): 4 paredes rectas + 4 diagonales."""
+    d = hw - t / 2
+    ln = 2 * hw * T8 + t * 1.2
+    out = [_wall(0, d, ln, t, y0, y1, tex, 0), _wall(0, -d, ln, t, y0, y1, tex, 0)]
+    for sx in (1, -1):
+        e = _wall(d, 0, ln, t, y0, y1, tex, 0)
+        e["from"] = [8 + d - t / 2, y0, 8 - ln / 2]; e["to"] = [8 + d + t / 2, y1, 8 + ln / 2]
+        if sx < 0:
+            e["from"][0] = 8 - d - t / 2; e["to"][0] = 8 - d + t / 2
+        out.append(e)
+    for ax, ang in ((1, 45), (-1, -45)):
+        for sg in (1, -1):
+            out.append(_wall(sg * d * R2, ax * sg * d * R2 * (1 if ax == 1 else 1), ln, t, y0, y1, tex, ang) if False else
+                       _wall(sg * d * R2, sg * ax * d * R2, ln, t, y0, y1, tex, ang))
+    return out
+
+def solid(hw, y0, y1, tex):
+    """Cilindro macizo octogonal: 4 tiras que se cruzan."""
+    sl = 2 * hw * T8
+    out = [box(8 - hw, y0, 8 - sl / 2, 8 + hw, y1, 8 + sl / 2, tex), box(8 - sl / 2, y0, 8 - hw, 8 + sl / 2, y1, 8 + hw, tex)]
+    for ang in (45, -45):
+        e = box(8 - hw, y0, 8 - sl / 2, 8 + hw, y1, 8 + sl / 2, tex)
+        e["rotation"] = {"origin": [8, y0, 8], "axis": "y", "angle": ang}
+        out.append(e)
+    return out
+
+def tiers_curve(y0, pts):
+    return [(y0 + i * 0.0, 0, 0) for i in range(0)] or pts
 
 TIERS = {
-    "margarita": (5.5, [(5.5, 6.2, 1.6), (6.2, 7.2, 3.0), (7.2, 8.2, 4.4), (8.2, 9.2, 5.8)]),
-    "hurricane": (5.0, [(5.0, 6.5, 2.0), (6.5, 8.5, 3.2), (8.5, 10.5, 3.6), (10.5, 12.0, 3.0)]),
-    "martini": (6.0, [(6.0, 7.0, 1.0), (7.0, 8.0, 2.2), (8.0, 9.0, 3.4), (9.0, 10.0, 4.6), (10.0, 11.0, 5.8)]),
-    "wine": (5.5, [(5.5, 6.5, 2.2), (6.5, 9.0, 3.2), (9.0, 11.0, 3.4), (11.0, 12.2, 2.8)]),
+    "margarita": (5.5, [(5.5, 6.1, 1.6), (6.1, 6.7, 2.6), (6.7, 7.3, 3.5), (7.3, 8.0, 4.2), (8.0, 8.8, 4.7), (8.8, 9.6, 5.0), (9.6, 10.1, 5.0)]),
+    "hurricane": (5.0, [(5.0, 6.0, 2.0), (6.0, 7.0, 3.0), (7.0, 8.5, 3.6), (8.5, 10.0, 3.7), (10.0, 11.0, 3.3), (11.0, 12.0, 2.8)]),
+    "martini": (6.0, [(6.0 + i * 0.65, 6.65 + i * 0.65, 1.0 + i * 0.7) for i in range(8)]),
+    "wine": (5.5, [(5.5, 6.3, 2.2), (6.3, 7.5, 3.0), (7.5, 9.0, 3.5), (9.0, 10.5, 3.6), (10.5, 11.5, 3.3), (11.5, 12.2, 2.8)]),
 }
 # cada coctel: (vaso, liquido, adornos, hielo, bombilla)
 SPEC = {
@@ -128,9 +174,9 @@ def build(cid, f):
     top, rim = 0, 2.5
     if kind in ("highball", "rocks"):
         h = 9.0 if kind == "highball" else 5.5
-        els.append(box(5.5, 0, 5.5, 10.5, 0.9, 10.5, "#glass"))
+        els += solid(2.7, 0, 0.9, "#glass")
         els += shell(2.5, 0.9, h)
-        liquid = [(1.8, 0.9, h - 1.0)]
+        liquid = [(2.15, 0.9, h - 1.0)]
         top, rim = h, 2.5
     elif kind == "tiki":
         els.append(box(5, 0, 5, 11, 0.6, 11, "#wood"))
@@ -141,22 +187,22 @@ def build(cid, f):
         top, rim = 8.0, 3.0
     else:
         stem, tiers = TIERS[kind]
-        els.append(box(5, 0, 5, 11, 0.6, 11, "#glass")); els.append(box(6.5, 0.6, 6.5, 9.5, 1.0, 9.5, "#glass"))
+        els += solid(3.0, 0, 0.6, "#glass"); els += solid(1.5, 0.6, 1.0, "#glass")
         els.append(box(7.5, 1.0, 7.5, 8.5, stem, 8.5, "#glass"))
         for i, (y0, y1, hw) in enumerate(tiers):
-            if i == 0: els.append(box(8 - hw, y0, 8 - hw, 8 + hw, y1, 8 + hw, "#glass"))
+            if i == 0: els += solid(hw, y0, y1, "#glass")
             else: els += shell(hw, y0, y1)
         ymax = tiers[-1][1]
         cut = tiers[0][0] + (ymax - tiers[0][0]) * 0.86
         for i, (y0, y1, hw) in enumerate(tiers):
-            if y0 < cut: liquid.append((hw - 0.75, y0 + (0.3 if i == 0 else 0), min(y1, cut)))
+            if y0 < cut: liquid.append((hw - 0.5, y0 + (0.3 if i == 0 else 0), min(y1, cut)))
         top, rim = ymax, tiers[-1][2]
     # liquido segun el sorbo
     ly0 = liquid[0][1]; ly1 = liquid[-1][2]
     ycut = ly0 + (ly1 - ly0) * f
     for hw, y0, y1 in liquid:
         if y0 >= ycut: continue
-        els.append(box(8 - hw, y0, 8 - hw, 8 + hw, min(y1, ycut), 8 + hw, "#liquid"))
+        els += solid(hw, y0, min(y1, ycut), "#liquid")
     if ice:
         for (ix, iz) in ((6.4, 6.5), (8.3, 8.0)):
             els.append(box(ix, ycut - 1.4, iz, ix + 1.7, ycut + 0.3, iz + 1.7, "#ice"))
@@ -194,7 +240,7 @@ for i, cid in enumerate(IDS):
                     e[k][0] = 8 + (e[k][0] - 8) * SC; e[k][2] = 8 + (e[k][2] - 8) * SC; e[k][1] *= SC
                 e["from"][1] += dy; e["to"][1] += dy
                 els.append(e)
-            tex = {"glass": LIQ_ONLY_GLASS, "liquid": f"cocteleria:block/drink_{cid}", "straw": "cocteleria:block/drink_straw",
+            tex = {"glass": "cocteleria:block/drink_glass", "liquid": f"cocteleria:block/drink_{cid}", "straw": "cocteleria:block/drink_straw",
                    "ice": "cocteleria:block/drink_ice", "mint": "cocteleria:block/drink_mint", "cherry": "cocteleria:block/drink_cherry",
                    "pine": "cocteleria:block/drink_pine", "pine_leaf": "cocteleria:block/drink_pine_leaf", "salt": "cocteleria:block/drink_salt",
                    "wood": "cocteleria:block/drink_wood", "tiki": "cocteleria:block/drink_tiki", "pick": "cocteleria:block/drink_pick",
