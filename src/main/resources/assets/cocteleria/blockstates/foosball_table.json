@@ -26,6 +26,54 @@
   },
   "facing=west,part=1": {
    "model": "cocteleria:block/empty"
+  },
+  "facing=north,part=2": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=north,part=3": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=north,part=4": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=north,part=5": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=east,part=2": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=east,part=3": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=east,part=4": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=east,part=5": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=south,part=2": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=south,part=3": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=south,part=4": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=south,part=5": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=west,part=2": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=west,part=3": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=west,part=4": {
+   "model": "cocteleria:block/empty"
+  },
+  "facing=west,part=5": {
+   "model": "cocteleria:block/empty"
   }
  }
 }
