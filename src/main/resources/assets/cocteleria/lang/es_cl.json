@@ -71,9 +71,9 @@
  "cocteleria.msg.empty": "La coctelera está vacía",
  "cocteleria.msg.contents": "Coctelera: %s",
  "cocteleria.msg.cleared": "Vaciaste la coctelera",
- "cocteleria.msg.unknown": "Esa mezcla no es ninguna receta conocida. Agáchate y clic con la mano vacía para vaciarla",
+ "cocteleria.msg.unknown": "Esa mezcla no es ninguna receta conocida. Agáchate y clic derecho en el aire para vaciar la coctelera",
  "cocteleria.msg.made": "¡Preparaste %s!",
- "cocteleria.msg.noglass": "Necesitas un vaso vacío para servir",
+ "cocteleria.msg.noglass": "Necesitas un vaso vacío en el inventario para servir",
  "cocteleria.book.title": "=== Recetas de la cocteleria ===",
  "cocteleria.cmd.none": "No hay recetas cargadas",
  "cocteleria.msg.noingredient": "Eso no es un ingrediente",
@@ -85,7 +85,7 @@
  "block.cocteleria.crate_tequila": "Caja de tequila",
  "item.cocteleria.whisky": "Whisky",
  "block.cocteleria.crate_whisky": "Caja de whisky",
- "item.cocteleria.gin": "Gin",
+ "item.cocteleria.gin": "Ginebra",
  "block.cocteleria.crate_gin": "Caja de gin",
  "item.cocteleria.vino_tinto": "Vino tinto",
  "block.cocteleria.crate_vino_tinto": "Caja de vino tinto",
@@ -188,5 +188,10 @@
  "item.cocteleria.jugo_arandano": "Jugo de arándano",
  "item.cocteleria.jugo_arandano.desc": "Intenso y agrio. Resistencia.",
  "item.cocteleria.agua_coco": "Agua de coco",
- "item.cocteleria.agua_coco.desc": "Hidratante. Respiras bajo el agua un rato."
+ "item.cocteleria.agua_coco.desc": "Hidratante. Respiras bajo el agua un rato.",
+ "cocteleria.msg.pickup": "Recogiste la coctelera con su mezcla. Mantén clic derecho para batirla en la mano.",
+ "cocteleria.msg.shaker_empty_hand": "La coctelera está vacía. Déjala en una mesa (agachado + clic), échale ingredientes y vuelve a recogerla.",
+ "cocteleria.msg.shake_in_hand": "Recoge la coctelera (agachado con la mano vacía) y bátela en la mano con clic derecho sostenido. El trago sale directo a un vaso vacío de tu inventario.",
+ "cocteleria.tooltip.shaker_empty": "Vacía. Déjala en una mesa (agachado + clic) para echarle ingredientes.",
+ "cocteleria.tooltip.shaker_hint": "Mantén clic derecho para batir (necesitas un vaso vacío en el inventario). Agachado + clic derecho en el aire: vaciarla. Agachado + clic en una mesa: dejarla."
 }

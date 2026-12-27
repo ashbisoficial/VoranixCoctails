@@ -188,5 +188,10 @@
  "item.cocteleria.jugo_arandano": "Cranberry Juice",
  "item.cocteleria.jugo_arandano.desc": "Bold and tart. Resistance.",
  "item.cocteleria.agua_coco": "Coconut Water",
- "item.cocteleria.agua_coco.desc": "Hydrating. Breathe underwater for a while."
+ "item.cocteleria.agua_coco.desc": "Hydrating. Breathe underwater for a while.",
+ "cocteleria.msg.pickup": "You picked up the shaker with its mix. Hold right click to shake it in your hand.",
+ "cocteleria.msg.shaker_empty_hand": "The shaker is empty. Place it on a table (sneak + click), add ingredients and pick it up again.",
+ "cocteleria.msg.shake_in_hand": "Pick up the shaker (sneak with an empty hand) and shake it in your hand holding right click. The drink is poured into an empty glass from your inventory.",
+ "cocteleria.tooltip.shaker_empty": "Empty. Place it on a table (sneak + click) to add ingredients.",
+ "cocteleria.tooltip.shaker_hint": "Hold right click to shake (needs an empty glass in your inventory). Sneak + right click in the air: empty it. Sneak + click on a table: place it."
 }

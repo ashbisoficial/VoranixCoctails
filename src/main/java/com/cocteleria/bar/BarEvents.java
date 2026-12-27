@@ -91,6 +91,19 @@ public class BarEvents {
     }
 
     @SubscribeEvent
+    public static void onPlace(BlockEvent.EntityPlaceEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel sl) || !e.getPlacedBlock().is(ModBlocks.SHAKER.get())) return;
+        if (!(e.getEntity() instanceof Player p)) return;
+        ItemStack held = p.getMainHandItem().getItem() instanceof com.cocteleria.item.ShakerItem ? p.getMainHandItem() : p.getOffhandItem();
+        List<String> mix = com.cocteleria.item.ShakerItem.mix(held);
+        ShakerData data = ShakerData.get(sl);
+        String key = ShakerData.key(sl, e.getPos());
+        data.clear(key);
+        data.list(key).addAll(mix);
+        data.changed();
+    }
+
+    @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent e) {
         if (e.getLevel() instanceof ServerLevel sl && e.getState().is(ModBlocks.SHAKER.get())) {
             ShakerData.get(sl).clear(ShakerData.key(sl, e.getPos()));
@@ -115,8 +128,13 @@ public class BarEvents {
 
         if (held.isEmpty()) {
             if (p.isShiftKeyDown()) {
+                ItemStack item = new ItemStack(ModBlocks.SHAKER.get().asItem());
+                com.cocteleria.item.ShakerItem.setMix(item, new ArrayList<>(contents));
                 data.clear(key);
-                p.displayClientMessage(Component.translatable("cocteleria.msg.cleared"), true);
+                sl.removeBlock(e.getPos(), false);
+                if (!p.getInventory().add(item)) p.drop(item, false);
+                sl.playSound(null, e.getPos(), SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.8F, 1.0F);
+                p.displayClientMessage(Component.translatable("cocteleria.msg.pickup"), true);
             } else if (contents.isEmpty()) {
                 p.displayClientMessage(Component.translatable("cocteleria.msg.empty"), true);
             } else {
@@ -126,19 +144,7 @@ public class BarEvents {
         }
 
         if (held.is(ModItems.EMPTY_GLASS.get())) {
-            if (contents.isEmpty()) {
-                p.displayClientMessage(Component.translatable("cocteleria.msg.empty"), true);
-                return;
-            }
-            List<ResourceLocation> ids = new ArrayList<>();
-            contents.forEach(s -> ids.add(new ResourceLocation(s)));
-            Optional<CocktailRecipes.Recipe> r = CocktailRecipes.find(sl.getRecipeManager(), ids);
-            if (r.isEmpty()) {
-                p.displayClientMessage(Component.translatable("cocteleria.msg.unknown"), true);
-                return;
-            }
-            if (SHAKES.containsKey(key)) return;
-            SHAKES.put(key, new Shake(sl, e.getPos(), p.getUUID(), sl.getGameTime() + SHAKE_TICKS));
+            p.displayClientMessage(Component.translatable("cocteleria.msg.shake_in_hand"), true);
             return;
         }
 

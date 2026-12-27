@@ -141,7 +141,7 @@ public class ModBlocks {
         if (game != null) {
             GAME_BLOCKS.add(block);
         }
-        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        ModItems.ITEMS.register(name, () -> name.equals("shaker") ? new com.cocteleria.item.ShakerItem(block.get(), new Item.Properties()) : new BlockItem(block.get(), new Item.Properties()));
         return block;
     }
 }
