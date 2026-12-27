@@ -26,9 +26,16 @@ public class FruitLeavesBlock extends LeavesBlock {
     public static final IntegerProperty AGE = BlockStateProperties.AGE_2;
     private final Supplier<Item> fruit;
 
+    private final boolean palm;
+
     public FruitLeavesBlock(Properties properties, Supplier<Item> fruit) {
+        this(properties, fruit, false);
+    }
+
+    public FruitLeavesBlock(Properties properties, Supplier<Item> fruit, boolean palm) {
         super(properties);
         this.fruit = fruit;
+        this.palm = palm;
         registerDefaultState(defaultBlockState().setValue(AGE, 0));
     }
 
@@ -40,12 +47,17 @@ public class FruitLeavesBlock extends LeavesBlock {
 
     @Override
     public boolean isRandomlyTicking(BlockState state) {
+        if (palm && !state.getValue(PERSISTENT)) return true;
         return super.isRandomlyTicking(state) || state.getValue(AGE) < 2;
     }
 
     @Override
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        super.randomTick(state, level, pos, random);
+        if (palm) {
+            if (PalmFrondBlock.decay(state, level, pos)) return;
+        } else {
+            super.randomTick(state, level, pos, random);
+        }
         BlockState now = level.getBlockState(pos);
         if (now.is(this) && now.getValue(AGE) < 2 && random.nextInt(12) == 0 && level.getRawBrightness(pos.above(), 0) >= 9) {
             level.setBlock(pos, now.setValue(AGE, now.getValue(AGE) + 1), 2);

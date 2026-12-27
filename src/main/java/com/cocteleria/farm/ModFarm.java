@@ -55,7 +55,7 @@ public class ModFarm {
         bigTree("naranjo", "naranja");
         bigTree("palmera", "coco");
         RegistryObject<Block> fronda = ModBlocks.BLOCKS.register("palmera_fronda",
-                () -> new net.minecraft.world.level.block.LeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));
+                () -> new PalmFrondBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));
         RegistryObject<Block> tronco = ModBlocks.BLOCKS.register("palmera_tronco",
                 () -> new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG)));
         ModItems.ITEMS.register("palmera_tronco", () -> new BlockItem(tronco.get(), new Item.Properties()));
@@ -67,7 +67,7 @@ public class ModFarm {
     /** Árbol frutal real: brote -> (crece) -> tronco + hojas con fruta; las hojas sueltan brotes. */
     private static void bigTree(String id, String fruit) {
         RegistryObject<Block> leaves = ModBlocks.BLOCKS.register(id + "_leaves", () -> new FruitLeavesBlock(
-                BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES), () -> ModBar.INGREDIENTS.get(fruit).get()));
+                BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES), () -> ModBar.INGREDIENTS.get(fruit).get(), id.equals("palmera")));
         ModItems.ITEMS.register(id + "_leaves", () -> new BlockItem(leaves.get(), new Item.Properties()));
         ResourceKey<ConfiguredFeature<?, ?>> key = ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(CocteleriaMod.MODID, id));
         RegistryObject<Block> sapling = ModBlocks.BLOCKS.register("brote_" + id, () -> {

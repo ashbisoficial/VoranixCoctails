@@ -45,7 +45,7 @@ public class PalmFeature extends Feature<NoneFeatureConfiguration> {
     /** Fronda persistente (las puntas cuelgan lejos del tronco y no deben decaer). */
     private void leaf(WorldGenLevel level, Block frond, BlockPos p) {
         if (free(level, p)) {
-            setBlock(level, p, frond.defaultBlockState().setValue(LeavesBlock.DISTANCE, 1).setValue(LeavesBlock.PERSISTENT, true));
+            setBlock(level, p, frond.defaultBlockState().setValue(LeavesBlock.DISTANCE, 1));
         }
     }
 
@@ -85,7 +85,7 @@ public class PalmFeature extends Feature<NoneFeatureConfiguration> {
             BlockPos p = top.offset(d[0], 0, d[1]);
             if (free(level, p)) {
                 setBlock(level, p, cluster.defaultBlockState().setValue(FruitLeavesBlock.AGE, r.nextInt(5) == 0 ? 1 : 2)
-                        .setValue(LeavesBlock.DISTANCE, 1).setValue(LeavesBlock.PERSISTENT, true));
+                        .setValue(LeavesBlock.DISTANCE, 1));
             }
         }
         // masa central densa de la copa
