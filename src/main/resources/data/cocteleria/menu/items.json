@@ -1,0 +1,558 @@
+[
+ {
+  "id": "bebida_cola",
+  "kind": "drink",
+  "nutrition": 2,
+  "sat": 0.2,
+  "stack": 16
+ },
+ {
+  "id": "bebida_naranja",
+  "kind": "drink",
+  "nutrition": 2,
+  "sat": 0.2,
+  "stack": 16
+ },
+ {
+  "id": "bebida_lima",
+  "kind": "drink",
+  "nutrition": 2,
+  "sat": 0.2,
+  "stack": 16
+ },
+ {
+  "id": "ginger_ale",
+  "kind": "drink",
+  "nutrition": 2,
+  "sat": 0.2,
+  "stack": 16
+ },
+ {
+  "id": "energetica",
+  "kind": "drink",
+  "nutrition": 1,
+  "sat": 0.1,
+  "stack": 16,
+  "fx": [
+   [
+    "speed",
+    900,
+    1
+   ],
+   [
+    "haste",
+    900,
+    0
+   ]
+  ],
+  "always": true
+ },
+ {
+  "id": "agua_mineral",
+  "kind": "drink",
+  "nutrition": 1,
+  "sat": 0.1,
+  "stack": 16,
+  "container": "glass_bottle"
+ },
+ {
+  "id": "agua_con_gas",
+  "kind": "drink",
+  "nutrition": 1,
+  "sat": 0.1,
+  "stack": 16,
+  "container": "glass_bottle"
+ },
+ {
+  "id": "malta",
+  "kind": "drink",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 16,
+  "container": "glass_bottle"
+ },
+ {
+  "id": "cerveza_sin_alcohol",
+  "kind": "drink",
+  "nutrition": 2,
+  "sat": 0.2,
+  "stack": 16,
+  "container": "glass_bottle"
+ },
+ {
+  "id": "jugo_caja_naranja",
+  "kind": "drink",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 16
+ },
+ {
+  "id": "jugo_caja_manzana",
+  "kind": "drink",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 16
+ },
+ {
+  "id": "leche",
+  "kind": "drink",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 16
+ },
+ {
+  "id": "leche_chocolate",
+  "kind": "drink",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 16
+ },
+ {
+  "id": "cafe",
+  "kind": "drink",
+  "nutrition": 1,
+  "sat": 0.2,
+  "stack": 16,
+  "fx": [
+   [
+    "speed",
+    600,
+    0
+   ],
+   [
+    "haste",
+    600,
+    0
+   ]
+  ],
+  "always": true
+ },
+ {
+  "id": "cafe_con_leche",
+  "kind": "drink",
+  "nutrition": 2,
+  "sat": 0.3,
+  "stack": 16,
+  "fx": [
+   [
+    "speed",
+    400,
+    0
+   ]
+  ],
+  "always": true
+ },
+ {
+  "id": "capuchino",
+  "kind": "drink",
+  "nutrition": 2,
+  "sat": 0.3,
+  "stack": 16,
+  "fx": [
+   [
+    "speed",
+    500,
+    0
+   ],
+   [
+    "haste",
+    400,
+    0
+   ]
+  ],
+  "always": true
+ },
+ {
+  "id": "te",
+  "kind": "drink",
+  "nutrition": 1,
+  "sat": 0.1,
+  "stack": 16,
+  "fx": [
+   [
+    "regeneration",
+    100,
+    0
+   ]
+  ],
+  "always": true
+ },
+ {
+  "id": "chocolate_caliente",
+  "kind": "drink",
+  "nutrition": 3,
+  "sat": 0.4,
+  "stack": 16,
+  "always": true
+ },
+ {
+  "id": "mote_con_huesillo",
+  "kind": "drink",
+  "nutrition": 5,
+  "sat": 0.5,
+  "stack": 16
+ },
+ {
+  "id": "papas_bolsa",
+  "kind": "snack",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 64
+ },
+ {
+  "id": "ramitas",
+  "kind": "snack",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 64
+ },
+ {
+  "id": "nachos",
+  "kind": "snack",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 64
+ },
+ {
+  "id": "mani",
+  "kind": "snack",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 64
+ },
+ {
+  "id": "palomitas",
+  "kind": "snack",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 64
+ },
+ {
+  "id": "galletas_chocolate",
+  "kind": "snack",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 64
+ },
+ {
+  "id": "galletas_vainilla",
+  "kind": "snack",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 64
+ },
+ {
+  "id": "barra_cereal",
+  "kind": "snack",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 64
+ },
+ {
+  "id": "chocolate_barra",
+  "kind": "snack",
+  "nutrition": 4,
+  "sat": 0.4,
+  "stack": 64
+ },
+ {
+  "id": "alfajor",
+  "kind": "snack",
+  "nutrition": 4,
+  "sat": 0.4,
+  "stack": 64
+ },
+ {
+  "id": "gomitas",
+  "kind": "snack",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 64
+ },
+ {
+  "id": "caramelos",
+  "kind": "snack",
+  "nutrition": 2,
+  "sat": 0.2,
+  "stack": 64
+ },
+ {
+  "id": "cuchuflis",
+  "kind": "snack",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 64
+ },
+ {
+  "id": "paleta_helado",
+  "kind": "snack",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 64
+ },
+ {
+  "id": "helado_cono",
+  "kind": "snack",
+  "nutrition": 4,
+  "sat": 0.4,
+  "stack": 64
+ },
+ {
+  "id": "donut",
+  "kind": "snack",
+  "nutrition": 4,
+  "sat": 0.4,
+  "stack": 64
+ },
+ {
+  "id": "croissant",
+  "kind": "snack",
+  "nutrition": 4,
+  "sat": 0.4,
+  "stack": 64
+ },
+ {
+  "id": "muffin",
+  "kind": "snack",
+  "nutrition": 4,
+  "sat": 0.4,
+  "stack": 64
+ },
+ {
+  "id": "brownie",
+  "kind": "snack",
+  "nutrition": 4,
+  "sat": 0.4,
+  "stack": 64
+ },
+ {
+  "id": "kuchen",
+  "kind": "snack",
+  "nutrition": 5,
+  "sat": 0.5,
+  "stack": 64
+ },
+ {
+  "id": "torta_tres_leches",
+  "kind": "snack",
+  "nutrition": 6,
+  "sat": 0.5,
+  "stack": 64
+ },
+ {
+  "id": "panqueque_manjar",
+  "kind": "meal",
+  "nutrition": 5,
+  "sat": 0.5,
+  "stack": 64
+ },
+ {
+  "id": "pan_amasado",
+  "kind": "meal",
+  "nutrition": 5,
+  "sat": 0.5,
+  "stack": 64
+ },
+ {
+  "id": "marraqueta",
+  "kind": "meal",
+  "nutrition": 5,
+  "sat": 0.5,
+  "stack": 64
+ },
+ {
+  "id": "hallulla",
+  "kind": "meal",
+  "nutrition": 5,
+  "sat": 0.5,
+  "stack": 64
+ },
+ {
+  "id": "pan_molde",
+  "kind": "meal",
+  "nutrition": 4,
+  "sat": 0.4,
+  "stack": 64
+ },
+ {
+  "id": "pizza",
+  "kind": "meal",
+  "nutrition": 8,
+  "sat": 0.6,
+  "stack": 16
+ },
+ {
+  "id": "sandwich_barros_luco",
+  "kind": "meal",
+  "nutrition": 8,
+  "sat": 0.6,
+  "stack": 16
+ },
+ {
+  "id": "sandwich_ave_palta",
+  "kind": "meal",
+  "nutrition": 7,
+  "sat": 0.6,
+  "stack": 16
+ },
+ {
+  "id": "churrasco_italiano",
+  "kind": "meal",
+  "nutrition": 9,
+  "sat": 0.7,
+  "stack": 16
+ },
+ {
+  "id": "hot_dog",
+  "kind": "meal",
+  "nutrition": 6,
+  "sat": 0.6,
+  "stack": 16
+ },
+ {
+  "id": "nuggets",
+  "kind": "meal",
+  "nutrition": 6,
+  "sat": 0.6,
+  "stack": 16
+ },
+ {
+  "id": "pollo_frito",
+  "kind": "meal",
+  "nutrition": 8,
+  "sat": 0.7,
+  "stack": 16
+ },
+ {
+  "id": "tacos",
+  "kind": "meal",
+  "nutrition": 7,
+  "sat": 0.6,
+  "stack": 16
+ },
+ {
+  "id": "sushi_roll",
+  "kind": "meal",
+  "nutrition": 6,
+  "sat": 0.6,
+  "stack": 16
+ },
+ {
+  "id": "humita",
+  "kind": "meal",
+  "nutrition": 6,
+  "sat": 0.6,
+  "stack": 16
+ },
+ {
+  "id": "pastel_de_choclo",
+  "kind": "meal",
+  "nutrition": 10,
+  "sat": 0.8,
+  "stack": 16,
+  "container": "bowl"
+ },
+ {
+  "id": "cazuela",
+  "kind": "meal",
+  "nutrition": 11,
+  "sat": 0.8,
+  "stack": 16,
+  "container": "bowl"
+ },
+ {
+  "id": "porotos_granados",
+  "kind": "meal",
+  "nutrition": 9,
+  "sat": 0.7,
+  "stack": 16,
+  "container": "bowl"
+ },
+ {
+  "id": "lentejas",
+  "kind": "meal",
+  "nutrition": 9,
+  "sat": 0.7,
+  "stack": 16,
+  "container": "bowl"
+ },
+ {
+  "id": "sopa_de_pollo",
+  "kind": "meal",
+  "nutrition": 8,
+  "sat": 0.7,
+  "stack": 16,
+  "container": "bowl"
+ },
+ {
+  "id": "lasana",
+  "kind": "meal",
+  "nutrition": 10,
+  "sat": 0.8,
+  "stack": 16
+ },
+ {
+  "id": "spaghetti",
+  "kind": "meal",
+  "nutrition": 10,
+  "sat": 0.8,
+  "stack": 16
+ },
+ {
+  "id": "arroz_con_pollo",
+  "kind": "meal",
+  "nutrition": 9,
+  "sat": 0.7,
+  "stack": 16
+ },
+ {
+  "id": "ensalada",
+  "kind": "meal",
+  "nutrition": 5,
+  "sat": 0.6,
+  "stack": 16,
+  "container": "bowl"
+ },
+ {
+  "id": "queso",
+  "kind": "market",
+  "nutrition": 4,
+  "sat": 0.4,
+  "stack": 64
+ },
+ {
+  "id": "yogurt_frutilla",
+  "kind": "market",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 16
+ },
+ {
+  "id": "yogurt_vainilla",
+  "kind": "market",
+  "nutrition": 3,
+  "sat": 0.3,
+  "stack": 16
+ },
+ {
+  "id": "cereal",
+  "kind": "market",
+  "nutrition": 4,
+  "sat": 0.4,
+  "stack": 16
+ },
+ {
+  "id": "atun_lata",
+  "kind": "market",
+  "nutrition": 5,
+  "sat": 0.5,
+  "stack": 16
+ },
+ {
+  "id": "huevos",
+  "kind": "market",
+  "nutrition": 4,
+  "sat": 0.5,
+  "stack": 64
+ }
+]

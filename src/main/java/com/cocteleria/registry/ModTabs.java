@@ -19,7 +19,13 @@ public class ModTabs {
     /** Ítems de comida (van en la pestaña "Comida"). Todo lo demás va en "Cócteles". */
     private static final Set<String> FOOD_IDS = Set.of(
             "hamburger", "french_fries", "completo", "salchipapas", "plate",
-            "empanada", "sopaipilla", "sopaipilla_pebre");
+            "empanada", "sopaipilla", "sopaipilla_pebre",
+            "papas_cortadas", "papas_fritas", "freidora", "cuchillo", "aceite", "semilla_menta", "semilla_girasol",
+            "limon", "lima", "naranja", "arandano", "frambuesa", "pina", "melon", "coco", "menta",
+            "crate_limon", "crate_lima", "crate_naranja", "crate_arandano", "crate_frambuesa", "crate_pina", "crate_melon", "crate_coco", "crate_menta",
+            "limonero", "limero", "naranjo", "arandano_arbusto", "pinera", "palmera_tronco", "palmera_fronda",
+            "limonero_leaves", "limero_leaves", "naranjo_leaves", "palmera_leaves",
+            "brote_limonero", "brote_limero", "brote_naranjo", "brote_palmera");
 
     public static final RegistryObject<CreativeModeTab> COCTELES = TABS.register("cocteles",
             () -> CreativeModeTab.builder()
@@ -43,6 +49,6 @@ public class ModTabs {
 
     private static boolean isFood(Item item) {
         var key = ForgeRegistries.ITEMS.getKey(item);
-        return key != null && key.getNamespace().equals(CocteleriaMod.MODID) && FOOD_IDS.contains(key.getPath());
+        return key != null && key.getNamespace().equals(CocteleriaMod.MODID) && (FOOD_IDS.contains(key.getPath()) || ModMenu.IDS.contains(key.getPath()));
     }
 }
