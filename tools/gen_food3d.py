@@ -144,7 +144,7 @@ def pan_molde():
     m.box(4.7, 0.4, 5.95, 11.3, 4.6, 6.0, "crumb"); return m
 def cone_(scoop, wafer=(214, 168, 96)):
     m = mm(wafer=wafer, w2=sh(wafer, .8), scoop=scoop, s2=sh(scoop, 1.1))
-    m.taper(8, 8, 1.9, 0.4, 0, 6, "wafer", None, 4); m.cyl(8, 8, 2.1, 6, 6.6, "w2"); m.cyl(8, 8, 2.6, 6.6, 8.4, "scoop"); m.cyl(8, 8, 2.0, 8.4, 9.4, "s2"); return m
+    m.taper(8, 8, 0.3, 2.4, 0, 6, "wafer", None, 6); m.cyl(8, 8, 2.6, 6, 6.6, "w2"); m.cyl(8, 8, 2.9, 6.6, 8.6, "scoop"); m.cyl(8, 8, 2.1, 8.6, 9.6, "s2"); return m
 def popsicle(col):
     m = mm(col=col, col2=sh(col, 1.15), stick=(214, 176, 116))
     m.box(7.2, 0, 7.6, 8.8, 4, 8.4, "stick"); m.box(5.8, 4, 7.0, 10.2, 10, 9.0, "col"); m.box(6.0, 10, 7.1, 10, 10.5, 8.9, "col2"); return m
@@ -212,11 +212,28 @@ def wafers():
         m.box(3, 0, z, 13, 1.7, z + 1.7, "w"); m.box(3, 0.2, z + 0.2, 3.5, 1.5, z + 1.5, "end"); m.box(12.5, 0.2, z + 0.2, 13, 1.5, z + 1.5, "end")
     m.box(4, 1.7, 6.4, 12, 3.4, 8.1, "w"); return m
 def popcorn_():
-    m = mm(red=(210, 50, 50), white=WHITE, corn=(252, 244, 210), corn2=(244, 222, 140))
-    m.taper(8, 8, 2.2, 3.2, 0, 6.5, "red", None, 3); m.cyl(8, 8, 3.2, 1.5, 6.5, "white") if False else None
-    for dx in (-1.2, 1.2): m.box(8 + dx - .25, 0.2, 8 - 3.2, 8 + dx + .25, 6.3, 8 + 3.2, "white")
-    for i, (dx, dz, y) in enumerate(((-1.5, -1, 6.5), (0.3, 1, 6.7), (1.6, -0.8, 6.6), (-0.5, -0.2, 7.4), (0.9, 0.2, 7.3), (-1.8, 1.2, 7.0), (1.2, 1.8, 7.0))):
-        m.box(8 + dx - .7, y, 8 + dz - .7, 8 + dx + .7, y + 1.4, 8 + dz + .7, "corn" if i % 2 else "corn2", None, ("y", 25 * i, (8 + dx, y, 8 + dz)))
+    m = mm(red=(214, 44, 48), white=(248, 244, 238), corn=(255, 246, 214), corn2=(250, 226, 150), corn3=(236, 196, 104), gold=(244, 200, 60))
+    m.taper(8, 8, 3.0, 4.4, 0, 6.5, "white", None, 3)
+    for k in range(4):                       # franjas rojas verticales del balde
+        x0 = 8 - 4.4 + 0.6 + k * 2.2
+        m.box(x0, 0.1, 3.5, x0 + 1.1, 6.4, 12.5, "red") if False else None
+    for dz in (-1, 1):
+        for k in range(3):
+            xx = 8 - 3.6 + k * 2.6
+            m.box(xx, 0.1, 8 + dz * 3.62 - 0.1, xx + 1.3, 6.4, 8 + dz * 3.62 + 0.1, "red")
+            m.box(8 + dz * 3.62 - 0.1, 0.1, xx, 8 + dz * 3.62 + 0.1, 6.4, xx + 1.3, "red")
+    m.box(3.4, 5.9, 3.4, 12.6, 6.6, 12.6, "red")                      # borde
+    R = random.Random(5)
+    pieces = []
+    for layer, (y, rad, n) in enumerate(((6.4, 3.4, 9), (7.4, 3.0, 8), (8.4, 2.2, 6), (9.2, 1.2, 3))):
+        for i in range(n):
+            a = R.uniform(0, 6.28); r = R.uniform(0, rad)
+            pieces.append((8 + math.cos(a) * r, y + R.uniform(-.2, .3), 8 + math.sin(a) * r))
+    for i, (x, y, z) in enumerate(pieces):
+        sz = R.uniform(1.3, 1.9); mat = ("corn", "corn2", "corn", "corn3", "corn")[i % 5]
+        m.box(x - sz / 2, y, z - sz / 2, x + sz / 2, y + sz * 0.8, z + sz / 2, mat, None, ("y", R.choice((22.5, -22.5, 45)), (x, y, z)))
+        m.box(x - sz * .3, y + sz * .8, z - sz * .3, x + sz * .3, y + sz * 1.1, z + sz * .3, "corn2")
+        if i % 4 == 0: m.box(x + sz * .2, y + sz * .3, z - sz * .6, x + sz * .6, y + sz * .6, z - sz * .45, "gold")
     return m
 def donut_(col, icing):
     m = mm(dough=col, icing=icing, spr=WHITE, spr2=(250, 220, 60))
@@ -367,8 +384,8 @@ def disp(mx, hand=None):
             "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": s(min(2.4, 9 / mx))},
             "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": s(5 / hand)},
             "thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": s(5 / hand)},
-            "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": s(4.6 / hand)},
-            "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": s(4.6 / hand)}}
+            "firstperson_righthand": {"rotation": [10, 45, 0], "translation": [-2.5, 4.5, -1], "scale": s(4.6 / hand)},
+            "firstperson_lefthand": {"rotation": [10, 225, 0], "translation": [-2.5, 4.5, -1], "scale": s(4.6 / hand)}}
 
 ids = [o["id"] for o in json.load(open(os.path.join(D, "items.json"), encoding="utf-8"))]
 missing = [i for i in ids if i not in S]; assert not missing, missing

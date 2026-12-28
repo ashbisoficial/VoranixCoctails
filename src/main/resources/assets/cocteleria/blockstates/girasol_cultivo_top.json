@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "cocteleria:block/girasol_cultivo_top",
+    "y": 0
+   },
+   {
+    "model": "cocteleria:block/girasol_cultivo_top",
+    "y": 90
+   },
+   {
+    "model": "cocteleria:block/girasol_cultivo_top",
+    "y": 180
+   },
+   {
+    "model": "cocteleria:block/girasol_cultivo_top",
+    "y": 270
+   }
+  ]
+ }
+}

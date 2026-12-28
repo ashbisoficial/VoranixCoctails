@@ -43,6 +43,8 @@ public class FruitTreeBlock extends Block implements BonemealableBlock {
     private final int max;
     private final Supplier<Item> seed;
     private final boolean needsSupport;
+    private Supplier<Block> extra;
+    private int extraCount;
 
     public FruitTreeBlock(Properties properties, Supplier<Item> fruit, int min, int max) {
         this(properties, fruit, min, max, null, false);
@@ -56,6 +58,35 @@ public class FruitTreeBlock extends Block implements BonemealableBlock {
         this.seed = seed;
         this.needsSupport = needsSupport;
         registerDefaultState(stateDefinition.any().setValue(AGE, 0));
+    }
+
+    /** Planta alta: sobre la base crecen `count` bloques extra (frambueso). */
+    public FruitTreeBlock tall(Supplier<Block> extra, int count) {
+        this.extra = extra;
+        this.extraCount = count;
+        return this;
+    }
+
+    @Override
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
+        super.onPlace(state, level, pos, old, moving);
+        if (extra == null || level.isClientSide) return;
+        int age = state.getValue(AGE);
+        for (int i = 1; i <= extraCount; i++) {
+            BlockPos p = pos.above(i);
+            BlockState cur = level.getBlockState(p);
+            if (age >= 1) {
+                if (cur.is(extra.get())) {
+                    if (cur.getValue(AGE) != age) level.setBlock(p, cur.setValue(AGE, age), 2);
+                } else if (cur.canBeReplaced()) {
+                    level.setBlock(p, extra.get().defaultBlockState().setValue(AGE, age), 2);
+                } else {
+                    break;
+                }
+            } else if (cur.is(extra.get())) {
+                level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+            }
+        }
     }
 
     @Override
@@ -76,7 +107,7 @@ public class FruitTreeBlock extends Block implements BonemealableBlock {
     @Override
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(AGE) < 2 && level.getRawBrightness(pos.above(), 0) >= 9 && random.nextInt(6) == 0) {
-            level.setBlock(pos, state.setValue(AGE, state.getValue(AGE) + 1), 2);
+            level.setBlock(pos, state.setValue(AGE, state.getValue(AGE) + 1), 3);
         }
     }
 
@@ -90,7 +121,7 @@ public class FruitTreeBlock extends Block implements BonemealableBlock {
             Block.popResource(level, pos, new ItemStack(fruit.get(), n));
             if (seed != null && level.random.nextInt(3) != 0) Block.popResource(level, pos, new ItemStack(seed.get(), 1 + level.random.nextInt(2)));
             level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.9F + level.random.nextFloat() * 0.2F);
-            level.setBlock(pos, state.setValue(AGE, 0), 2);
+            level.setBlock(pos, state.setValue(AGE, extra != null ? 1 : 0), 3);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -119,7 +150,7 @@ public class FruitTreeBlock extends Block implements BonemealableBlock {
 
     @Override
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
-        level.setBlock(pos, state.setValue(AGE, Math.min(2, state.getValue(AGE) + 1)), 2);
+        level.setBlock(pos, state.setValue(AGE, Math.min(2, state.getValue(AGE) + 1)), 3);
     }
 
     @Override

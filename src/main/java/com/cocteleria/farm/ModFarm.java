@@ -32,7 +32,9 @@ public class ModFarm {
             () -> new ItemNameBlockItem(MENTA_CULTIVO.get(), new Item.Properties()));
 
     public static final RegistryObject<Block> GIRASOL_CULTIVO = ModBlocks.BLOCKS.register("girasol_cultivo",
-            () -> new BarCropBlock(BlockBehaviour.Properties.copy(Blocks.WHEAT), () -> ModFarm.SEMILLA_GIRASOL.get()));
+            () -> new BarCropBlock(BlockBehaviour.Properties.copy(Blocks.WHEAT), () -> ModFarm.SEMILLA_GIRASOL.get()).withTop(() -> ModFarm.GIRASOL_TOP.get()));
+    public static final RegistryObject<Block> GIRASOL_TOP = ModBlocks.BLOCKS.register("girasol_cultivo_top",
+            () -> new CropTopBlock(BlockBehaviour.Properties.copy(Blocks.WHEAT).noOcclusion()));
     public static final RegistryObject<Item> SEMILLA_GIRASOL = ModItems.ITEMS.register("semilla_girasol",
             () -> new ItemNameBlockItem(GIRASOL_CULTIVO.get(), new Item.Properties()));
 
@@ -63,7 +65,7 @@ public class ModFarm {
         ModItems.ITEMS.register("palmera_fronda", () -> new BlockItem(fronda.get(), new Item.Properties()));
         tree("arandano_arbusto", "arandano", 2, 4, "semilla_arandano");
         tree("pinera", "pina", 1, 2, "corona_pina");
-        tree("frambuesa_enredadera", "frambuesa", 2, 4, "semilla_frambuesa");
+        tree("frambuesa_enredadera", "frambuesa", 3, 6, "semilla_frambuesa", 2);
     }
 
     /** Árbol frutal real: brote -> (crece) -> tronco + hojas con fruta; las hojas sueltan brotes. */
@@ -86,10 +88,20 @@ public class ModFarm {
     }
 
     private static void tree(String id, String fruit, int min, int max, String seedId) {
-        RegistryObject<Block> block = ModBlocks.BLOCKS.register(id, () -> new FruitTreeBlock(
-                BlockBehaviour.Properties.of().strength(0.4F).sound(SoundType.GRASS).noOcclusion().randomTicks(),
-                () -> ModBar.INGREDIENTS.get(fruit).get(), min, max,
-                () -> net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(CocteleriaMod.MODID, seedId)), false));
+        tree(id, fruit, min, max, seedId, 0);
+    }
+
+    /** extra > 0: planta alta (base + extra bloques de segmentos). */
+    private static void tree(String id, String fruit, int min, int max, String seedId, int extra) {
+        RegistryObject<Block> extraBlock = extra > 0 ? ModBlocks.BLOCKS.register(id + "_alto",
+                () -> new CaneExtraBlock(BlockBehaviour.Properties.of().strength(0.4F).sound(SoundType.GRASS).noOcclusion())) : null;
+        RegistryObject<Block> block = ModBlocks.BLOCKS.register(id, () -> {
+            FruitTreeBlock b = new FruitTreeBlock(
+                    BlockBehaviour.Properties.of().strength(0.4F).sound(SoundType.GRASS).noOcclusion().randomTicks(),
+                    () -> ModBar.INGREDIENTS.get(fruit).get(), min, max,
+                    () -> net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(CocteleriaMod.MODID, seedId)), false);
+            return extraBlock != null ? b.tall(extraBlock::get, extra) : b;
+        });
         ModItems.ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));
         ModItems.ITEMS.register(seedId, () -> new net.minecraft.world.item.ItemNameBlockItem(block.get(), new Item.Properties()));
     }

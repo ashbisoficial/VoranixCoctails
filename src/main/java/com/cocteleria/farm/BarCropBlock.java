@@ -21,10 +21,29 @@ public class BarCropBlock extends CropBlock {
             Block.box(0, 0, 0, 16, 3, 16), Block.box(0, 0, 0, 16, 7, 16),
             Block.box(0, 0, 0, 16, 11, 16), Block.box(0, 0, 0, 16, 15, 16)};
     private final Supplier<Item> seed;
+    private Supplier<Block> top;
 
     public BarCropBlock(Properties properties, Supplier<Item> seed) {
         super(properties);
         this.seed = seed;
+    }
+
+    /** Cultivo alto: al madurar crece un bloque extra arriba (girasol con su cabeza). */
+    public BarCropBlock withTop(Supplier<Block> top) {
+        this.top = top;
+        return this;
+    }
+
+    @Override
+    public void onPlace(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState old, boolean moving) {
+        super.onPlace(state, level, pos, old, moving);
+        if (top == null || level.isClientSide) return;
+        BlockPos up = pos.above();
+        if (state.getValue(BlockStateProperties.AGE_3) >= 3) {
+            if (level.getBlockState(up).canBeReplaced()) level.setBlock(up, top.get().defaultBlockState(), 3);
+        } else if (level.getBlockState(up).is(top.get())) {
+            level.setBlock(up, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+        }
     }
 
     @Override
@@ -49,6 +68,6 @@ public class BarCropBlock extends CropBlock {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return SHAPES[state.getValue(BlockStateProperties.AGE_3)];
+        return top != null && state.getValue(BlockStateProperties.AGE_3) >= 3 ? Block.box(5, 0, 5, 11, 16, 11) : SHAPES[state.getValue(BlockStateProperties.AGE_3)];
     }
 }
