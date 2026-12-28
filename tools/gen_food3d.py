@@ -310,16 +310,24 @@ def completo():
     for i in range(7): m.box(3.4 + i * 1.35, 4.4, 7.4 + (i % 2) * 1.0, 4.4 + i * 1.35, 4.6, 7.9 + (i % 2) * 1.0, "mayo")
     return m
 def empanada():
-    m = mm(d=(224, 170, 80), d2=(240, 196, 110), edge=(176, 120, 50), shine=(250, 220, 150))
-    m.box(4, 0, 5.4, 12, 2.2, 10.6, "d"); m.box(4.6, 2.2, 5.8, 11.4, 2.9, 10.2, "d2"); m.box(5.4, 2.9, 6.4, 10.6, 3.2, 9.6, "d2")
-    m.box(3.5, 0.3, 6.2, 4, 1.9, 9.8, "d"); m.box(12, 0.3, 6.2, 12.5, 1.9, 9.8, "d")
-    for i in range(7): m.box(4.2 + i * 1.1, 0.6, 10.6, 4.9 + i * 1.1, 1.6, 11.1, "edge")
-    for dx, dz in ((-1.2, -0.4), (1.4, 0.6)): m.box(8 + dx, 3.2, 8 + dz, 8 + dx + .8, 3.3, 8 + dz + .5, "shine")
+    m = mm(d=(224, 170, 80), d2=(240, 196, 110), edge=(188, 130, 56), shine=(252, 226, 160), fill=(150, 80, 50))
+    R = 5.0
+    for xi in range(-5, 6):                                   # media luna: lado recto atras, borde curvo adelante
+        x = 8 + xi
+        depth = math.sqrt(max(0.0, R * R - xi * xi)) * 1.1
+        if depth < 0.6: continue
+        z0 = 5.0
+        m.box(x - 0.5, 0, z0, x + 0.5, 1.7, z0 + depth, "d")
+        m.box(x - 0.5, 1.7, z0 + 0.3, x + 0.5, 2.5, z0 + depth - 0.9, "d2")                 # panza abombada
+        if abs(xi) <= 3: m.box(x - 0.5, 2.5, z0 + 0.8, x + 0.5, 2.9, z0 + depth - 1.8, "d2")
+        m.box(x - 0.5, 0, z0 + depth - 0.9, x + 0.5, 1.5, z0 + depth + 0.2, "edge" if xi % 2 else "d")   # repulgue (borde trenzado)
+        m.box(x - 0.5, 1.5, z0 + depth - 0.7, x + 0.5, 1.9, z0 + depth - 0.1, "edge" if xi % 2 == 0 else "d")
+    m.box(2.6, 0, 5.0, 13.4, 1.6, 5.7, "edge")             # costura del lado recto
+    for dx, dz in ((-1.6, 3.2), (0.6, 4.4), (2.2, 3.0)): m.box(8 + dx, 2.9, dz + 5.0, 8 + dx + 1.1, 3.0, dz + 5.5, "shine")
     return m
 def sopaipilla_(pebre=False):
     m = mm(s=(232, 170, 60), s2=(246, 198, 96), burn=(176, 112, 36))
     m.cyl(8, 8, 3.3, 0, 1.0, "s"); m.cyl(8, 8, 2.8, 1.0, 1.5, "s2")
-    for dx, dz in ((-1.2, -0.8), (0.8, 1.0), (1.6, -1.1), (-0.3, 1.4)): m.box(8 + dx, 1.5, 8 + dz, 8 + dx + .9, 1.7, 8 + dz + .8, "burn")
     if pebre:
         m.slot("tom", (206, 50, 44)); m.slot("cil", (70, 150, 60)); m.slot("onion", (240, 236, 210))
         for i, (dx, dz) in enumerate(((-1.0, -0.6), (0.2, 0.2), (1.1, -0.2), (-0.4, 1.0), (0.8, 1.1), (-1.4, 0.4))): m.box(8 + dx, 1.5, 8 + dz, 8 + dx + .8, 2.1, 8 + dz + .8, ("tom", "cil", "onion")[i % 3])
@@ -407,6 +415,7 @@ FACE_Y = {"north": 0, "east": 90, "south": 180, "west": 270}
 PLATED = ["panqueque_manjar", "pan_amasado", "marraqueta", "hallulla", "pan_molde", "donut", "croissant", "muffin", "brownie", "sandwich_barros_luco",
           "sandwich_ave_palta", "churrasco_italiano", "hot_dog", "nuggets", "pollo_frito", "tacos", "sushi_roll", "humita", "spaghetti", "arroz_con_pollo",
           "hamburger", "french_fries", "completo", "salchipapas"]
+OLD = {"hamburger", "french_fries", "completo", "salchipapas"}   # su modelo en el suelo es el original (ya trae su plato)
 BOWLS = ["cazuela", "porotos_granados", "lentejas", "sopa_de_pollo", "ensalada", "pastel_de_choclo"]
 BITES = {"hamburger": 4, "salchipapas": 5, "spaghetti": 4, "arroz_con_pollo": 4, "donut": 2}
 BOWL_DROP = {"g", "v0", "v1", "v2", "v3", "v4", "v5", "dot", "gold"}      # adornos que se acaban con el primer bocado
@@ -475,12 +484,12 @@ for n, id_ in enumerate(ids):
         name = id_ if k == 0 else f"{id_}_{k}"
         json.dump({"textures": tex, "elements": mk_elements(mk, 8 - cx, floor - y0, 8 - cz)}, open(os.path.join(A, "models/block/food", name + ".json"), "w"), indent=1)
         for f, y in FACE_Y.items():
-            a = {"model": f"cocteleria:block/food/{name}"}
+            a = {"model": f"cocteleria:block/old_food/{id_}_{k}" if id_ in OLD else f"cocteleria:block/food/{name}"}
             if y: a["y"] = y
             when = {"item": str(n), "facing": f}
             if nb: when["bites"] = str(k)
             parts.append({"when": when, "apply": a})
-plated_idx = "|".join(str(ids.index(i)) for i in PLATED)
+plated_idx = "|".join(str(ids.index(i)) for i in PLATED if i not in OLD)
 parts.insert(0, {"when": {"item": plated_idx}, "apply": {"model": "cocteleria:block/plate"}})
 json.dump({"multipart": parts}, open(os.path.join(A, "blockstates/placed_food.json"), "w"), indent=1)
 lang = {"block.cocteleria.placed_food": "Comida servida", "cocteleria.msg.food_placed": "Comida servida. Clic derecho para comer; agachado con la mano vacía para recogerla.",
