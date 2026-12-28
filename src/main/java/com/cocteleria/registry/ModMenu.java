@@ -27,7 +27,16 @@ import java.util.Set;
 public class ModMenu {
     public static final Set<String> IDS = new LinkedHashSet<>();
 
+    private static final java.util.Map<String, Item> CONTAINERS = new java.util.HashMap<>();
+
     public static void init() {
+    }
+
+    /** Envase que se devuelve al terminar (botella, tazon), o vacio. */
+    public static ItemStack containerOf(Item item) {
+        net.minecraft.resources.ResourceLocation k = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(item);
+        Item c = k == null ? null : CONTAINERS.get(k.getPath());
+        return c == null ? ItemStack.EMPTY : new ItemStack(c);
     }
 
     /** Bebida o plato: bebe/come, aplica efectos y devuelve el envase (botella, tazon). */
@@ -39,6 +48,21 @@ public class ModMenu {
             super(p);
             this.drink = drink;
             this.container = container;
+        }
+
+        /** Agachado + clic en una mesa: lo deja servido en 3D. */
+        @Override
+        public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext ctx) {
+            if (ctx.getPlayer() != null && ctx.getPlayer().isShiftKeyDown()) {
+                return com.cocteleria.block.PlacedFoodBlock.tryPlace(ctx.getLevel(), ctx.getClickedPos(), ctx.getClickedFace(), ctx.getPlayer(),
+                        ctx.getItemInHand(), com.cocteleria.block.PlacedFoodBlock.indexOf(this));
+            }
+            return net.minecraft.world.InteractionResult.PASS;
+        }
+
+        @Override
+        public net.minecraft.sounds.SoundEvent getEatingSound() {
+            return drink ? net.minecraft.sounds.SoundEvents.GENERIC_DRINK : net.minecraft.sounds.SoundEvents.GENERIC_EAT;
         }
 
         @Override
@@ -93,6 +117,7 @@ public class ModMenu {
                 Item container = null;
                 if (o.has("container")) container = o.get("container").getAsString().equals("bowl") ? Items.BOWL : Items.GLASS_BOTTLE;
                 final Item cont = container;
+                if (cont != null) CONTAINERS.put(id, cont);
                 int stack = o.get("stack").getAsInt();
                 RegistryObject<Item> ro = ModItems.ITEMS.register(id, () -> new MenuItem(new Item.Properties().stacksTo(cont != null ? 16 : stack).food(fb.build()), drink, cont));
                 IDS.add(id);

@@ -5,10 +5,11 @@
    "item": "minecraft:sweet_berries"
   },
   {
-   "item": "minecraft:dirt"
+   "item": "minecraft:blue_dye"
   }
  ],
  "result": {
-  "item": "cocteleria:arandano_arbusto"
+  "item": "cocteleria:semilla_arandano",
+  "count": 2
  }
 }

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "cocteleria:frambuesa"
+  }
+ ],
+ "result": {
+  "item": "cocteleria:semilla_frambuesa",
+  "count": 2
+ }
+}

@@ -3,12 +3,10 @@
  "ingredients": [
   {
    "item": "cocteleria:arandano"
-  },
-  {
-   "item": "minecraft:dirt"
   }
  ],
  "result": {
-  "item": "cocteleria:arandano_arbusto"
+  "item": "cocteleria:semilla_arandano",
+  "count": 2
  }
 }

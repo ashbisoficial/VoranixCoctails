@@ -23,7 +23,7 @@ public class ModTabs {
             "papas_cortadas", "papas_fritas", "freidora", "cuchillo", "aceite", "semilla_menta", "semilla_girasol",
             "limon", "lima", "naranja", "arandano", "frambuesa", "pina", "melon", "coco", "menta",
             "crate_limon", "crate_lima", "crate_naranja", "crate_arandano", "crate_frambuesa", "crate_pina", "crate_melon", "crate_coco", "crate_menta",
-            "limonero", "limero", "naranjo", "arandano_arbusto", "pinera", "palmera_tronco", "palmera_fronda",
+            "limonero", "limero", "naranjo", "arandano_arbusto", "pinera", "frambuesa_enredadera", "semilla_arandano", "semilla_frambuesa", "corona_pina", "palmera_tronco", "palmera_fronda",
             "limonero_leaves", "limero_leaves", "naranjo_leaves", "palmera_leaves",
             "brote_limonero", "brote_limero", "brote_naranjo", "brote_palmera");
 

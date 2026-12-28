@@ -48,6 +48,9 @@ public class ModFarm {
     public static final RegistryObject<Block> PLACED_DRINK = ModBlocks.BLOCKS.register("placed_drink",
             () -> new com.cocteleria.block.PlacedDrinkBlock(BlockBehaviour.Properties.of().strength(0.3F)
                     .sound(net.minecraft.world.level.block.SoundType.GLASS).noOcclusion().noLootTable()));
+    public static final RegistryObject<Block> PLACED_FOOD = ModBlocks.BLOCKS.register("placed_food",
+            () -> new com.cocteleria.block.PlacedFoodBlock(BlockBehaviour.Properties.of().strength(0.3F)
+                    .sound(net.minecraft.world.level.block.SoundType.WOOL).noOcclusion().noLootTable()));
     static {
         ModItems.ITEMS.register("freidora", () -> new BlockItem(FREIDORA.get(), new Item.Properties()));
         bigTree("limonero", "limon");
@@ -60,8 +63,9 @@ public class ModFarm {
                 () -> new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG)));
         ModItems.ITEMS.register("palmera_tronco", () -> new BlockItem(tronco.get(), new Item.Properties()));
         ModItems.ITEMS.register("palmera_fronda", () -> new BlockItem(fronda.get(), new Item.Properties()));
-        tree("arandano_arbusto", "arandano", 2, 4);
-        tree("pinera", "pina", 1, 2);
+        tree("arandano_arbusto", "arandano", 2, 4, "semilla_arandano");
+        tree("pinera", "pina", 1, 2, "corona_pina");
+        tree("frambuesa_enredadera", "frambuesa", 2, 4, "semilla_frambuesa");
     }
 
     /** Árbol frutal real: brote -> (crece) -> tronco + hojas con fruta; las hojas sueltan brotes. */
@@ -83,10 +87,12 @@ public class ModFarm {
         ModItems.ITEMS.register("brote_" + id, () -> new BlockItem(sapling.get(), new Item.Properties()));
     }
 
-    private static void tree(String id, String fruit, int min, int max) {
+    private static void tree(String id, String fruit, int min, int max, String seedId) {
         RegistryObject<Block> block = ModBlocks.BLOCKS.register(id, () -> new FruitTreeBlock(
                 BlockBehaviour.Properties.of().strength(0.4F).sound(SoundType.GRASS).noOcclusion().randomTicks(),
-                () -> ModBar.INGREDIENTS.get(fruit).get(), min, max));
+                () -> ModBar.INGREDIENTS.get(fruit).get(), min, max,
+                () -> net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(CocteleriaMod.MODID, seedId)), false));
         ModItems.ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));
+        ModItems.ITEMS.register(seedId, () -> new net.minecraft.world.item.ItemNameBlockItem(block.get(), new Item.Properties()));
     }
 }

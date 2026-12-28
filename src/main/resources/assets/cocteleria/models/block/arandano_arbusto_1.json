@@ -2,8 +2,8 @@
  "parent": "minecraft:block/block",
  "render_type": "minecraft:cutout_mipped",
  "textures": {
-  "bark": "cocteleria:block/fruit_bark",
   "leaves": "cocteleria:block/arandano_arbusto_leaves_1",
+  "bark": "cocteleria:block/fruit_bark",
   "particle": "cocteleria:block/arandano_arbusto_leaves_1"
  },
  "elements": [
@@ -15,7 +15,7 @@
    ],
    "to": [
     9,
-    7,
+    4,
     9
    ],
    "faces": {
@@ -23,8 +23,8 @@
      "uv": [
       0,
       0,
-      2,
-      7
+      16,
+      16
      ],
      "texture": "#bark"
     },
@@ -32,8 +32,8 @@
      "uv": [
       0,
       0,
-      2,
-      7
+      16,
+      16
      ],
      "texture": "#bark"
     },
@@ -41,8 +41,8 @@
      "uv": [
       0,
       0,
-      2,
-      7
+      16,
+      16
      ],
      "texture": "#bark"
     },
@@ -50,8 +50,8 @@
      "uv": [
       0,
       0,
-      2,
-      7
+      16,
+      16
      ],
      "texture": "#bark"
     },
@@ -59,8 +59,8 @@
      "uv": [
       0,
       0,
-      2,
-      2
+      16,
+      16
      ],
      "texture": "#bark"
     },
@@ -68,8 +68,8 @@
      "uv": [
       0,
       0,
-      2,
-      2
+      16,
+      16
      ],
      "texture": "#bark"
     }
@@ -77,14 +77,218 @@
   },
   {
    "from": [
+    1.5,
     1,
-    5,
-    1
+    1.5
+   ],
+   "to": [
+    14.5,
+    8,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    8,
+    3.5
+   ],
+   "to": [
+    12.5,
+    12,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    7,
+    2
    ],
    "to": [
     15,
-    15,
-    15
+    11,
+    8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#leaves"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    7,
+    8
+   ],
+   "to": [
+    7,
+    11,
+    14
    ],
    "faces": {
     "north": {

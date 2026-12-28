@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "minecraft:sweet_berries"
+  },
+  {
+   "item": "minecraft:pink_dye"
+  }
+ ],
+ "result": {
+  "item": "cocteleria:semilla_frambuesa",
+  "count": 2
+ }
+}

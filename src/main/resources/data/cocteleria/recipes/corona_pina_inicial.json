@@ -6,12 +6,9 @@
   },
   {
    "item": "minecraft:yellow_dye"
-  },
-  {
-   "item": "minecraft:dirt"
   }
  ],
  "result": {
-  "item": "cocteleria:pinera"
+  "item": "cocteleria:corona_pina"
  }
 }

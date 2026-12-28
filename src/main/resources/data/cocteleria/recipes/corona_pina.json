@@ -3,12 +3,9 @@
  "ingredients": [
   {
    "item": "cocteleria:pina"
-  },
-  {
-   "item": "minecraft:dirt"
   }
  ],
  "result": {
-  "item": "cocteleria:pinera"
+  "item": "cocteleria:corona_pina"
  }
 }

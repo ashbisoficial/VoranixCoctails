@@ -282,5 +282,15 @@
  "cocteleria.msg.fryer_ready": "¡Papas fritas listas! Clic con la mano vacía para sacarlas.",
  "cocteleria.msg.fryer_collect": "Sacaste las papas fritas.",
  "cocteleria.msg.fryer_empty": "Pon papas cortadas en el canasto primero.",
- "cocteleria.msg.fryer_full_basket": "El canasto está lleno (4)."
+ "cocteleria.msg.fryer_full_basket": "El canasto está lleno (4).",
+ "block.cocteleria.frambuesa_enredadera": "Frambueso",
+ "item.cocteleria.frambuesa_enredadera": "Frambueso",
+ "item.cocteleria.semilla_arandano": "Semillas de arándano",
+ "item.cocteleria.semilla_frambuesa": "Semillas de frambuesa",
+ "item.cocteleria.corona_pina": "Corona de piña",
+ "cocteleria.tooltip.seed_plant": "Se planta en tierra o tierra labrada y crece con el tiempo. Clic derecho para cosechar.",
+ "block.cocteleria.placed_food": "Comida servida",
+ "cocteleria.msg.food_placed": "Comida servida. Clic derecho para comer; agachado con la mano vacía para recogerla.",
+ "cocteleria.msg.not_hungry": "No tienes hambre.",
+ "cocteleria.tooltip.food_place": "Agachado + clic en una mesa para dejarlo servido."
 }

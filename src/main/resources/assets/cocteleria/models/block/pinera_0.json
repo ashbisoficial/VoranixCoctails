@@ -1,91 +1,74 @@
 {
  "parent": "minecraft:block/block",
- "render_type": "minecraft:cutout_mipped",
+ "render_type": "minecraft:cutout",
  "textures": {
-  "bark": "cocteleria:block/fruit_bark",
-  "leaves": "cocteleria:block/pinera_leaves_0",
-  "particle": "cocteleria:block/pinera_leaves_0"
+  "plant": "cocteleria:block/pinera_plant_0",
+  "particle": "cocteleria:block/pinera_plant_0"
  },
  "elements": [
   {
    "from": [
-    7,
+    0.8,
     0,
-    7
+    8
    ],
    "to": [
-    9,
-    7,
-    9
+    15.2,
+    16,
+    8
    ],
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45,
+    "rescale": true
+   },
    "faces": {
     "north": {
      "uv": [
       0,
       0,
-      2,
-      7
+      16,
+      16
      ],
-     "texture": "#bark"
+     "texture": "#plant"
     },
     "south": {
      "uv": [
       0,
       0,
-      2,
-      7
+      16,
+      16
      ],
-     "texture": "#bark"
-    },
-    "east": {
-     "uv": [
-      0,
-      0,
-      2,
-      7
-     ],
-     "texture": "#bark"
-    },
-    "west": {
-     "uv": [
-      0,
-      0,
-      2,
-      7
-     ],
-     "texture": "#bark"
-    },
-    "up": {
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ],
-     "texture": "#bark"
-    },
-    "down": {
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ],
-     "texture": "#bark"
+     "texture": "#plant"
     }
    }
   },
   {
    "from": [
-    1,
-    5,
-    1
+    0.8,
+    0,
+    8
    ],
    "to": [
-    15,
-    15,
-    15
+    15.2,
+    16,
+    8
    ],
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": -45,
+    "rescale": true
+   },
    "faces": {
     "north": {
      "uv": [
@@ -94,7 +77,7 @@
       16,
       16
      ],
-     "texture": "#leaves"
+     "texture": "#plant"
     },
     "south": {
      "uv": [
@@ -103,43 +86,7 @@
       16,
       16
      ],
-     "texture": "#leaves"
-    },
-    "east": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "texture": "#leaves"
-    },
-    "west": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "texture": "#leaves"
-    },
-    "up": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "texture": "#leaves"
-    },
-    "down": {
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ],
-     "texture": "#leaves"
+     "texture": "#plant"
     }
    }
   }

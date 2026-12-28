@@ -41,12 +41,20 @@ public class FruitTreeBlock extends Block implements BonemealableBlock {
     private final Supplier<Item> fruit;
     private final int min;
     private final int max;
+    private final Supplier<Item> seed;
+    private final boolean needsSupport;
 
     public FruitTreeBlock(Properties properties, Supplier<Item> fruit, int min, int max) {
+        this(properties, fruit, min, max, null, false);
+    }
+
+    public FruitTreeBlock(Properties properties, Supplier<Item> fruit, int min, int max, Supplier<Item> seed, boolean needsSupport) {
         super(properties);
         this.fruit = fruit;
         this.min = min;
         this.max = max;
+        this.seed = seed;
+        this.needsSupport = needsSupport;
         registerDefaultState(stateDefinition.any().setValue(AGE, 0));
     }
 
@@ -80,6 +88,7 @@ public class FruitTreeBlock extends Block implements BonemealableBlock {
         if (!level.isClientSide) {
             int n = min + level.random.nextInt(max - min + 1);
             Block.popResource(level, pos, new ItemStack(fruit.get(), n));
+            if (seed != null && level.random.nextInt(3) != 0) Block.popResource(level, pos, new ItemStack(seed.get(), 1 + level.random.nextInt(2)));
             level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.9F + level.random.nextFloat() * 0.2F);
             level.setBlock(pos, state.setValue(AGE, 0), 2);
         }
