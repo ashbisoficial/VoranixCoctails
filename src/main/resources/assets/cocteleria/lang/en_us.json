@@ -53,10 +53,6 @@
  "block.cocteleria.dice": "Dados",
  "block.cocteleria.card_deck": "Mazo de cartas (21)",
  "block.cocteleria.poker_chips": "Fichas de póker",
- "block.cocteleria.hamburger": "Hamburguesa",
- "block.cocteleria.french_fries": "Papas fritas",
- "block.cocteleria.completo": "Completo",
- "block.cocteleria.salchipapas": "Salchipapas",
  "block.cocteleria.plate": "Plato",
  "item.cocteleria.empanada": "Empanada",
  "item.cocteleria.sopaipilla": "Sopaipilla",
@@ -125,7 +121,6 @@
  "block.cocteleria.crate_aceite": "Caja de aceite",
  "item.cocteleria.cuchillo": "Cuchillo de cocina",
  "item.cocteleria.papas_cortadas": "Papas cortadas",
- "item.cocteleria.papas_fritas": "Papas fritas (cucurucho)",
  "item.cocteleria.semilla_menta": "Semillas de menta",
  "item.cocteleria.semilla_girasol": "Semillas de girasol",
  "block.cocteleria.menta_cultivo": "Menta (cultivo)",
@@ -292,5 +287,9 @@
  "block.cocteleria.placed_food": "Comida servida",
  "cocteleria.msg.food_placed": "Comida servida. Clic derecho para comer; agachado con la mano vacía para recogerla.",
  "cocteleria.msg.not_hungry": "No tienes hambre.",
- "cocteleria.tooltip.food_place": "Agachado + clic en una mesa para dejarlo servido."
+ "cocteleria.tooltip.food_place": "Agachado + clic en una mesa para dejarlo servido.",
+ "item.cocteleria.hamburger": "Hamburguesa",
+ "item.cocteleria.french_fries": "Papas fritas",
+ "item.cocteleria.completo": "Completo",
+ "item.cocteleria.salchipapas": "Salchipapas"
 }

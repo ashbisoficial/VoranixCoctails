@@ -37,27 +37,15 @@ import java.util.Set;
 /** Comida del menu servida sobre una mesa: se ve en 3D, humea si esta caliente, se come con clic derecho. */
 public class PlacedFoodBlock extends Block {
     public static final IntegerProperty ITEM = IntegerProperty.create("item", 0, Math.max(1, ModMenu.IDS.size() - 1));
+    public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 4);
     public static final DirectionProperty FACING = DirectionProperty.create("facing", Direction.Plane.HORIZONTAL);
     private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 9, 13);
     private static final Set<String> HOT = Set.of("cafe", "cafe_con_leche", "capuchino", "te", "chocolate_caliente", "cazuela", "porotos_granados",
             "lentejas", "sopa_de_pollo", "pastel_de_choclo", "lasana", "spaghetti", "arroz_con_pollo", "pizza", "pollo_frito", "nuggets",
             "humita", "churrasco_italiano", "hot_dog", "sandwich_barros_luco", "tacos", "panqueque_manjar");
     private static final List<String> LIST = List.copyOf(ModMenu.IDS);
-    /** Comidas que se sirven en plato: al comerlas queda el plato vacio (data/cocteleria/menu/plated.json). */
-    private static final Set<String> PLATED = loadPlated();
-
-    private static Set<String> loadPlated() {
-        try (java.io.Reader r = new java.io.InputStreamReader(PlacedFoodBlock.class.getResourceAsStream("/data/cocteleria/menu/plated.json"), java.nio.charset.StandardCharsets.UTF_8)) {
-            Set<String> out = new java.util.HashSet<>();
-            for (com.google.gson.JsonElement e : new com.google.gson.Gson().fromJson(r, com.google.gson.JsonArray.class)) out.add(e.getAsString());
-            return out;
-        } catch (Exception e) {
-            return Set.of();
-        }
-    }
-
     private static boolean plated(BlockState state) {
-        return PLATED.contains(LIST.get(Math.min(LIST.size() - 1, state.getValue(ITEM))));
+        return ModMenu.PLATE.contains(LIST.get(Math.min(LIST.size() - 1, state.getValue(ITEM))));
     }
 
     private static BlockState remains(BlockState state) {
@@ -71,7 +59,7 @@ public class PlacedFoodBlock extends Block {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(ITEM, FACING);
+        builder.add(ITEM, FACING, BITES);
     }
 
     public static int indexOf(Item item) {
@@ -115,6 +103,20 @@ public class PlacedFoodBlock extends Block {
         FoodProperties fp = item.getFoodProperties(new ItemStack(item), player);
         if (fp != null && !player.canEat(fp.canAlwaysEat())) {
             player.displayClientMessage(Component.translatable("cocteleria.msg.not_hungry"), true);
+            return InteractionResult.CONSUME;
+        }
+        int total = ModMenu.BITES.getOrDefault(LIST.get(Math.min(LIST.size() - 1, state.getValue(ITEM))), 0);
+        if (total > 1) {
+            int done = state.getValue(BITES) + 1;
+            int nut = fp == null ? 0 : fp.getNutrition();
+            float sat = fp == null ? 0F : fp.getSaturationModifier();
+            player.getFoodData().eat(Math.max(1, Math.round(nut / (float) total)), sat);
+            level.playSound(null, pos, SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.8F, 0.9F + level.random.nextFloat() * 0.2F);
+            if (done < total) {
+                level.setBlock(pos, state.setValue(BITES, done), 3);
+                return InteractionResult.CONSUME;
+            }
+            level.setBlock(pos, remains(state), 3);
             return InteractionResult.CONSUME;
         }
         player.eat(level, new ItemStack(item));

@@ -1,0 +1,122 @@
+{
+ "panqueque_manjar": {
+  "bites": 3,
+  "plate": true
+ },
+ "pan_amasado": {
+  "bites": 3,
+  "plate": true
+ },
+ "marraqueta": {
+  "bites": 3,
+  "plate": true
+ },
+ "hallulla": {
+  "bites": 3,
+  "plate": true
+ },
+ "pan_molde": {
+  "bites": 3,
+  "plate": true
+ },
+ "donut": {
+  "bites": 2,
+  "plate": true
+ },
+ "croissant": {
+  "bites": 3,
+  "plate": true
+ },
+ "muffin": {
+  "bites": 3,
+  "plate": true
+ },
+ "brownie": {
+  "bites": 3,
+  "plate": true
+ },
+ "sandwich_barros_luco": {
+  "bites": 3,
+  "plate": true
+ },
+ "sandwich_ave_palta": {
+  "bites": 3,
+  "plate": true
+ },
+ "churrasco_italiano": {
+  "bites": 3,
+  "plate": true
+ },
+ "hot_dog": {
+  "bites": 3,
+  "plate": true
+ },
+ "nuggets": {
+  "bites": 3,
+  "plate": true
+ },
+ "pollo_frito": {
+  "bites": 3,
+  "plate": true
+ },
+ "tacos": {
+  "bites": 3,
+  "plate": true
+ },
+ "sushi_roll": {
+  "bites": 3,
+  "plate": true
+ },
+ "humita": {
+  "bites": 3,
+  "plate": true
+ },
+ "spaghetti": {
+  "bites": 4,
+  "plate": true
+ },
+ "arroz_con_pollo": {
+  "bites": 4,
+  "plate": true
+ },
+ "hamburger": {
+  "bites": 4,
+  "plate": true
+ },
+ "french_fries": {
+  "bites": 3,
+  "plate": true
+ },
+ "completo": {
+  "bites": 3,
+  "plate": true
+ },
+ "salchipapas": {
+  "bites": 5,
+  "plate": true
+ },
+ "cazuela": {
+  "bites": 3,
+  "plate": false
+ },
+ "porotos_granados": {
+  "bites": 3,
+  "plate": false
+ },
+ "lentejas": {
+  "bites": 3,
+  "plate": false
+ },
+ "sopa_de_pollo": {
+  "bites": 3,
+  "plate": false
+ },
+ "ensalada": {
+  "bites": 3,
+  "plate": false
+ },
+ "pastel_de_choclo": {
+  "bites": 3,
+  "plate": false
+ }
+}

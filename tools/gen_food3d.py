@@ -251,6 +251,50 @@ def cake_(sponge, cream, top):
     m = layered_slice([(1.4, sponge), (0.6, cream), (1.4, sponge), (0.6, cream), (0.7, top)], sh(sponge, .9))
     m.slot("cherry", (200, 40, 50)); m.box(7.4, 4.7, 6.6, 8.6, 5.7, 7.8, "cherry"); return m
 
+def hamburger():
+    m = mm(bun=(222, 160, 80), bun2=(238, 182, 102), patty=(92, 54, 34), cheese=(250, 200, 50), lett=(90, 170, 60), tom=(206, 50, 44), seed=(250, 236, 200))
+    m.cyl(8, 8, 3.2, 0, 1.3, "bun"); m.cyl(8, 8, 3.4, 1.3, 2.4, "patty"); m.box(4.4, 2.4, 4.4, 11.6, 2.7, 11.6, "cheese")
+    m.cyl(8, 8, 3.7, 2.7, 3.1, "lett"); m.cyl(8, 8, 3.0, 3.1, 3.6, "tom"); m.cyl(8, 8, 3.4, 3.6, 4.9, "bun2"); m.cyl(8, 8, 2.8, 4.9, 5.6, "bun2")
+    for dx, dz in ((-1.5, -0.8), (0.2, 1.4), (1.6, -0.6), (-0.4, 0.2), (0.9, -1.8), (-1.6, 1.2)): m.box(8 + dx, 5.6, 8 + dz, 8 + dx + .6, 5.75, 8 + dz + .4, "seed")
+    return m
+def fries_pile(n=18, hmax=5.4):
+    m = mm(fry=(244, 200, 70), fry2=(226, 168, 48))
+    R = random.Random(11)
+    for i in range(n):
+        a = R.uniform(0, 6.28); r = R.uniform(0, 2.6); dx, dz = math.cos(a) * r, math.sin(a) * r
+        h = hmax - r * 0.5 + R.uniform(-.8, .6); tilt = R.choice((0, 0, 22.5, -22.5))
+        m.box(8 + dx - .5, 0, 8 + dz - .5, 8 + dx + .5, h, 8 + dz + .5, "fry" if i % 3 else "fry2", None, ("z", tilt, (8 + dx, 0, 8 + dz)) if tilt else None)
+    return m
+def french_fries():
+    m = fries_pile(); m.slot("ketchup", (200, 40, 36)); m.box(9.6, 0, 9.4, 11.2, 1.0, 11.0, "ketchup"); return m
+def salchipapas():
+    m = fries_pile(22, 4.4); m.slot("sausage", (176, 84, 56)); m.slot("ketchup", (200, 40, 36)); m.slot("mayo", (250, 246, 232)); m.slot("mustard", (240, 200, 40))
+    for i, (dx, dz) in enumerate(((-1.8, -1.2), (0.4, 0.6), (1.8, -0.8), (-0.6, 1.6), (1.2, 1.8))): m.cyl(8 + dx, 8 + dz, 0.95, 4.0 - (i % 2) * 0.3, 4.5 - (i % 2) * 0.3, "sausage")
+    m.box(5.6, 4.6, 7.4, 10.8, 4.75, 7.9, "ketchup"); m.box(5.8, 4.6, 8.6, 10.6, 4.75, 9.1, "mayo"); m.box(6.2, 4.6, 9.8, 10.2, 4.75, 10.2, "mustard")
+    return m
+def completo():
+    m = mm(bun=(226, 180, 110), sausage=(200, 80, 60), palta=(120, 168, 70), tom=(210, 54, 46), mayo=(250, 246, 232))
+    m.box(3, 0, 6.2, 13, 1.4, 9.8, "bun"); m.box(3.2, 1.4, 6.2, 12.8, 3.0, 7.0, "bun"); m.box(3.2, 1.4, 9.0, 12.8, 3.0, 9.8, "bun"); m.box(2.7, 1.4, 7.3, 13.3, 3.1, 8.7, "sausage")
+    m.box(3.4, 3.0, 6.9, 12.6, 3.7, 9.1, "palta")
+    for i in range(5): m.box(3.8 + i * 1.8, 3.7, 7.0 + (i % 2) * 1.0, 4.9 + i * 1.8, 4.4, 8.0 + (i % 2) * 1.0, "tom")
+    for i in range(7): m.box(3.4 + i * 1.35, 4.4, 7.4 + (i % 2) * 1.0, 4.4 + i * 1.35, 4.6, 7.9 + (i % 2) * 1.0, "mayo")
+    return m
+def empanada():
+    m = mm(d=(224, 170, 80), d2=(240, 196, 110), edge=(176, 120, 50), shine=(250, 220, 150))
+    m.box(4, 0, 5.4, 12, 2.2, 10.6, "d"); m.box(4.6, 2.2, 5.8, 11.4, 2.9, 10.2, "d2"); m.box(5.4, 2.9, 6.4, 10.6, 3.2, 9.6, "d2")
+    m.box(3.5, 0.3, 6.2, 4, 1.9, 9.8, "d"); m.box(12, 0.3, 6.2, 12.5, 1.9, 9.8, "d")
+    for i in range(7): m.box(4.2 + i * 1.1, 0.6, 10.6, 4.9 + i * 1.1, 1.6, 11.1, "edge")
+    for dx, dz in ((-1.2, -0.4), (1.4, 0.6)): m.box(8 + dx, 3.2, 8 + dz, 8 + dx + .8, 3.3, 8 + dz + .5, "shine")
+    return m
+def sopaipilla_(pebre=False):
+    m = mm(s=(232, 170, 60), s2=(246, 198, 96), burn=(176, 112, 36))
+    m.cyl(8, 8, 3.3, 0, 1.0, "s"); m.cyl(8, 8, 2.8, 1.0, 1.5, "s2")
+    for dx, dz in ((-1.2, -0.8), (0.8, 1.0), (1.6, -1.1), (-0.3, 1.4)): m.box(8 + dx, 1.5, 8 + dz, 8 + dx + .9, 1.7, 8 + dz + .8, "burn")
+    if pebre:
+        m.slot("tom", (206, 50, 44)); m.slot("cil", (70, 150, 60)); m.slot("onion", (240, 236, 210))
+        for i, (dx, dz) in enumerate(((-1.0, -0.6), (0.2, 0.2), (1.1, -0.2), (-0.4, 1.0), (0.8, 1.1), (-1.4, 0.4))): m.box(8 + dx, 1.5, 8 + dz, 8 + dx + .8, 2.1, 8 + dz + .8, ("tom", "cil", "onion")[i % 3])
+    return m
+
 # ---------------- catalogo ----------------
 MARRON = (110, 66, 40)
 S = {
@@ -279,11 +323,11 @@ S = {
  "lasana": lambda: layered_slice([(1.0, (240, 200, 90)), (0.7, (200, 60, 40)), (0.7, (250, 220, 120)), (0.7, (200, 60, 40)), (0.9, (250, 210, 100))], (230, 190, 90)),
  "spaghetti": lambda: plate_((240, 214, 130), [(-1.4, -0.8, (190, 60, 40)), (0.4, 0.4, (190, 60, 40)), (-0.4, -1.6, (150, 40, 30))]),
  "arroz_con_pollo": lambda: plate_(WHITE, [(-1.6, -1, (214, 150, 70)), (0.6, 0.6, (90, 170, 70)), (-0.4, 1.2, (214, 150, 70)), (1.4, -1.2, (90, 170, 70))]),
- "ensalada": salad, "queso": cheese_, "yogurt_frutilla": lambda: yogurt(PINK), "yogurt_vainilla": lambda: yogurt((250, 230, 150)),
+ "ensalada": salad, "hamburger": hamburger, "french_fries": french_fries, "completo": completo, "salchipapas": salchipapas, "empanada": empanada, "sopaipilla": sopaipilla_, "sopaipilla_pebre": lambda: sopaipilla_(True), "queso": cheese_, "yogurt_frutilla": lambda: yogurt(PINK), "yogurt_vainilla": lambda: yogurt((250, 230, 150)),
  "cereal": lambda: cereal((230, 130, 40), (250, 210, 80)), "atun_lata": lambda: tin((220, 220, 226), BLU), "huevos": eggs,
 }
 
-ROUGH = {"palomitas", "caramelos", "croissant", "nuggets", "pollo_frito", "tacos", "ensalada", "sushi_roll", "humita", "pastel_de_choclo"}
+ROUGH = {"empanada", "sopaipilla", "sopaipilla_pebre", "french_fries", "salchipapas", "palomitas", "caramelos", "croissant", "nuggets", "pollo_frito", "tacos", "ensalada", "sushi_roll", "humita", "pastel_de_choclo"}
 def noise_tex(mats, seed, style):
     r = random.Random(seed); im = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
     for name, (i, col) in mats.items():
@@ -329,21 +373,50 @@ def disp(mx, hand=None):
 ids = [o["id"] for o in json.load(open(os.path.join(D, "items.json"), encoding="utf-8"))]
 missing = [i for i in ids if i not in S]; assert not missing, missing
 FACE_Y = {"north": 0, "east": 90, "south": 180, "west": 270}
-# comida que se sirve sobre un plato (al comerla queda el plato vacio). Porciones, envasados, bebidas y tazones van sin plato.
+# comida que se sirve en plato (queda el plato vacio al terminar) y comida de tazon: se deja con clic derecho y se come a mordiscos.
 PLATED = ["panqueque_manjar", "pan_amasado", "marraqueta", "hallulla", "pan_molde", "donut", "croissant", "muffin", "brownie", "sandwich_barros_luco",
-          "sandwich_ave_palta", "churrasco_italiano", "hot_dog", "nuggets", "pollo_frito", "tacos", "sushi_roll", "humita", "spaghetti", "arroz_con_pollo"]
-json.dump(PLATED, open(os.path.join(D, "plated.json"), "w"))
+          "sandwich_ave_palta", "churrasco_italiano", "hot_dog", "nuggets", "pollo_frito", "tacos", "sushi_roll", "humita", "spaghetti", "arroz_con_pollo",
+          "hamburger", "french_fries", "completo", "salchipapas"]
+BOWLS = ["cazuela", "porotos_granados", "lentejas", "sopa_de_pollo", "ensalada", "pastel_de_choclo"]
+BITES = {"hamburger": 4, "salchipapas": 5, "spaghetti": 4, "arroz_con_pollo": 4, "donut": 2}
+BOWL_DROP = {"g", "v0", "v1", "v2", "v3", "v4", "v5", "dot", "gold"}      # adornos que se acaban con el primer bocado
+BOWL_LOWER = {"content", "crust"}                                          # el contenido baja con el segundo
+json.dump({i: {"bites": BITES.get(i, 3), "plate": i in PLATED} for i in PLATED + BOWLS}, open(os.path.join(D, "modes.json"), "w"), indent=1)
+if os.path.exists(os.path.join(D, "plated.json")): os.remove(os.path.join(D, "plated.json"))
 def drop_plate(m):
     m.el = [e for e in m.el if e["m"] not in ("plate", "plate2")]
+def clone(m):
+    c = M(); c.mats = dict(m.mats); c.el = [dict(e) for e in m.el]; return c
+def clip_x(m, cut):
+    out = []
+    for e in m.el:
+        b = list(e["b"])
+        if e["rot"]:
+            if (b[0] + b[3]) / 2 >= cut: out.append(e)
+            continue
+        if b[3] - max(b[0], cut) < 0.35: continue
+        b[0] = max(b[0], cut); out.append(dict(e, b=tuple(b)))
+    c = clone(m); c.el = out; return c
+def bowl_stage(m, k):
+    c = clone(m); out = []
+    for e in c.el:
+        if k >= 1 and e["m"] in BOWL_DROP: continue
+        if k >= 2 and e["m"] in BOWL_LOWER:
+            b = list(e["b"])
+            if b[4] - b[1] > 0.3 and b[1] > 2.0: b[4] = max(b[1] + 0.1, b[4] - 0.55)
+            e = dict(e, b=tuple(b))
+        out.append(e)
+    c.el = out; return c
 parts = []
 for n, id_ in enumerate(ids):
     m = S[id_]()
     plated = id_ in PLATED
+    isbowl = id_ in BOWLS
+    nb = BITES.get(id_, 3) if (plated or isbowl) else 0
     if plated and id_ in ("spaghetti", "arroz_con_pollo"): drop_plate(m)
     x0, x1, y0, y1, z0, z1 = bbox(m)
     cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
     hand = max(x1 - x0, y1 - y0, z1 - z0)
-    # modelo del item: si va en plato, se le dibuja un plato debajo
     mi = m
     if plated:
         mi = S[id_]()
@@ -357,21 +430,26 @@ for n, id_ in enumerate(ids):
     icx, icy, icz = (ix0 + ix1) / 2, (iy0 + iy1) / 2, (iz0 + iz1) / 2
     mxg = max(ix1 - ix0, iy1 - iy0, iz1 - iz0)
     style = "layers" if id_ == "croissant" else ("rough" if id_ in ROUGH else "soft")
-    for mod, nm in ((mi, "i"), (m, "b")):
-        for k, (idx, col) in list(mod.mats.items()): pass
-    # textura compartida (materiales de ambos modelos)
     allm = dict(mi.mats)
     for k, v in m.mats.items(): allm.setdefault(k, v)
+    assert len(allm) <= 16, (id_, len(allm))
     mi.mats = allm; m.mats = allm
     noise_tex(allm, n, style).save(os.path.join(A, "textures/item/menu", id_ + "_m.png"))
     tex = {"m": f"cocteleria:item/menu/{id_}_m", "particle": f"cocteleria:item/menu/{id_}_m"}
     json.dump({"textures": tex, "elements": mk_elements(mi, 8 - icx, 8 - icy, 8 - icz), "display": disp(mxg, hand)}, open(os.path.join(A, "models/item", id_ + ".json"), "w"), indent=1)
     floor = 0.52 if plated else 0
-    json.dump({"textures": tex, "elements": mk_elements(m, 8 - cx, floor - y0, 8 - cz)}, open(os.path.join(A, "models/block/food", id_ + ".json"), "w"), indent=1)
-    for f, y in FACE_Y.items():
-        a = {"model": f"cocteleria:block/food/{id_}"}
-        if y: a["y"] = y
-        parts.append({"when": {"item": str(n), "facing": f}, "apply": a})
+    for k in range(max(1, nb)):
+        mk = m
+        if nb and k:
+            mk = bowl_stage(m, k) if isbowl else clip_x(m, x0 + (x1 - x0) * k / nb)
+        name = id_ if k == 0 else f"{id_}_{k}"
+        json.dump({"textures": tex, "elements": mk_elements(mk, 8 - cx, floor - y0, 8 - cz)}, open(os.path.join(A, "models/block/food", name + ".json"), "w"), indent=1)
+        for f, y in FACE_Y.items():
+            a = {"model": f"cocteleria:block/food/{name}"}
+            if y: a["y"] = y
+            when = {"item": str(n), "facing": f}
+            if nb: when["bites"] = str(k)
+            parts.append({"when": when, "apply": a})
 plated_idx = "|".join(str(ids.index(i)) for i in PLATED)
 parts.insert(0, {"when": {"item": plated_idx}, "apply": {"model": "cocteleria:block/plate"}})
 json.dump({"multipart": parts}, open(os.path.join(A, "blockstates/placed_food.json"), "w"), indent=1)

@@ -2,7 +2,7 @@
  "multipart": [
   {
    "when": {
-    "item": "40|41|42|43|44|34|35|36|37|46|47|48|49|50|51|52|53|54|61|62"
+    "item": "40|41|42|43|44|34|35|36|37|46|47|48|49|50|51|52|53|54|61|62|70|71|72|73"
    },
    "apply": {
     "model": "cocteleria:block/plate"
@@ -1337,7 +1337,8 @@
   {
    "when": {
     "item": "34",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/donut"
@@ -1346,7 +1347,8 @@
   {
    "when": {
     "item": "34",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/donut",
@@ -1356,7 +1358,8 @@
   {
    "when": {
     "item": "34",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/donut",
@@ -1366,7 +1369,8 @@
   {
    "when": {
     "item": "34",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/donut",
@@ -1375,8 +1379,52 @@
   },
   {
    "when": {
+    "item": "34",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/donut_1"
+   }
+  },
+  {
+   "when": {
+    "item": "34",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/donut_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "34",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/donut_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "34",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/donut_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "35",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/croissant"
@@ -1385,7 +1433,8 @@
   {
    "when": {
     "item": "35",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/croissant",
@@ -1395,7 +1444,8 @@
   {
    "when": {
     "item": "35",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/croissant",
@@ -1405,7 +1455,8 @@
   {
    "when": {
     "item": "35",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/croissant",
@@ -1414,8 +1465,95 @@
   },
   {
    "when": {
+    "item": "35",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/croissant_1"
+   }
+  },
+  {
+   "when": {
+    "item": "35",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/croissant_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "35",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/croissant_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "35",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/croissant_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "35",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/croissant_2"
+   }
+  },
+  {
+   "when": {
+    "item": "35",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/croissant_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "35",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/croissant_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "35",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/croissant_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "36",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/muffin"
@@ -1424,7 +1562,8 @@
   {
    "when": {
     "item": "36",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/muffin",
@@ -1434,7 +1573,8 @@
   {
    "when": {
     "item": "36",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/muffin",
@@ -1444,7 +1584,8 @@
   {
    "when": {
     "item": "36",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/muffin",
@@ -1453,8 +1594,95 @@
   },
   {
    "when": {
+    "item": "36",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/muffin_1"
+   }
+  },
+  {
+   "when": {
+    "item": "36",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/muffin_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "36",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/muffin_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "36",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/muffin_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "36",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/muffin_2"
+   }
+  },
+  {
+   "when": {
+    "item": "36",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/muffin_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "36",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/muffin_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "36",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/muffin_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "37",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/brownie"
@@ -1463,7 +1691,8 @@
   {
    "when": {
     "item": "37",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/brownie",
@@ -1473,7 +1702,8 @@
   {
    "when": {
     "item": "37",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/brownie",
@@ -1483,10 +1713,97 @@
   {
    "when": {
     "item": "37",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/brownie",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "37",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/brownie_1"
+   }
+  },
+  {
+   "when": {
+    "item": "37",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/brownie_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "37",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/brownie_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "37",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/brownie_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "37",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/brownie_2"
+   }
+  },
+  {
+   "when": {
+    "item": "37",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/brownie_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "37",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/brownie_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "37",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/brownie_2",
     "y": 270
    }
   },
@@ -1571,7 +1888,8 @@
   {
    "when": {
     "item": "40",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/panqueque_manjar"
@@ -1580,7 +1898,8 @@
   {
    "when": {
     "item": "40",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/panqueque_manjar",
@@ -1590,7 +1909,8 @@
   {
    "when": {
     "item": "40",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/panqueque_manjar",
@@ -1600,7 +1920,8 @@
   {
    "when": {
     "item": "40",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/panqueque_manjar",
@@ -1609,8 +1930,95 @@
   },
   {
    "when": {
+    "item": "40",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/panqueque_manjar_1"
+   }
+  },
+  {
+   "when": {
+    "item": "40",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/panqueque_manjar_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "40",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/panqueque_manjar_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "40",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/panqueque_manjar_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "40",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/panqueque_manjar_2"
+   }
+  },
+  {
+   "when": {
+    "item": "40",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/panqueque_manjar_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "40",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/panqueque_manjar_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "40",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/panqueque_manjar_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "41",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pan_amasado"
@@ -1619,7 +2027,8 @@
   {
    "when": {
     "item": "41",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pan_amasado",
@@ -1629,7 +2038,8 @@
   {
    "when": {
     "item": "41",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pan_amasado",
@@ -1639,7 +2049,8 @@
   {
    "when": {
     "item": "41",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pan_amasado",
@@ -1648,8 +2059,95 @@
   },
   {
    "when": {
+    "item": "41",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_amasado_1"
+   }
+  },
+  {
+   "when": {
+    "item": "41",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_amasado_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "41",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_amasado_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "41",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_amasado_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "41",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_amasado_2"
+   }
+  },
+  {
+   "when": {
+    "item": "41",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_amasado_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "41",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_amasado_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "41",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_amasado_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "42",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/marraqueta"
@@ -1658,7 +2156,8 @@
   {
    "when": {
     "item": "42",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/marraqueta",
@@ -1668,7 +2167,8 @@
   {
    "when": {
     "item": "42",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/marraqueta",
@@ -1678,7 +2178,8 @@
   {
    "when": {
     "item": "42",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/marraqueta",
@@ -1687,8 +2188,95 @@
   },
   {
    "when": {
+    "item": "42",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/marraqueta_1"
+   }
+  },
+  {
+   "when": {
+    "item": "42",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/marraqueta_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "42",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/marraqueta_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "42",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/marraqueta_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "42",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/marraqueta_2"
+   }
+  },
+  {
+   "when": {
+    "item": "42",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/marraqueta_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "42",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/marraqueta_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "42",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/marraqueta_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "43",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/hallulla"
@@ -1697,7 +2285,8 @@
   {
    "when": {
     "item": "43",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/hallulla",
@@ -1707,7 +2296,8 @@
   {
    "when": {
     "item": "43",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/hallulla",
@@ -1717,7 +2307,8 @@
   {
    "when": {
     "item": "43",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/hallulla",
@@ -1726,8 +2317,95 @@
   },
   {
    "when": {
+    "item": "43",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hallulla_1"
+   }
+  },
+  {
+   "when": {
+    "item": "43",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hallulla_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "43",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hallulla_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "43",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hallulla_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "43",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hallulla_2"
+   }
+  },
+  {
+   "when": {
+    "item": "43",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hallulla_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "43",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hallulla_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "43",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hallulla_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "44",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pan_molde"
@@ -1736,7 +2414,8 @@
   {
    "when": {
     "item": "44",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pan_molde",
@@ -1746,7 +2425,8 @@
   {
    "when": {
     "item": "44",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pan_molde",
@@ -1756,10 +2436,97 @@
   {
    "when": {
     "item": "44",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pan_molde",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "44",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_molde_1"
+   }
+  },
+  {
+   "when": {
+    "item": "44",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_molde_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "44",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_molde_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "44",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_molde_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "44",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_molde_2"
+   }
+  },
+  {
+   "when": {
+    "item": "44",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_molde_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "44",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_molde_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "44",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pan_molde_2",
     "y": 270
    }
   },
@@ -1805,7 +2572,8 @@
   {
    "when": {
     "item": "46",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sandwich_barros_luco"
@@ -1814,7 +2582,8 @@
   {
    "when": {
     "item": "46",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sandwich_barros_luco",
@@ -1824,7 +2593,8 @@
   {
    "when": {
     "item": "46",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sandwich_barros_luco",
@@ -1834,7 +2604,8 @@
   {
    "when": {
     "item": "46",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sandwich_barros_luco",
@@ -1843,8 +2614,95 @@
   },
   {
    "when": {
+    "item": "46",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_barros_luco_1"
+   }
+  },
+  {
+   "when": {
+    "item": "46",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_barros_luco_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "46",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_barros_luco_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "46",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_barros_luco_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "46",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_barros_luco_2"
+   }
+  },
+  {
+   "when": {
+    "item": "46",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_barros_luco_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "46",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_barros_luco_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "46",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_barros_luco_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "47",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sandwich_ave_palta"
@@ -1853,7 +2711,8 @@
   {
    "when": {
     "item": "47",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sandwich_ave_palta",
@@ -1863,7 +2722,8 @@
   {
    "when": {
     "item": "47",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sandwich_ave_palta",
@@ -1873,7 +2733,8 @@
   {
    "when": {
     "item": "47",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sandwich_ave_palta",
@@ -1882,8 +2743,95 @@
   },
   {
    "when": {
+    "item": "47",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_ave_palta_1"
+   }
+  },
+  {
+   "when": {
+    "item": "47",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_ave_palta_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "47",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_ave_palta_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "47",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_ave_palta_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "47",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_ave_palta_2"
+   }
+  },
+  {
+   "when": {
+    "item": "47",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_ave_palta_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "47",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_ave_palta_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "47",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sandwich_ave_palta_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "48",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/churrasco_italiano"
@@ -1892,7 +2840,8 @@
   {
    "when": {
     "item": "48",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/churrasco_italiano",
@@ -1902,7 +2851,8 @@
   {
    "when": {
     "item": "48",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/churrasco_italiano",
@@ -1912,7 +2862,8 @@
   {
    "when": {
     "item": "48",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/churrasco_italiano",
@@ -1921,8 +2872,95 @@
   },
   {
    "when": {
+    "item": "48",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/churrasco_italiano_1"
+   }
+  },
+  {
+   "when": {
+    "item": "48",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/churrasco_italiano_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "48",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/churrasco_italiano_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "48",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/churrasco_italiano_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "48",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/churrasco_italiano_2"
+   }
+  },
+  {
+   "when": {
+    "item": "48",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/churrasco_italiano_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "48",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/churrasco_italiano_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "48",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/churrasco_italiano_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "49",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/hot_dog"
@@ -1931,7 +2969,8 @@
   {
    "when": {
     "item": "49",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/hot_dog",
@@ -1941,7 +2980,8 @@
   {
    "when": {
     "item": "49",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/hot_dog",
@@ -1951,7 +2991,8 @@
   {
    "when": {
     "item": "49",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/hot_dog",
@@ -1960,8 +3001,95 @@
   },
   {
    "when": {
+    "item": "49",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hot_dog_1"
+   }
+  },
+  {
+   "when": {
+    "item": "49",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hot_dog_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "49",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hot_dog_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "49",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hot_dog_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "49",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hot_dog_2"
+   }
+  },
+  {
+   "when": {
+    "item": "49",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hot_dog_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "49",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hot_dog_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "49",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hot_dog_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "50",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/nuggets"
@@ -1970,7 +3098,8 @@
   {
    "when": {
     "item": "50",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/nuggets",
@@ -1980,7 +3109,8 @@
   {
    "when": {
     "item": "50",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/nuggets",
@@ -1990,7 +3120,8 @@
   {
    "when": {
     "item": "50",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/nuggets",
@@ -1999,8 +3130,95 @@
   },
   {
    "when": {
+    "item": "50",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/nuggets_1"
+   }
+  },
+  {
+   "when": {
+    "item": "50",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/nuggets_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "50",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/nuggets_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "50",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/nuggets_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "50",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/nuggets_2"
+   }
+  },
+  {
+   "when": {
+    "item": "50",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/nuggets_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "50",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/nuggets_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "50",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/nuggets_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "51",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pollo_frito"
@@ -2009,7 +3227,8 @@
   {
    "when": {
     "item": "51",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pollo_frito",
@@ -2019,7 +3238,8 @@
   {
    "when": {
     "item": "51",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pollo_frito",
@@ -2029,7 +3249,8 @@
   {
    "when": {
     "item": "51",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pollo_frito",
@@ -2038,8 +3259,95 @@
   },
   {
    "when": {
+    "item": "51",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pollo_frito_1"
+   }
+  },
+  {
+   "when": {
+    "item": "51",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pollo_frito_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "51",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pollo_frito_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "51",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pollo_frito_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "51",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pollo_frito_2"
+   }
+  },
+  {
+   "when": {
+    "item": "51",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pollo_frito_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "51",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pollo_frito_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "51",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pollo_frito_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "52",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/tacos"
@@ -2048,7 +3356,8 @@
   {
    "when": {
     "item": "52",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/tacos",
@@ -2058,7 +3367,8 @@
   {
    "when": {
     "item": "52",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/tacos",
@@ -2068,7 +3378,8 @@
   {
    "when": {
     "item": "52",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/tacos",
@@ -2077,8 +3388,95 @@
   },
   {
    "when": {
+    "item": "52",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/tacos_1"
+   }
+  },
+  {
+   "when": {
+    "item": "52",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/tacos_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "52",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/tacos_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "52",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/tacos_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "52",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/tacos_2"
+   }
+  },
+  {
+   "when": {
+    "item": "52",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/tacos_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "52",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/tacos_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "52",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/tacos_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "53",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sushi_roll"
@@ -2087,7 +3485,8 @@
   {
    "when": {
     "item": "53",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sushi_roll",
@@ -2097,7 +3496,8 @@
   {
    "when": {
     "item": "53",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sushi_roll",
@@ -2107,7 +3507,8 @@
   {
    "when": {
     "item": "53",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sushi_roll",
@@ -2116,8 +3517,95 @@
   },
   {
    "when": {
+    "item": "53",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sushi_roll_1"
+   }
+  },
+  {
+   "when": {
+    "item": "53",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sushi_roll_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "53",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sushi_roll_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "53",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sushi_roll_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "53",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sushi_roll_2"
+   }
+  },
+  {
+   "when": {
+    "item": "53",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sushi_roll_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "53",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sushi_roll_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "53",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sushi_roll_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "54",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/humita"
@@ -2126,7 +3614,8 @@
   {
    "when": {
     "item": "54",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/humita",
@@ -2136,7 +3625,8 @@
   {
    "when": {
     "item": "54",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/humita",
@@ -2146,7 +3636,8 @@
   {
    "when": {
     "item": "54",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/humita",
@@ -2155,8 +3646,95 @@
   },
   {
    "when": {
+    "item": "54",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/humita_1"
+   }
+  },
+  {
+   "when": {
+    "item": "54",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/humita_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "54",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/humita_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "54",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/humita_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "54",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/humita_2"
+   }
+  },
+  {
+   "when": {
+    "item": "54",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/humita_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "54",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/humita_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "54",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/humita_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "55",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pastel_de_choclo"
@@ -2165,7 +3743,8 @@
   {
    "when": {
     "item": "55",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pastel_de_choclo",
@@ -2175,7 +3754,8 @@
   {
    "when": {
     "item": "55",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pastel_de_choclo",
@@ -2185,7 +3765,8 @@
   {
    "when": {
     "item": "55",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/pastel_de_choclo",
@@ -2194,8 +3775,95 @@
   },
   {
    "when": {
+    "item": "55",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pastel_de_choclo_1"
+   }
+  },
+  {
+   "when": {
+    "item": "55",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pastel_de_choclo_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "55",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pastel_de_choclo_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "55",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pastel_de_choclo_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "55",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pastel_de_choclo_2"
+   }
+  },
+  {
+   "when": {
+    "item": "55",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pastel_de_choclo_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "55",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pastel_de_choclo_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "55",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/pastel_de_choclo_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "56",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/cazuela"
@@ -2204,7 +3872,8 @@
   {
    "when": {
     "item": "56",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/cazuela",
@@ -2214,7 +3883,8 @@
   {
    "when": {
     "item": "56",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/cazuela",
@@ -2224,7 +3894,8 @@
   {
    "when": {
     "item": "56",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/cazuela",
@@ -2233,8 +3904,95 @@
   },
   {
    "when": {
+    "item": "56",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/cazuela_1"
+   }
+  },
+  {
+   "when": {
+    "item": "56",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/cazuela_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "56",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/cazuela_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "56",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/cazuela_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "56",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/cazuela_2"
+   }
+  },
+  {
+   "when": {
+    "item": "56",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/cazuela_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "56",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/cazuela_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "56",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/cazuela_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "57",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/porotos_granados"
@@ -2243,7 +4001,8 @@
   {
    "when": {
     "item": "57",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/porotos_granados",
@@ -2253,7 +4012,8 @@
   {
    "when": {
     "item": "57",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/porotos_granados",
@@ -2263,7 +4023,8 @@
   {
    "when": {
     "item": "57",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/porotos_granados",
@@ -2272,8 +4033,95 @@
   },
   {
    "when": {
+    "item": "57",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/porotos_granados_1"
+   }
+  },
+  {
+   "when": {
+    "item": "57",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/porotos_granados_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "57",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/porotos_granados_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "57",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/porotos_granados_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "57",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/porotos_granados_2"
+   }
+  },
+  {
+   "when": {
+    "item": "57",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/porotos_granados_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "57",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/porotos_granados_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "57",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/porotos_granados_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "58",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/lentejas"
@@ -2282,7 +4130,8 @@
   {
    "when": {
     "item": "58",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/lentejas",
@@ -2292,7 +4141,8 @@
   {
    "when": {
     "item": "58",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/lentejas",
@@ -2302,7 +4152,8 @@
   {
    "when": {
     "item": "58",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/lentejas",
@@ -2311,8 +4162,95 @@
   },
   {
    "when": {
+    "item": "58",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/lentejas_1"
+   }
+  },
+  {
+   "when": {
+    "item": "58",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/lentejas_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "58",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/lentejas_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "58",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/lentejas_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "58",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/lentejas_2"
+   }
+  },
+  {
+   "when": {
+    "item": "58",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/lentejas_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "58",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/lentejas_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "58",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/lentejas_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "59",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sopa_de_pollo"
@@ -2321,7 +4259,8 @@
   {
    "when": {
     "item": "59",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sopa_de_pollo",
@@ -2331,7 +4270,8 @@
   {
    "when": {
     "item": "59",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sopa_de_pollo",
@@ -2341,10 +4281,97 @@
   {
    "when": {
     "item": "59",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/sopa_de_pollo",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "59",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopa_de_pollo_1"
+   }
+  },
+  {
+   "when": {
+    "item": "59",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopa_de_pollo_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "59",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopa_de_pollo_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "59",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopa_de_pollo_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "59",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopa_de_pollo_2"
+   }
+  },
+  {
+   "when": {
+    "item": "59",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopa_de_pollo_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "59",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopa_de_pollo_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "59",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopa_de_pollo_2",
     "y": 270
    }
   },
@@ -2390,7 +4417,8 @@
   {
    "when": {
     "item": "61",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/spaghetti"
@@ -2399,7 +4427,8 @@
   {
    "when": {
     "item": "61",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/spaghetti",
@@ -2409,7 +4438,8 @@
   {
    "when": {
     "item": "61",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/spaghetti",
@@ -2419,7 +4449,8 @@
   {
    "when": {
     "item": "61",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/spaghetti",
@@ -2428,8 +4459,138 @@
   },
   {
    "when": {
+    "item": "61",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/spaghetti_1"
+   }
+  },
+  {
+   "when": {
+    "item": "61",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/spaghetti_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "61",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/spaghetti_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "61",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/spaghetti_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "61",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/spaghetti_2"
+   }
+  },
+  {
+   "when": {
+    "item": "61",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/spaghetti_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "61",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/spaghetti_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "61",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/spaghetti_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "61",
+    "facing": "north",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/spaghetti_3"
+   }
+  },
+  {
+   "when": {
+    "item": "61",
+    "facing": "east",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/spaghetti_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "61",
+    "facing": "south",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/spaghetti_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "61",
+    "facing": "west",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/spaghetti_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "62",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/arroz_con_pollo"
@@ -2438,7 +4599,8 @@
   {
    "when": {
     "item": "62",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/arroz_con_pollo",
@@ -2448,7 +4610,8 @@
   {
    "when": {
     "item": "62",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/arroz_con_pollo",
@@ -2458,7 +4621,8 @@
   {
    "when": {
     "item": "62",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/arroz_con_pollo",
@@ -2467,8 +4631,138 @@
   },
   {
    "when": {
+    "item": "62",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/arroz_con_pollo_1"
+   }
+  },
+  {
+   "when": {
+    "item": "62",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/arroz_con_pollo_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "62",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/arroz_con_pollo_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "62",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/arroz_con_pollo_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "62",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/arroz_con_pollo_2"
+   }
+  },
+  {
+   "when": {
+    "item": "62",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/arroz_con_pollo_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "62",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/arroz_con_pollo_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "62",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/arroz_con_pollo_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "62",
+    "facing": "north",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/arroz_con_pollo_3"
+   }
+  },
+  {
+   "when": {
+    "item": "62",
+    "facing": "east",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/arroz_con_pollo_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "62",
+    "facing": "south",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/arroz_con_pollo_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "62",
+    "facing": "west",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/arroz_con_pollo_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
     "item": "63",
-    "facing": "north"
+    "facing": "north",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/ensalada"
@@ -2477,7 +4771,8 @@
   {
    "when": {
     "item": "63",
-    "facing": "east"
+    "facing": "east",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/ensalada",
@@ -2487,7 +4782,8 @@
   {
    "when": {
     "item": "63",
-    "facing": "south"
+    "facing": "south",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/ensalada",
@@ -2497,10 +4793,97 @@
   {
    "when": {
     "item": "63",
-    "facing": "west"
+    "facing": "west",
+    "bites": "0"
    },
    "apply": {
     "model": "cocteleria:block/food/ensalada",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "63",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/ensalada_1"
+   }
+  },
+  {
+   "when": {
+    "item": "63",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/ensalada_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "63",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/ensalada_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "63",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/ensalada_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "63",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/ensalada_2"
+   }
+  },
+  {
+   "when": {
+    "item": "63",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/ensalada_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "63",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/ensalada_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "63",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/ensalada_2",
     "y": 270
    }
   },
@@ -2735,6 +5118,768 @@
    },
    "apply": {
     "model": "cocteleria:block/food/huevos",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "north",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger"
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "east",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "south",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "west",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger_1"
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger_2"
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "north",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger_3"
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "east",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "south",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "70",
+    "facing": "west",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/hamburger_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "71",
+    "facing": "north",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/french_fries"
+   }
+  },
+  {
+   "when": {
+    "item": "71",
+    "facing": "east",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/french_fries",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "71",
+    "facing": "south",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/french_fries",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "71",
+    "facing": "west",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/french_fries",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "71",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/french_fries_1"
+   }
+  },
+  {
+   "when": {
+    "item": "71",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/french_fries_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "71",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/french_fries_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "71",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/french_fries_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "71",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/french_fries_2"
+   }
+  },
+  {
+   "when": {
+    "item": "71",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/french_fries_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "71",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/french_fries_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "71",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/french_fries_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "72",
+    "facing": "north",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/completo"
+   }
+  },
+  {
+   "when": {
+    "item": "72",
+    "facing": "east",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/completo",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "72",
+    "facing": "south",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/completo",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "72",
+    "facing": "west",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/completo",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "72",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/completo_1"
+   }
+  },
+  {
+   "when": {
+    "item": "72",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/completo_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "72",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/completo_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "72",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/completo_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "72",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/completo_2"
+   }
+  },
+  {
+   "when": {
+    "item": "72",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/completo_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "72",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/completo_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "72",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/completo_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "north",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas"
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "east",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "south",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "west",
+    "bites": "0"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "north",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_1"
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "east",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "south",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "west",
+    "bites": "1"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "north",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_2"
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "east",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "south",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "west",
+    "bites": "2"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "north",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_3"
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "east",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "south",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "west",
+    "bites": "3"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "north",
+    "bites": "4"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_4"
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "east",
+    "bites": "4"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "south",
+    "bites": "4"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "73",
+    "facing": "west",
+    "bites": "4"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/salchipapas_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "74",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/empanada"
+   }
+  },
+  {
+   "when": {
+    "item": "74",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/empanada",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "74",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/empanada",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "74",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/empanada",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "75",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopaipilla"
+   }
+  },
+  {
+   "when": {
+    "item": "75",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopaipilla",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "75",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopaipilla",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "75",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopaipilla",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "item": "76",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopaipilla_pebre"
+   }
+  },
+  {
+   "when": {
+    "item": "76",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopaipilla_pebre",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "item": "76",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopaipilla_pebre",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "item": "76",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "cocteleria:block/food/sopaipilla_pebre",
     "y": 270
    }
   }

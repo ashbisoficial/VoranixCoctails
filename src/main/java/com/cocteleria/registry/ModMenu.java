@@ -27,6 +27,10 @@ import java.util.Set;
 public class ModMenu {
     public static final Set<String> IDS = new LinkedHashSet<>();
 
+    /** id -> mordiscos (comida de plato o tazon: se deja con clic derecho y se come a mordiscos). */
+    public static final java.util.Map<String, Integer> BITES = new java.util.HashMap<>();
+    public static final java.util.Set<String> PLATE = new java.util.HashSet<>();
+
     private static final java.util.Map<String, Item> CONTAINERS = new java.util.HashMap<>();
 
     public static void init() {
@@ -82,6 +86,25 @@ public class ModMenu {
         }
     }
 
+    /** Comida de plato: clic derecho en una superficie la deja servida; no se come en la mano. */
+    private static class PlatedItem extends Item {
+        PlatedItem(Properties p) {
+            super(p);
+        }
+
+        @Override
+        public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext ctx) {
+            if (ctx.getPlayer() == null) return net.minecraft.world.InteractionResult.PASS;
+            return com.cocteleria.block.PlacedFoodBlock.tryPlace(ctx.getLevel(), ctx.getClickedPos(), ctx.getClickedFace(), ctx.getPlayer(),
+                    ctx.getItemInHand(), com.cocteleria.block.PlacedFoodBlock.indexOf(this));
+        }
+
+        @Override
+        public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, Player player, net.minecraft.world.InteractionHand hand) {
+            return net.minecraft.world.InteractionResultHolder.pass(player.getItemInHand(hand));
+        }
+    }
+
     private static MobEffect effect(String n) {
         return switch (n) {
             case "speed" -> MobEffects.MOVEMENT_SPEED;
@@ -95,6 +118,15 @@ public class ModMenu {
     }
 
     static {
+        try (Reader r = new InputStreamReader(ModMenu.class.getResourceAsStream("/data/cocteleria/menu/modes.json"), StandardCharsets.UTF_8)) {
+            JsonObject modes = new Gson().fromJson(r, JsonObject.class);
+            for (String k : modes.keySet()) {
+                BITES.put(k, modes.getAsJsonObject(k).get("bites").getAsInt());
+                if (modes.getAsJsonObject(k).get("plate").getAsBoolean()) PLATE.add(k);
+            }
+        } catch (Exception e) {
+            throw new IllegalStateException("No se pudo leer menu/modes.json", e);
+        }
         try (Reader r = new InputStreamReader(ModMenu.class.getResourceAsStream("/data/cocteleria/menu/items.json"), StandardCharsets.UTF_8)) {
             JsonArray arr = new Gson().fromJson(r, JsonArray.class);
             for (JsonElement el : arr) {
@@ -119,7 +151,9 @@ public class ModMenu {
                 final Item cont = container;
                 if (cont != null) CONTAINERS.put(id, cont);
                 int stack = o.get("stack").getAsInt();
-                RegistryObject<Item> ro = ModItems.ITEMS.register(id, () -> new MenuItem(new Item.Properties().stacksTo(cont != null ? 16 : stack).food(fb.build()), drink, cont));
+                RegistryObject<Item> ro = BITES.containsKey(id)
+                        ? ModItems.ITEMS.register(id, () -> new PlatedItem(new Item.Properties().stacksTo(16).food(fb.build())))
+                        : ModItems.ITEMS.register(id, () -> new MenuItem(new Item.Properties().stacksTo(cont != null ? 16 : stack).food(fb.build()), drink, cont));
                 IDS.add(id);
             }
         } catch (Exception e) {

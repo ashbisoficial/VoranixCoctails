@@ -18,8 +18,7 @@ public class ModTabs {
 
     /** Ítems de comida (van en la pestaña "Comida"). Todo lo demás va en "Cócteles". */
     private static final Set<String> FOOD_IDS = Set.of(
-            "hamburger", "french_fries", "completo", "salchipapas", "plate",
-            "empanada", "sopaipilla", "sopaipilla_pebre",
+            "plate",
             "papas_cortadas", "freidora", "cuchillo", "aceite", "semilla_menta", "semilla_girasol",
             "limon", "lima", "naranja", "arandano", "frambuesa", "pina", "melon", "coco", "menta",
             "crate_limon", "crate_lima", "crate_naranja", "crate_arandano", "crate_frambuesa", "crate_pina", "crate_melon", "crate_coco", "crate_menta",
@@ -40,7 +39,7 @@ public class ModTabs {
     public static final RegistryObject<CreativeModeTab> COMIDA = TABS.register("comida",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.cocteleria.comida"))
-                    .icon(() -> new ItemStack(ModFoods.HAMBURGER.get()))
+                    .icon(() -> new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(CocteleriaMod.MODID, "hamburger"))))
                     .displayItems((params, output) ->
                             ModItems.ITEMS.getEntries().forEach(item -> {
                                 if (isFood(item.get())) output.accept(item.get());
