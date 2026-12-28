@@ -1,0 +1,41 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "steel": "cocteleria:block/fryer_steel",
+  "panel": "cocteleria:block/fryer_panel",
+  "inside": "cocteleria:block/fryer_inside",
+  "handle": "cocteleria:block/fryer_handle",
+  "mesh": "cocteleria:block/fryer_mesh",
+  "oil": "cocteleria:block/fryer_oil_still",
+  "bubble": "cocteleria:block/fryer_oil_bubble",
+  "raw": "cocteleria:block/fryer_fries_raw",
+  "gold": "cocteleria:block/fryer_fries_gold",
+  "particle": "cocteleria:block/fryer_steel"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    4.7,
+    3
+   ],
+   "to": [
+    14,
+    4.71,
+    13
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#oil"
+    }
+   }
+  }
+ ]
+}

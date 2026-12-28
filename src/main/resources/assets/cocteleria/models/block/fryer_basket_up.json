@@ -1,0 +1,222 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "steel": "cocteleria:block/fryer_steel",
+  "panel": "cocteleria:block/fryer_panel",
+  "inside": "cocteleria:block/fryer_inside",
+  "handle": "cocteleria:block/fryer_handle",
+  "mesh": "cocteleria:block/fryer_mesh",
+  "oil": "cocteleria:block/fryer_oil_still",
+  "bubble": "cocteleria:block/fryer_oil_bubble",
+  "raw": "cocteleria:block/fryer_fries_raw",
+  "gold": "cocteleria:block/fryer_fries_gold",
+  "particle": "cocteleria:block/fryer_steel"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    7,
+    4
+   ],
+   "to": [
+    13,
+    13,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#mesh"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#mesh"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#mesh"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#mesh"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#mesh"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#mesh"
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    12,
+    -4
+   ],
+   "to": [
+    9.5,
+    13,
+    4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#handle"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#handle"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#handle"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#handle"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#handle"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#handle"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    11.5,
+    3.5
+   ],
+   "to": [
+    9,
+    13,
+    4.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#handle"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#handle"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#handle"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#handle"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#handle"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#handle"
+    }
+   }
+  }
+ ]
+}

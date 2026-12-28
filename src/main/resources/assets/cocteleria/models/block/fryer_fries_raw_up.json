@@ -1,0 +1,86 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "steel": "cocteleria:block/fryer_steel",
+  "panel": "cocteleria:block/fryer_panel",
+  "inside": "cocteleria:block/fryer_inside",
+  "handle": "cocteleria:block/fryer_handle",
+  "mesh": "cocteleria:block/fryer_mesh",
+  "oil": "cocteleria:block/fryer_oil_still",
+  "bubble": "cocteleria:block/fryer_oil_bubble",
+  "raw": "cocteleria:block/fryer_fries_raw",
+  "gold": "cocteleria:block/fryer_fries_gold",
+  "particle": "cocteleria:block/fryer_steel"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    8,
+    5
+   ],
+   "to": [
+    12,
+    11.8,
+    11
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#raw"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#raw"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#raw"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#raw"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#raw"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#raw"
+    }
+   }
+  }
+ ]
+}

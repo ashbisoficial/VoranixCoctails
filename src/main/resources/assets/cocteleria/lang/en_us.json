@@ -134,7 +134,7 @@
  "cocteleria.msg.fryer_nooil": "La freidora no tiene aceite. Echa aceite con clic derecho",
  "cocteleria.msg.fryer_filled": "Echaste aceite a la freidora",
  "cocteleria.msg.fryer_done": "¡Papas fritas listas!",
- "cocteleria.msg.fryer_hint": "Clic derecho con aceite para llenarla y con papas cortadas para freír",
+ "cocteleria.msg.fryer_hint": "Aceite para llenarla. Papas cortadas al canasto. Mano vacía para freír y para sacarlas.",
  "cocteleria.msg.fryer_full": "La freidora ya está llena de aceite",
  "cocteleria.tooltip.fruit": "Clic derecho cuando esté madura para cosechar",
  "cocteleria.tip.fries": "Clic derecho a un plato vacío para servirlas",
@@ -275,5 +275,12 @@
  "item.cocteleria.yogurt_vainilla": "Yogurt de vainilla",
  "item.cocteleria.cereal": "Cereal",
  "item.cocteleria.atun_lata": "Atún en lata",
- "item.cocteleria.huevos": "Huevos cocidos"
+ "item.cocteleria.huevos": "Huevos cocidos",
+ "cocteleria.msg.fryer_added": "Papas en el canasto (%s/4). Clic con la mano vacía para freírlas.",
+ "cocteleria.msg.fryer_start": "Friendo... espera a que termine de burbujear.",
+ "cocteleria.msg.fryer_wait": "Todavía se están friendo.",
+ "cocteleria.msg.fryer_ready": "¡Papas fritas listas! Clic con la mano vacía para sacarlas.",
+ "cocteleria.msg.fryer_collect": "Sacaste las papas fritas.",
+ "cocteleria.msg.fryer_empty": "Pon papas cortadas en el canasto primero.",
+ "cocteleria.msg.fryer_full_basket": "El canasto está lleno (4)."
 }

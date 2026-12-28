@@ -1,19 +1,1020 @@
 {
- "variants": {
-  "oil=0": {
-   "model": "cocteleria:block/fryer_0"
+ "multipart": [
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_body",
+    "y": 0
+   }
   },
-  "oil=1": {
-   "model": "cocteleria:block/fryer_1"
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "oil": "1"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_1",
+    "y": 0
+   }
   },
-  "oil=2": {
-   "model": "cocteleria:block/fryer_1"
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "oil": "1"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_1",
+    "y": 0
+   }
   },
-  "oil=3": {
-   "model": "cocteleria:block/fryer_1"
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "oil": "2"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_2",
+    "y": 0
+   }
   },
-  "oil=4": {
-   "model": "cocteleria:block/fryer_1"
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "oil": "2"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "oil": "3"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_3",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "oil": "3"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_3",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "oil": "4"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_4",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "oil": "4"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_4",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "fry": "0"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_basket_up",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "fry": "1|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_basket_down",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "fry": "0"
+     },
+     {
+      "count": "1|2|3|4"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_fries_raw_up",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "fry": "1"
+     },
+     {
+      "count": "1|2|3|4"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_fries_raw_down",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "north"
+     },
+     {
+      "fry": "2"
+     },
+     {
+      "count": "1|2|3|4"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_fries_gold_down",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_body",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "oil": "1"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "oil": "1"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "oil": "2"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "oil": "2"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "oil": "3"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "oil": "3"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "oil": "4"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "oil": "4"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "fry": "0"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_basket_up",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "fry": "1|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_basket_down",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "fry": "0"
+     },
+     {
+      "count": "1|2|3|4"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_fries_raw_up",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "fry": "1"
+     },
+     {
+      "count": "1|2|3|4"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_fries_raw_down",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "east"
+     },
+     {
+      "fry": "2"
+     },
+     {
+      "count": "1|2|3|4"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_fries_gold_down",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_body",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "oil": "1"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "oil": "1"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "oil": "2"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "oil": "2"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "oil": "3"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "oil": "3"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "oil": "4"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "oil": "4"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "fry": "0"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_basket_up",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "fry": "1|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_basket_down",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "fry": "0"
+     },
+     {
+      "count": "1|2|3|4"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_fries_raw_up",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "fry": "1"
+     },
+     {
+      "count": "1|2|3|4"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_fries_raw_down",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "south"
+     },
+     {
+      "fry": "2"
+     },
+     {
+      "count": "1|2|3|4"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_fries_gold_down",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_body",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "oil": "1"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "oil": "1"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "oil": "2"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "oil": "2"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "oil": "3"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "oil": "3"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "oil": "4"
+     },
+     {
+      "fry": "0|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oil_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "oil": "4"
+     },
+     {
+      "fry": "1"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_oilb_4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "fry": "0"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_basket_up",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "fry": "1|2"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_basket_down",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "fry": "0"
+     },
+     {
+      "count": "1|2|3|4"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_fries_raw_up",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "fry": "1"
+     },
+     {
+      "count": "1|2|3|4"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_fries_raw_down",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "facing": "west"
+     },
+     {
+      "fry": "2"
+     },
+     {
+      "count": "1|2|3|4"
+     }
+    ]
+   },
+   "apply": {
+    "model": "cocteleria:block/fryer_fries_gold_down",
+    "y": 270
+   }
   }
- }
+ ]
 }
