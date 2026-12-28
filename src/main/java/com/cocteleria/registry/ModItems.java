@@ -23,6 +23,11 @@ public class ModItems {
 
     public static final RegistryObject<Item> EMPTY_GLASS =
             ITEMS.register("empty_glass", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> VASO_CORTO = ITEMS.register("vaso_corto", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> COPA_COCTEL = ITEMS.register("copa_coctel", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> COPA_HURACAN = ITEMS.register("copa_huracan", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> COPA_VINO = ITEMS.register("copa_vino", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> VASO_TIKI = ITEMS.register("vaso_tiki", () -> new Item(new Item.Properties()));
 
     // Duraciones en ticks (20 ticks = 1 segundo).
     public static final RegistryObject<Item> MOJITO = cocktail("mojito",

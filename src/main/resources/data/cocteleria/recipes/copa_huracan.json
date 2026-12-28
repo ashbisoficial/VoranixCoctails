@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "G G",
+  "GGG",
+  " G "
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  }
+ },
+ "result": {
+  "item": "cocteleria:copa_huracan",
+  "count": 2
+ }
+}

@@ -120,7 +120,7 @@ public class CocktailItem extends Item {
         boolean creative = player != null && player.getAbilities().instabuild;
         if (!creative) {
             stack.shrink(1);
-            ItemStack glass = new ItemStack(ModItems.EMPTY_GLASS.get());
+            ItemStack glass = new ItemStack(Glasses.forCocktail(this));
             if (stack.isEmpty()) {
                 entity.gameEvent(GameEvent.DRINK);
                 return glass;

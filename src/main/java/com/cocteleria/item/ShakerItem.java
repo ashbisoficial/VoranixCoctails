@@ -45,6 +45,8 @@ import java.util.function.Consumer;
  */
 public class ShakerItem extends BlockItem {
     public static final String MIX = "Mix";
+    /** Coctel ya batido (id del resultado) que falta servir en su copa. */
+    public static final String READY = "Ready";
     public static final int SHAKE_TICKS = 60;
 
     public ShakerItem(Block block, Properties props) {
@@ -67,6 +69,23 @@ public class ShakerItem extends BlockItem {
         s.getOrCreateTag().put(MIX, l);
     }
 
+    public static String ready(ItemStack s) {
+        return s.hasTag() ? s.getTag().getString(READY) : "";
+    }
+
+    public static void setReady(ItemStack s, String id) {
+        if (id.isEmpty()) {
+            if (s.hasTag()) { s.getTag().remove(READY); if (s.getTag().isEmpty()) s.setTag(null); }
+        } else {
+            s.getOrCreateTag().putString(READY, id);
+        }
+    }
+
+    private static Item readyItem(ItemStack s) {
+        String r = ready(s);
+        return r.isEmpty() ? null : ForgeRegistries.ITEMS.getValue(new ResourceLocation(r));
+    }
+
     private static Optional<CocktailRecipes.Recipe> recipe(Level level, List<String> mix) {
         List<ResourceLocation> ids = new ArrayList<>();
         mix.forEach(x -> ids.add(new ResourceLocation(x)));
@@ -83,7 +102,13 @@ public class ShakerItem extends BlockItem {
     /** Agachado + clic en un bloque: la deja en el suelo. Sin agacharse no se coloca, para poder batirla. */
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
-        if (ctx.getPlayer() != null && ctx.getPlayer().isShiftKeyDown()) return super.useOn(ctx);
+        if (ctx.getPlayer() != null && ctx.getPlayer().isShiftKeyDown()) {
+            if (!ready(ctx.getItemInHand()).isEmpty()) {
+                if (!ctx.getLevel().isClientSide) ctx.getPlayer().displayClientMessage(Component.translatable("cocteleria.msg.serve_first"), true);
+                return InteractionResult.FAIL;
+            }
+            return super.useOn(ctx);
+        }
         return InteractionResult.PASS;
     }
 
@@ -92,12 +117,15 @@ public class ShakerItem extends BlockItem {
         ItemStack st = p.getItemInHand(hand);
         List<String> mix = mix(st);
         if (p.isShiftKeyDown()) {
-            if (!level.isClientSide && !mix.isEmpty()) {
+            if (!level.isClientSide && (!mix.isEmpty() || !ready(st).isEmpty())) {
                 setMix(st, new ArrayList<>());
+                setReady(st, "");
                 p.displayClientMessage(Component.translatable("cocteleria.msg.cleared"), true);
             }
             return InteractionResultHolder.sidedSuccess(st, level.isClientSide);
         }
+        Item ready = readyItem(st);
+        if (ready != null) return pour(level, p, hand, st, ready);
         if (mix.isEmpty()) {
             if (!level.isClientSide) p.displayClientMessage(Component.translatable("cocteleria.msg.shaker_empty_hand"), true);
             return InteractionResultHolder.fail(st);
@@ -106,12 +134,34 @@ public class ShakerItem extends BlockItem {
             if (!level.isClientSide) p.displayClientMessage(Component.translatable("cocteleria.msg.unknown"), true);
             return InteractionResultHolder.fail(st);
         }
-        if (!p.getAbilities().instabuild && glassSlot(p) < 0) {
-            if (!level.isClientSide) p.displayClientMessage(Component.translatable("cocteleria.msg.noglass"), true);
-            return InteractionResultHolder.fail(st);
-        }
         p.startUsingItem(hand);
         return InteractionResultHolder.consume(st);
+    }
+
+    /** Paso final: echar el coctel batido en la copa que le corresponde (la otra mano). */
+    private InteractionResultHolder<ItemStack> pour(Level level, Player p, InteractionHand hand, ItemStack shaker, Item cocktail) {
+        Item need = Glasses.forCocktail(cocktail);
+        ItemStack other = p.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
+        if (level.isClientSide) return InteractionResultHolder.sidedSuccess(shaker, true);
+        Component cn = cocktail.getDescription(), gn = need.getDescription();
+        if (other.isEmpty() || !Glasses.isGlass(other.getItem())) {
+            p.displayClientMessage(Component.translatable("cocteleria.msg.need_glass", cn, gn), true);
+            return InteractionResultHolder.fail(shaker);
+        }
+        if (other.getItem() != need) {
+            p.displayClientMessage(Component.translatable("cocteleria.msg.wrong_glass", cn, gn, other.getItem().getDescription()), true);
+            level.playSound(null, p.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.PLAYERS, 0.6F, 1.2F);
+            return InteractionResultHolder.fail(shaker);
+        }
+        ItemStack out = new ItemStack(cocktail);
+        if (!p.getAbilities().instabuild) other.shrink(1);
+        if (!p.getInventory().add(out)) p.drop(out, false);
+        setReady(shaker, "");
+        level.playSound(null, p.blockPosition(), SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 1.0F, 0.9F);
+        level.playSound(null, p.blockPosition(), SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS, 0.6F, 1.5F);
+        if (level instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.SPLASH, p.getX() + p.getLookAngle().x * 0.5, p.getEyeY() - 0.5, p.getZ() + p.getLookAngle().z * 0.5, 10, 0.15, 0.1, 0.15, 0.05);
+        p.displayClientMessage(Component.translatable("cocteleria.msg.poured", cn, gn), true);
+        return InteractionResultHolder.consume(shaker);
     }
 
     @Override
@@ -143,25 +193,25 @@ public class ShakerItem extends BlockItem {
         if (!(level instanceof ServerLevel sl) || !(e instanceof Player p)) return stack;
         Optional<CocktailRecipes.Recipe> r = recipe(level, mix(stack));
         if (r.isEmpty()) return stack;
-        int slot = glassSlot(p);
-        if (!p.getAbilities().instabuild) {
-            if (slot < 0) { p.displayClientMessage(Component.translatable("cocteleria.msg.noglass"), true); return stack; }
-            p.getInventory().items.get(slot).shrink(1);
-        }
         Item result = ForgeRegistries.ITEMS.getValue(r.get().result());
         if (result == null) return stack;
-        ItemStack out = new ItemStack(result);
-        if (!p.getInventory().add(out)) p.drop(out, false);
+        setReady(stack, r.get().result().toString());
         setMix(stack, new ArrayList<>());
         sl.playSound(null, p.blockPosition(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 1.0F, 1.0F);
         sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getEyeY(), p.getZ(), 6, 0.3, 0.3, 0.3, 0.0);
-        p.displayClientMessage(Component.translatable("cocteleria.msg.made", result.getDescription()), true);
+        p.displayClientMessage(Component.translatable("cocteleria.msg.shaken", result.getDescription(), Glasses.forCocktail(result).getDescription()), true);
         return stack;
     }
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tip, TooltipFlag flag) {
         List<String> mix = mix(stack);
+        Item rd = readyItem(stack);
+        if (rd != null) {
+            tip.add(Component.translatable("cocteleria.tooltip.shaker_ready", rd.getDescription()).withStyle(ChatFormatting.GOLD));
+            tip.add(Component.translatable("cocteleria.tooltip.shaker_glass", Glasses.forCocktail(rd).getDescription()).withStyle(ChatFormatting.AQUA));
+            return;
+        }
         if (mix.isEmpty()) {
             tip.add(Component.translatable("cocteleria.tooltip.shaker_empty").withStyle(ChatFormatting.GRAY));
         } else {

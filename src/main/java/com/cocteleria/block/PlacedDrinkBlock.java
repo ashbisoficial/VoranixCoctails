@@ -126,7 +126,7 @@ public class PlacedDrinkBlock extends Block {
         }
         if (sip >= CocktailItem.MAX_SIPS) {
             if (itemOf(state) instanceof CocktailItem ck) ck.applyEffects(player);
-            ItemStack glass = new ItemStack(ModItems.EMPTY_GLASS.get());
+            ItemStack glass = new ItemStack(com.cocteleria.item.Glasses.forCocktail(itemOf(state)));
             if (!player.getInventory().add(glass)) player.drop(glass, false);
             level.setBlock(pos, remains(state), 3);
         } else {

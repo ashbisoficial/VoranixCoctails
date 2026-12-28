@@ -1,6 +1,6 @@
 {
  "effect.cocteleria.tipsy": "Embriagado",
- "item.cocteleria.empty_glass": "Vaso vacío",
+ "item.cocteleria.empty_glass": "Vaso alto",
  "item.cocteleria.dart": "Dardo",
  "item.cocteleria.mojito": "Mojito",
  "item.cocteleria.mojito.desc": "Fresco y burbujeante. Velocidad... y un poco de mareo.",
@@ -73,7 +73,7 @@
  "cocteleria.msg.cleared": "Vaciaste la coctelera",
  "cocteleria.msg.unknown": "Esa mezcla no es ninguna receta conocida. Agáchate y clic derecho en el aire para vaciar la coctelera",
  "cocteleria.msg.made": "¡Preparaste %s!",
- "cocteleria.msg.noglass": "Necesitas un vaso vacío en el inventario para servir",
+ "cocteleria.msg.noglass": "Necesitas la copa correcta en la otra mano",
  "cocteleria.book.title": "=== Recetas de la cocteleria ===",
  "cocteleria.cmd.none": "No hay recetas cargadas",
  "cocteleria.msg.noingredient": "Eso no es un ingrediente",
@@ -191,7 +191,19 @@
  "item.cocteleria.agua_coco.desc": "Hidratante. Respiras bajo el agua un rato.",
  "cocteleria.msg.pickup": "Recogiste la coctelera con su mezcla. Mantén clic derecho para batirla en la mano.",
  "cocteleria.msg.shaker_empty_hand": "La coctelera está vacía. Déjala en una mesa (agachado + clic), échale ingredientes y vuelve a recogerla.",
- "cocteleria.msg.shake_in_hand": "Recoge la coctelera (agachado con la mano vacía) y bátela en la mano con clic derecho sostenido. El trago sale directo a un vaso vacío de tu inventario.",
+ "cocteleria.msg.shake_in_hand": "Recoge la coctelera (agachado con la mano vacía), bátela en la mano con clic derecho sostenido y luego sírvela en su copa (en la otra mano).",
  "cocteleria.tooltip.shaker_empty": "Vacía. Déjala en una mesa (agachado + clic) para echarle ingredientes.",
- "cocteleria.tooltip.shaker_hint": "Mantén clic derecho para batir (necesitas un vaso vacío en el inventario). Agachado + clic derecho en el aire: vaciarla. Agachado + clic en una mesa: dejarla."
+ "cocteleria.tooltip.shaker_hint": "Mantén clic derecho para batir. Luego sirve el cóctel en su copa con la otra mano. Agachado + clic en el aire: vaciarla. Agachado + clic en una mesa: dejarla.",
+ "item.cocteleria.vaso_corto": "Vaso corto",
+ "item.cocteleria.copa_coctel": "Copa de cóctel",
+ "item.cocteleria.copa_huracan": "Copa huracán",
+ "item.cocteleria.copa_vino": "Copa de vino",
+ "item.cocteleria.vaso_tiki": "Vaso tiki",
+ "cocteleria.msg.shaken": "¡Batido listo! %s. Ahora sírvelo en: %s. Ponla en la otra mano y haz clic derecho con la coctelera.",
+ "cocteleria.msg.need_glass": "Para servir %s ponte esta copa en la otra mano: %s",
+ "cocteleria.msg.wrong_glass": "%s no se sirve en esa copa. Va en: %s (tienes: %s)",
+ "cocteleria.msg.poured": "Serviste %s en: %s",
+ "cocteleria.msg.serve_first": "Primero sirve el cóctel de la coctelera en su copa",
+ "cocteleria.tooltip.shaker_ready": "Lista para servir: %s",
+ "cocteleria.tooltip.shaker_glass": "Se sirve en: %s (ponla en la otra mano y clic derecho)"
 }
