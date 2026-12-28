@@ -20,7 +20,7 @@ public class ModTabs {
     private static final Set<String> FOOD_IDS = Set.of(
             "hamburger", "french_fries", "completo", "salchipapas", "plate",
             "empanada", "sopaipilla", "sopaipilla_pebre",
-            "papas_cortadas", "papas_fritas", "freidora", "cuchillo", "aceite", "semilla_menta", "semilla_girasol",
+            "papas_cortadas", "freidora", "cuchillo", "aceite", "semilla_menta", "semilla_girasol",
             "limon", "lima", "naranja", "arandano", "frambuesa", "pina", "melon", "coco", "menta",
             "crate_limon", "crate_lima", "crate_naranja", "crate_arandano", "crate_frambuesa", "crate_pina", "crate_melon", "crate_coco", "crate_menta",
             "limonero", "limero", "naranjo", "arandano_arbusto", "pinera", "frambuesa_enredadera", "semilla_arandano", "semilla_frambuesa", "corona_pina", "palmera_tronco", "palmera_fronda",

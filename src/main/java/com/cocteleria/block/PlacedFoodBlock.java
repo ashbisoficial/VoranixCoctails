@@ -43,6 +43,26 @@ public class PlacedFoodBlock extends Block {
             "lentejas", "sopa_de_pollo", "pastel_de_choclo", "lasana", "spaghetti", "arroz_con_pollo", "pizza", "pollo_frito", "nuggets",
             "humita", "churrasco_italiano", "hot_dog", "sandwich_barros_luco", "tacos", "panqueque_manjar");
     private static final List<String> LIST = List.copyOf(ModMenu.IDS);
+    /** Comidas que se sirven en plato: al comerlas queda el plato vacio (data/cocteleria/menu/plated.json). */
+    private static final Set<String> PLATED = loadPlated();
+
+    private static Set<String> loadPlated() {
+        try (java.io.Reader r = new java.io.InputStreamReader(PlacedFoodBlock.class.getResourceAsStream("/data/cocteleria/menu/plated.json"), java.nio.charset.StandardCharsets.UTF_8)) {
+            Set<String> out = new java.util.HashSet<>();
+            for (com.google.gson.JsonElement e : new com.google.gson.Gson().fromJson(r, com.google.gson.JsonArray.class)) out.add(e.getAsString());
+            return out;
+        } catch (Exception e) {
+            return Set.of();
+        }
+    }
+
+    private static boolean plated(BlockState state) {
+        return PLATED.contains(LIST.get(Math.min(LIST.size() - 1, state.getValue(ITEM))));
+    }
+
+    private static BlockState remains(BlockState state) {
+        return plated(state) ? com.cocteleria.registry.ModFoods.PLATE.get().defaultBlockState() : Blocks.AIR.defaultBlockState();
+    }
 
     public PlacedFoodBlock(Properties properties) {
         super(properties);
@@ -88,7 +108,7 @@ public class PlacedFoodBlock extends Block {
         if (player.isShiftKeyDown() && player.getItemInHand(hand).isEmpty()) {
             ItemStack back = new ItemStack(item);
             if (!player.getInventory().add(back)) player.drop(back, false);
-            level.removeBlock(pos, false);
+            level.setBlock(pos, remains(state), 3);
             level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.6F, 1.0F);
             return InteractionResult.CONSUME;
         }
@@ -100,13 +120,16 @@ public class PlacedFoodBlock extends Block {
         player.eat(level, new ItemStack(item));
         ItemStack cont = ModMenu.containerOf(item);
         if (!cont.isEmpty() && !player.getAbilities().instabuild && !player.getInventory().add(cont)) player.drop(cont, false);
-        level.removeBlock(pos, false);
+        level.setBlock(pos, remains(state), 3);
         return InteractionResult.CONSUME;
     }
 
     @Override
     public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (!level.isClientSide && !player.getAbilities().instabuild) popResource(level, pos, new ItemStack(itemOf(state)));
+        if (!level.isClientSide && !player.getAbilities().instabuild) {
+            popResource(level, pos, new ItemStack(itemOf(state)));
+            if (plated(state)) popResource(level, pos, new ItemStack(com.cocteleria.registry.ModFoods.PLATE.get().asItem()));
+        }
         super.playerWillDestroy(level, pos, state, player);
     }
 

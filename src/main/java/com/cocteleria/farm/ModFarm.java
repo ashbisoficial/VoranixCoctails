@@ -40,8 +40,6 @@ public class ModFarm {
             () -> new KnifeItem(new Item.Properties().durability(64)));
     public static final RegistryObject<Item> PAPAS_CORTADAS = ModItems.ITEMS.register("papas_cortadas",
             () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> PAPAS_FRITAS = ModItems.ITEMS.register("papas_fritas",
-            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationMod(0.5F).build())));
 
     public static final RegistryObject<Block> FREIDORA = ModBlocks.BLOCKS.register("freidora",
             () -> new FryerBlock(BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.METAL).noOcclusion()));

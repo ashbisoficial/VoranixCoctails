@@ -59,6 +59,15 @@ def cup(sleeve, lid=(60, 52, 50), foam=None):
     m.cyl(8, 8, 2.6, 7, 7.55, "lid"); m.cyl(8, 8, 2.1, 7.55, 8.05, "lid2"); m.box(7.4, 8.05, 8.6, 8.6, 8.2, 9.4, "dark")
     if foam: m.slot("foam", foam); m.cyl(8, 8, 1.9, 7.5, 7.7, "foam")
     return m
+def mug(liquid, cup=(244, 242, 236), foam=None):
+    m = mm(cup=cup, cup2=sh(cup, .86), liquid=liquid, dust=(110, 70, 44), rim=sh(cup, 1.06))
+    m.cyl(8, 8, 2.0, 0, 0.5, "cup2"); m.cyl(8, 8, 2.2, 0.5, 4.8, "cup"); m.cyl(8, 8, 2.28, 4.4, 4.8, "rim")
+    m.box(10.2, 1.2, 7.2, 11.3, 4.0, 8.8, "cup"); m.box(10.2, 2.0, 7.2, 10.7, 3.2, 8.8, "cup2")
+    if foam:
+        m.slot("foam", foam); m.cyl(8, 8, 1.8, 4.4, 5.0, "liquid"); m.cyl(8, 8, 1.55, 5.0, 5.2, "foam"); m.box(7.2, 5.2, 7.2, 8.8, 5.3, 8.8, "dust")
+    else:
+        m.cyl(8, 8, 1.8, 4.4, 5.05, "liquid")
+    return m
 def glass_cup(liquid, topc):
     m = mm(glass=(214, 228, 238), liquid=liquid, top=topc, straw=(220, 60, 70))
     m.taper(8, 8, 1.9, 2.4, 0, 6.4, "glass", None, 3); m.taper(8, 8, 1.6, 2.1, 0.4, 5.6, "liquid", None, 3); m.cyl(8, 8, 2.0, 5.6, 6.1, "top")
@@ -251,8 +260,8 @@ S = {
  "malta": lambda: bottle((72, 44, 24), (200, 170, 60), (200, 170, 60), (110, 70, 30)), "cerveza_sin_alcohol": lambda: bottle((196, 130, 30), (220, 180, 60), (240, 210, 120)),
  "jugo_caja_naranja": lambda: carton(ORA, YEL), "jugo_caja_manzana": lambda: carton((180, 200, 70), (220, 60, 50)), "leche": lambda: carton(WHITE, BLU),
  "leche_chocolate": lambda: carton((150, 96, 60), (240, 224, 200)),
- "cafe": lambda: cup((90, 60, 40)), "cafe_con_leche": lambda: cup((170, 120, 80), foam=(240, 220, 190)), "capuchino": lambda: cup((200, 150, 100), foam=(250, 240, 224)),
- "te": lambda: cup((220, 170, 60)), "chocolate_caliente": lambda: cup((110, 60, 40)), "mote_con_huesillo": lambda: glass_cup((240, 150, 70), (250, 226, 170)),
+ "cafe": lambda: mug((52, 30, 20)), "cafe_con_leche": lambda: mug((176, 128, 88)), "capuchino": lambda: mug((150, 100, 64), foam=(250, 240, 224)),
+ "te": lambda: mug((214, 140, 40), (200, 226, 240)), "chocolate_caliente": lambda: mug((96, 52, 34), (210, 70, 60), foam=(250, 244, 236)), "mote_con_huesillo": lambda: glass_cup((240, 150, 70), (250, 226, 170)),
  "papas_bolsa": lambda: bag((240, 200, 40), RED), "ramitas": lambda: bag((230, 120, 40), (250, 220, 90)), "nachos": lambda: bag((200, 60, 50), (250, 200, 60)), "mani": lambda: bag((170, 120, 60), (240, 210, 140)),
  "palomitas": popcorn_, "galletas_chocolate": lambda: pack((100, 62, 44), (210, 170, 120)), "galletas_vainilla": lambda: pack((234, 206, 130), (200, 70, 70)),
  "barra_cereal": lambda: bar((200, 160, 80), (90, 150, 70)), "chocolate_barra": lambda: bar((110, 60, 36), (230, 190, 70)),
@@ -274,14 +283,21 @@ S = {
  "cereal": lambda: cereal((230, 130, 40), (250, 210, 80)), "atun_lata": lambda: tin((220, 220, 226), BLU), "huevos": eggs,
 }
 
-def noise_tex(mats, seed):
-    r = random.Random(seed); im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+ROUGH = {"palomitas", "caramelos", "croissant", "nuggets", "pollo_frito", "tacos", "ensalada", "sushi_roll", "humita", "pastel_de_choclo"}
+def noise_tex(mats, seed, style):
+    r = random.Random(seed); im = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
     for name, (i, col) in mats.items():
-        sx, sy = (i % 4) * 4, (i // 4) * 4
-        for y in range(4):
-            for x in range(4):
-                k = 1.0 + r.uniform(-.07, .07)
+        sx, sy = (i % 4) * 8, (i // 4) * 8
+        a = 0.2 if style == "rough" else 0.08
+        for y in range(8):
+            for x in range(8):
+                k = 1.0 + r.uniform(-a, a)
+                if style == "layers" or (style == "rough" and name.startswith(("c", "n")) and False): k *= 1.0 + (0.12 if y % 3 == 0 else -0.06)
                 im.putpixel((sx + x, sy + y), sh(col, k) + (255,))
+        for _ in range(10 if style == "rough" else 3):
+            x, y = r.randrange(8), r.randrange(8); f = r.choice((0.68, 1.25))
+            im.putpixel((sx + x, sy + y), sh(col, f) + (255,))
+            if style == "rough" and r.random() < .5: im.putpixel((sx + min(7, x + 1), sy + y), sh(col, f) + (255,))
     return im
 def uv(i): sx, sy = (i % 4) * 4, (i // 4) * 4; return [sx + .5, sy + .5, sx + 3.5, sy + 3.5]
 def mk_elements(m, dx, dy, dz):
@@ -291,40 +307,74 @@ def mk_elements(m, dx, dy, dz):
         el = {"from": [round(x0 + dx, 3), round(y0 + dy, 3), round(z0 + dz, 3)], "to": [round(x1 + dx, 3), round(y1 + dy, 3), round(z1 + dz, 3)],
               "faces": {f: {"uv": uv(i), "texture": "#m"} for f in ("north", "south", "east", "west", "up", "down")}}
         if e["rot"]:
-            ax, ang, o = e["rot"]; el["rotation"] = {"origin": [round(o[0] + dx, 3), round(o[1] + dy, 3), round(o[2] + dz, 3)], "axis": ax, "angle": ang}
+            ax, ang, o = e["rot"]; ang = ((ang + 45) % 90) - 45; ang = max(-45, min(45, round(ang / 22.5) * 22.5))
+            if ang == 0: out.append(el); continue
+            el["rotation"] = {"origin": [round(o[0] + dx, 3), round(o[1] + dy, 3), round(o[2] + dz, 3)], "axis": ax, "angle": ang}
         out.append(el)
     return out
 def bbox(m):
     xs = [(e["b"][0], e["b"][3]) for e in m.el]; ys = [(e["b"][1], e["b"][4]) for e in m.el]; zs = [(e["b"][2], e["b"][5]) for e in m.el]
     return min(a for a, _ in xs), max(b for _, b in xs), min(a for a, _ in ys), max(b for _, b in ys), min(a for a, _ in zs), max(b for _, b in zs)
-def disp(mx):
+def disp(mx, hand=None):
+    hand = hand or mx
     s = lambda v: [round(v, 3)] * 3
     return {"gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": s(min(2.8, 11 / mx))},
             "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": s(4.2 / mx)},
             "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": s(min(2.4, 9 / mx))},
-            "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": s(6 / mx)},
-            "thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": s(6 / mx)},
-            "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": s(6.8 / mx)},
-            "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": s(6.8 / mx)}}
+            "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": s(5 / hand)},
+            "thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": s(5 / hand)},
+            "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": s(4.6 / hand)},
+            "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": s(4.6 / hand)}}
 
 ids = [o["id"] for o in json.load(open(os.path.join(D, "items.json"), encoding="utf-8"))]
 missing = [i for i in ids if i not in S]; assert not missing, missing
 FACE_Y = {"north": 0, "east": 90, "south": 180, "west": 270}
-bs = {"variants": {}}
+# comida que se sirve sobre un plato (al comerla queda el plato vacio). Porciones, envasados, bebidas y tazones van sin plato.
+PLATED = ["panqueque_manjar", "pan_amasado", "marraqueta", "hallulla", "pan_molde", "donut", "croissant", "muffin", "brownie", "sandwich_barros_luco",
+          "sandwich_ave_palta", "churrasco_italiano", "hot_dog", "nuggets", "pollo_frito", "tacos", "sushi_roll", "humita", "spaghetti", "arroz_con_pollo"]
+json.dump(PLATED, open(os.path.join(D, "plated.json"), "w"))
+def drop_plate(m):
+    m.el = [e for e in m.el if e["m"] not in ("plate", "plate2")]
+parts = []
 for n, id_ in enumerate(ids):
     m = S[id_]()
+    plated = id_ in PLATED
+    if plated and id_ in ("spaghetti", "arroz_con_pollo"): drop_plate(m)
     x0, x1, y0, y1, z0, z1 = bbox(m)
-    cx, cy, cz = (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2
-    mx = max(x1 - x0, y1 - y0, z1 - z0)
-    noise_tex(m.mats, n).save(os.path.join(A, "textures/item/menu", id_ + "_m.png"))
+    cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+    hand = max(x1 - x0, y1 - y0, z1 - z0)
+    # modelo del item: si va en plato, se le dibuja un plato debajo
+    mi = m
+    if plated:
+        mi = S[id_]()
+        if id_ in ("spaghetti", "arroz_con_pollo"): drop_plate(mi)
+        for e in mi.el:
+            b = list(e["b"]); b[1] += 0.55; b[4] += 0.55; e["b"] = tuple(b)
+            if e["rot"]: ax, ang, o = e["rot"]; e["rot"] = (ax, ang, (o[0], o[1] + 0.55, o[2]))
+        mi.slot("plate", (238, 238, 242)); mi.slot("plate2", (216, 218, 226))
+        mi.cyl(cx, cz, 6.0, 0, 0.35, "plate"); mi.cyl(cx, cz, 4.6, 0.35, 0.55, "plate2")
+    ix0, ix1, iy0, iy1, iz0, iz1 = bbox(mi)
+    icx, icy, icz = (ix0 + ix1) / 2, (iy0 + iy1) / 2, (iz0 + iz1) / 2
+    mxg = max(ix1 - ix0, iy1 - iy0, iz1 - iz0)
+    style = "layers" if id_ == "croissant" else ("rough" if id_ in ROUGH else "soft")
+    for mod, nm in ((mi, "i"), (m, "b")):
+        for k, (idx, col) in list(mod.mats.items()): pass
+    # textura compartida (materiales de ambos modelos)
+    allm = dict(mi.mats)
+    for k, v in m.mats.items(): allm.setdefault(k, v)
+    mi.mats = allm; m.mats = allm
+    noise_tex(allm, n, style).save(os.path.join(A, "textures/item/menu", id_ + "_m.png"))
     tex = {"m": f"cocteleria:item/menu/{id_}_m", "particle": f"cocteleria:item/menu/{id_}_m"}
-    json.dump({"textures": tex, "elements": mk_elements(m, 8 - cx, 8 - cy, 8 - cz), "display": disp(mx)}, open(os.path.join(A, "models/item", id_ + ".json"), "w"), indent=1)
-    json.dump({"textures": tex, "elements": mk_elements(m, 8 - cx, -y0, 8 - cz)}, open(os.path.join(A, "models/block/food", id_ + ".json"), "w"), indent=1)
+    json.dump({"textures": tex, "elements": mk_elements(mi, 8 - icx, 8 - icy, 8 - icz), "display": disp(mxg, hand)}, open(os.path.join(A, "models/item", id_ + ".json"), "w"), indent=1)
+    floor = 0.52 if plated else 0
+    json.dump({"textures": tex, "elements": mk_elements(m, 8 - cx, floor - y0, 8 - cz)}, open(os.path.join(A, "models/block/food", id_ + ".json"), "w"), indent=1)
     for f, y in FACE_Y.items():
-        v = {"model": f"cocteleria:block/food/{id_}"}
-        if y: v["y"] = y
-        bs["variants"][f"facing={f},item={n}"] = v
-json.dump(bs, open(os.path.join(A, "blockstates/placed_food.json"), "w"), indent=1)
+        a = {"model": f"cocteleria:block/food/{id_}"}
+        if y: a["y"] = y
+        parts.append({"when": {"item": str(n), "facing": f}, "apply": a})
+plated_idx = "|".join(str(ids.index(i)) for i in PLATED)
+parts.insert(0, {"when": {"item": plated_idx}, "apply": {"model": "cocteleria:block/plate"}})
+json.dump({"multipart": parts}, open(os.path.join(A, "blockstates/placed_food.json"), "w"), indent=1)
 lang = {"block.cocteleria.placed_food": "Comida servida", "cocteleria.msg.food_placed": "Comida servida. Clic derecho para comer; agachado con la mano vacía para recogerla.",
         "cocteleria.msg.not_hungry": "No tienes hambre.", "cocteleria.tooltip.food_place": "Agachado + clic en una mesa para dejarlo servido."}
 for n in ("es_cl", "es_es", "en_us"):

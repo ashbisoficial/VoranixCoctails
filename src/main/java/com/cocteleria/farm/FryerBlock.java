@@ -110,7 +110,7 @@ public class FryerBlock extends Block {
             } else if (fry == 1) {
                 msg(level, player, "cocteleria.msg.fryer_wait");
             } else {
-                ItemStack out = new ItemStack(ModFarm.PAPAS_FRITAS.get(), count);
+                ItemStack out = new ItemStack(com.cocteleria.registry.ModFoods.FRENCH_FRIES.get().asItem(), count);
                 if (!player.getInventory().add(out)) player.drop(out, false);
                 level.setBlock(pos, state.setValue(FRY, 0).setValue(COUNT, 0).setValue(OIL, Math.max(0, oilLvl - 1)), 3);
                 level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.8F, 1.2F);
