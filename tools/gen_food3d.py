@@ -243,10 +243,23 @@ def donut_(col, icing):
     for i, (x, z) in enumerate(((5.4, 5.2), (8.6, 5.6), (10.4, 8.2), (6.2, 10.4), (9.4, 10.6), (5.2, 8))): m.box(x, 2.3, z, x + .7, 2.45, z + .3, "spr" if i % 2 else "spr2")
     return m
 def croissant_():
-    m = mm(c=(214, 150, 70), c2=(232, 176, 96), d=(160, 100, 44))
-    m.box(7, 0, 5.2, 9, 2.6, 10.8, "c2"); m.box(5.6, 0, 5.8, 7.4, 2.2, 8.2, "c", None, ("y", 40, (6.5, 1, 7))); m.box(8.6, 0, 5.8, 10.4, 2.2, 8.2, "c", None, ("y", -40, (9.5, 1, 7)))
-    m.box(4.2, 0, 7.8, 6.2, 1.8, 10.4, "c", None, ("y", 60, (5.2, 1, 9))); m.box(9.8, 0, 7.8, 11.8, 1.8, 10.4, "c", None, ("y", -60, (10.8, 1, 9)))
-    for z in (6.4, 8.0, 9.4): m.box(7, 2.6, z, 9, 2.75, z + .3, "d")
+    m = mm(c=(214, 150, 70), c2=(236, 182, 100), d=(158, 98, 42), gl=(250, 214, 140), base=(190, 126, 56))
+    R = 4.6
+    pts = []
+    for k in range(-5, 6):
+        a = math.radians(k * 15)
+        x = 8 + R * math.sin(a); z = 10.2 - R * math.cos(a) * 1.0
+        t = math.cos(a * 1.15)                                   # 1 en el centro, ~0.3 en las puntas
+        pts.append((x, z, 1.25 + 2.3 * t, 1.5 + 1.9 * t, k))
+    for x, z, h, w, k in pts:
+        m.box(x - w / 2, 0, z - w / 2, x + w / 2, h * 0.7, z + w / 2, "base")                  # base mas oscura y tostada
+        m.box(x - w / 2 + 0.1, h * 0.7, z - w / 2 + 0.1, x + w / 2 - 0.1, h, z + w / 2 - 0.1, "c" if k % 2 else "c2")
+        m.box(x - w / 2 + 0.5, h, z - w / 2 + 0.5, x + w / 2 - 0.5, h + 0.45, z + w / 2 - 0.5, "c2" if k % 2 else "c")   # capa abombada
+    for (x, z, h, w, k), (x2, z2, h2, w2_, k2) in zip(pts, pts[1:]):                           # pliegues entre capas
+        xm, zm = (x + x2) / 2, (z + z2) / 2; hm = (h + h2) / 2
+        m.box(xm - w / 2 + 0.3, hm * 0.55, zm - w / 2 + 0.3, xm + w / 2 - 0.3, hm + 0.5, zm + w / 2 - 0.3, "d")
+    for x, z, h, w, k in pts[2:-2:2]:
+        m.box(x - 0.5, h + 0.45, z - 0.4, x + 0.3, h + 0.6, z + 0.2, "gl")                       # brillo del pincelado
     return m
 def muffin_(top):
     m = mm(paper=(210, 90, 70), paper2=sh((210, 90, 70), .8), top=top, dot=sh(top, .6), light=sh(top, 1.15))
